@@ -5,6 +5,8 @@
 **/.idea/
 **/.vscode/
 **/node_modules/
+**/.next/
+.pnpm-store/
 **/*.user
 **/*.suo
 **/TestResults/
