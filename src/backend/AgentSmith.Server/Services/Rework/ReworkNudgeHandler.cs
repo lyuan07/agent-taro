@@ -42,7 +42,7 @@ public sealed class ReworkNudgeHandler(
         var live = await leases.GetByTicketAsync(project.Name, new TicketId(nudge.TicketId), ct);
         if (live is null && await HandbackActAsync(project, nudge, attempt, ct) is { } answer)
             return await AnswerAsync(project, nudge, attempt, answer,
-                await rework.AnswerHandbackAsync(project, nudge.TicketId, attempt, PipelinePresets.CodeName, ct), ct);
+                await rework.AnswerHandbackAsync(project, nudge.TicketId, attempt, attempt.Pipeline, ct), ct);
         if (live is null && await ClosedWhileWaitingAsync(project, nudge, attempt, ct) is { } closed) return closed;
         if (live is not null || attempt.Status == RunStatuses.WaitingForInput)
             return await WhileRunningAsync(project, nudge, attempt, live?.RunId ?? attempt.RunId, live is not null, ct);
@@ -50,7 +50,7 @@ public sealed class ReworkNudgeHandler(
         var ended = await tail.ReadAsync(project, nudge, attempt, ct);
         if (ended.Act is not { } act) return ended.Disposition;
         return await AnswerAsync(project, nudge, attempt, act,
-            await rework.EnterAsync(project, nudge.TicketId, act.Act, PipelinePresets.CodeName, ct), ct);
+            await rework.EnterAsync(project, nudge.TicketId, act.Act, attempt.Pipeline, ct), ct);
     }
 
     // A closed ticket's waiting attempt is answered by nobody; its newest act supersedes it. Spent: no act, or one followed up.

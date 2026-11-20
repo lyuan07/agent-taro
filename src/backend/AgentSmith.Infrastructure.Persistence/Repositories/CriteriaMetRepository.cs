@@ -31,7 +31,7 @@ public sealed class CriteriaMetRepository(IUnitOfWork unitOfWork)
     // 2026-10-15-4a4dd: the caller's projects, for the runs and their judgements alike.
     private IQueryable<Run> FinishedCodeRuns(ProjectScope scope) =>
         unitOfWork.Set<Run>().AsNoTracking().Within(scope)
-            .Where(r => r.Pipeline == PipelinePresets.CodeName
+            .Where(r => PipelinePresets.CodeChangingNames.Contains(r.Pipeline)
                         && r.FinishedAt != null && r.AcceptanceJson != null);
 
     // A join rather than a list of run ids: the id list of every coding run would outgrow

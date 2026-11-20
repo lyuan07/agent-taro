@@ -30,7 +30,8 @@ public sealed class TicketCloseAct(
     {
         ArgumentNullException.ThrowIfNull(request);
         if (projects.Of(project) is not { } resolved) return TicketCloseResult.Refuse(Status404NotFound, $"No project {project} is configured.");
-        var code = (await runs.ForTicketAsync(project, ticketId, ct)).Where(r => r.Run.Pipeline == PipelinePresets.CodeName).ToList();
+        var code = (await runs.ForTicketAsync(project, ticketId, ct))
+            .Where(r => PipelinePresets.ExpectsCodeChanges(r.Run.Pipeline)).ToList();
         var head = code.Count > 0 ? attempts.Head(code).Run : null;
         if (head is null && await filed.OneAsync(project, ticketId, ct) is null)
             return TicketCloseResult.Refuse(Status404NotFound, $"No ticket {ticketId} is listed in {project}.");

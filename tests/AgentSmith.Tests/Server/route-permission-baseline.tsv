@@ -46,6 +46,7 @@ GET	/api/config/settings/{type}	config.read	-
 GET	/api/config/trackers	config.read	-
 GET	/api/delivery	runs.read	across
 GET	/api/diagnostics/connections	diagnostics.read	-
+GET	/api/direct-tickets/projects	dialog.write,runs.control	across
 GET	/api/identity	identity.read	-
 GET	/api/openapi.json	anonymous	-
 GET	/api/projects	runs.read	across
@@ -113,6 +114,8 @@ POST	/api/config/trackers	config.write	-
 POST	/api/config/trackers/check	config.write,diagnostics.probe	-
 POST	/api/config/trackers/validate	config.write	-
 POST	/api/diagnostics/connections/{name}/probe	diagnostics.probe	-
+POST	/api/direct-tickets/{project}	dialog.write,runs.control	route:project
+POST	/api/direct-tickets/{project}/{ticketId}/run	runs.control	route:project
 POST	/api/projects/{name}/init	projects.init	route:name
 POST	/api/runs/{runId}/answer	runs.control	run
 POST	/api/runs/{runId}/cancel	runs.control	run
@@ -123,6 +126,7 @@ POST	/api/spec-dialog/conversations/{sessionId}/resume	dialog.write	session
 POST	/api/spec-dialog/images	dialog.write	dialog
 POST	/api/spec-dialog/messages	dialog.write	body
 POST	/api/spec-dialog/references	dialog.write	dialog
+POST	/api/spec-dialog/{dialogId}/cancel	dialog.write	dialog
 POST	/api/teams/messages	anonymous	-
 POST	/api/tickets/{project}/{ticketId}/close	runs.control	route:project
 POST	/api/tickets/{project}/{ticketId}/defaults/verdicts	runs.control	route:project

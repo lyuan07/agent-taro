@@ -60,6 +60,7 @@ public sealed class ScanFailurePersistGuardTests
     // One row per shipped preset: only a run that COMMITS its work and delivers no opinion persists.
     [Theory]
     [InlineData(PipelinePresets.CodeName, true)]
+    [InlineData(PipelinePresets.FastEditName, true)]
     [InlineData("mad-discussion", true)]
     [InlineData("pr-review", false)]
     [InlineData("security-scan", false)]
@@ -73,7 +74,8 @@ public sealed class ScanFailurePersistGuardTests
 
     [Fact]
     public void PersistPolicy_TruthTable_CoversEveryPreset() =>
-        PipelinePresets.Names.Should().BeEquivalentTo([PipelinePresets.CodeName, "mad-discussion", "pr-review", "security-scan",
+        PipelinePresets.Names.Should().BeEquivalentTo([PipelinePresets.CodeName, PipelinePresets.FastEditName,
+            "mad-discussion", "pr-review", "security-scan",
             "api-security-scan", "legal-analysis", PipelinePresets.SpecDialogName, "init-project", PipelinePresets.SpecDeriveName]);
 
     // The webhook path: a PR push routes to the resolver's default pipeline, which must never persist.

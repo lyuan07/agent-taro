@@ -18,8 +18,7 @@ internal static class SpecDialogExtensions
 {
     internal static IServiceCollection AddSpecDialogServices(this IServiceCollection services)
     {
-        services.AddTransient<SpecCommandParser>();
-        services.AddTransient<SpecDialogReplyComposer>();
+        services.AddTransient<SpecCommandParser>().AddTransient<SpecDialogReplyComposer>();
         services.AddTransient<SpecDialogScopeResolver>();
         services.AddSingleton<SpecDialogMessenger>();
         // Singletons: process-lifetime, in-memory coordination state (a running
@@ -111,8 +110,8 @@ internal static class SpecDialogExtensions
             sp.GetRequiredService<ITicketProviderFactory>(), sp.GetRequiredService<FiledWorkTrackerProjects>(),
             sp.GetService<Events.FiledWorkNudge>(), sp.GetRequiredService<ILogger<FiledTicketWithdrawal>>()));
         // 2026-09-15-6d9c: the proposal pane — what a turn would file, and what filing created. 14a3d: what a turn may offer.
-        services.AddTransient<SpecDialogProposalComposer>().AddTransient<SpecDialogTurnMaterial>();
-        services.AddSingleton<DashboardOutcomeChannel>();
+        services.AddTransient<SpecDialogProposalComposer>().AddTransient<SpecDialogTurnMaterial>()
+            .AddSingleton<DashboardOutcomeChannel>();
         // 2026-09-17-c7aec: which repositories a dashboard design turn opens, as it opens them.
         services.AddSingleton<DashboardReadingChannel>().AddScoped<TicketReadReports>().AddScoped<TicketDiscussion>();
         services.AddSingleton<DashboardActivityChannel>().AddSingleton<DialogActivityRecorder>(); // 042ee; d854c: kept on the run

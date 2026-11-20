@@ -37,7 +37,7 @@ public sealed class RunRetry(
         var run = await runs.GetRunDetailAsync(runId, ct);
         if (run is null) return RunRetryResult.UnknownRun;
         if (string.IsNullOrWhiteSpace(run.TicketId)) return RunRetryResult.Invalid("This run has no ticket to retry.");
-        if (run.Pipeline != PipelinePresets.CodeName)
+        if (!PipelinePresets.ExpectsCodeChanges(run.Pipeline))
             return RunRetryResult.Invalid("Only an attempt at a ticket's work — a code run — is retried.");
         if (!config.Projects.TryGetValue(run.Project, out var project))
             return RunRetryResult.Invalid($"Project '{run.Project}' is not configured.");

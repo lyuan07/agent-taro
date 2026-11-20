@@ -29,6 +29,7 @@ describe("NewTicketForm", () => {
     createTicket.mockResolvedValue({
       project: "test-website", ticketId: "42", title: "Make it pink",
       ticketUrl: "https://github.test/issues/42", runId: "r-42", state: "running", note: null,
+      executionMode: "fast",
     });
     render(<NewTicketForm />);
 
@@ -39,7 +40,7 @@ describe("NewTicketForm", () => {
     fireEvent.click(screen.getByRole("button", { name: "Create ticket & run" }));
 
     await waitFor(() => expect(createTicket).toHaveBeenCalledWith(
-      "test-website", "Make it pink", "Use a blush background.",
+      "test-website", "Make it pink", "Use a blush background.", "fast",
     ));
     expect(push).toHaveBeenCalledWith("/jobs/r-42");
   });
@@ -48,10 +49,11 @@ describe("NewTicketForm", () => {
     createTicket.mockResolvedValue({
       project: "test-website", ticketId: "1", title: "Make it pink",
       ticketUrl: "https://github.test/issues/1", runId: null, state: "created", note: "HTTP 400",
+      executionMode: "fast",
     });
     retryTicket.mockResolvedValue({
       project: "test-website", ticketId: "1", title: "", ticketUrl: null,
-      runId: "r-1", state: "running", note: null,
+      runId: "r-1", state: "running", note: null, executionMode: "fast",
     });
     render(<NewTicketForm />);
 
@@ -65,7 +67,25 @@ describe("NewTicketForm", () => {
     expect(push).not.toHaveBeenCalled();
 
     fireEvent.click(screen.getByRole("button", { name: "Try starting this ticket again" }));
-    await waitFor(() => expect(retryTicket).toHaveBeenCalledWith("test-website", "1"));
+    await waitFor(() => expect(retryTicket).toHaveBeenCalledWith("test-website", "1", "fast"));
     expect(push).toHaveBeenCalledWith("/jobs/r-1");
+  });
+
+  it("lets the operator choose the full Big edit pipeline", async () => {
+    createTicket.mockResolvedValue({
+      project: "agent-taro", ticketId: "7", title: "Change the architecture",
+      ticketUrl: "https://github.test/issues/7", runId: "r-7", state: "running", note: null,
+      executionMode: "big",
+    });
+    render(<NewTicketForm />);
+
+    await screen.findByRole("button", { name: /agent-taro/i });
+    fireEvent.change(screen.getByLabelText("Ticket title"), { target: { value: "Change the architecture" } });
+    fireEvent.click(screen.getByRole("radio", { name: /Big edit/i }));
+    fireEvent.click(screen.getByRole("button", { name: "Create ticket & run" }));
+
+    await waitFor(() => expect(createTicket).toHaveBeenCalledWith(
+      "agent-taro", "Change the architecture", "", "big",
+    ));
   });
 });

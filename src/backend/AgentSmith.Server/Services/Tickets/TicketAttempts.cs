@@ -19,7 +19,7 @@ public sealed class TicketAttempts
     public const string Cancelled = "cancelled";
 
     public bool IsAttempt(TicketRunRow row) =>
-        row.Run.Pipeline == PipelinePresets.CodeName && !(row.Run.Status == Cancelled && !row.HasStep);
+        PipelinePresets.ExpectsCodeChanges(row.Run.Pipeline) && !(row.Run.Status == Cancelled && !row.HasStep);
 
     /// <summary>The attempts among the rows, oldest first.</summary>
     public IReadOnlyList<TicketRunRow> Of(IEnumerable<TicketRunRow> rows) =>

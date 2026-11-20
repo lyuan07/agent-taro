@@ -12,7 +12,7 @@ public sealed class PipelineDataFlowsCoverageTests
     {
         var declared = new IStepDataFlow[]
         {
-            new CodeDataFlow(), new CodeDataFlow(), new CodeDataFlow(),
+            new CodeDataFlow(), new FastEditDataFlow(),
             new InitProjectDataFlow(), new SecurityScanDataFlow(),
             new ApiSecurityScanDataFlow(), new MadDiscussionDataFlow(),
             new LegalAnalysisDataFlow(),
@@ -34,7 +34,7 @@ public sealed class PipelineDataFlowsCoverageTests
     {
         var declared = new IStepDataFlow[]
         {
-            new CodeDataFlow(), new CodeDataFlow(), new CodeDataFlow(),
+            new CodeDataFlow(), new FastEditDataFlow(),
             new InitProjectDataFlow(), new SecurityScanDataFlow(),
             new ApiSecurityScanDataFlow(), new MadDiscussionDataFlow(),
             new LegalAnalysisDataFlow(),

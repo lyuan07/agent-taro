@@ -10,6 +10,7 @@ namespace AgentSmith.Contracts.Runs;
 /// </summary>
 public sealed record PreviousAttempt(string RunId, string Status, DateTimeOffset StartedAt, bool Finished)
 {
+    public string Pipeline { get; init; } = Commands.PipelinePresets.CodeName;
     /// <summary>2026-10-08-e8b9d: each repo's latest opened pull-request URL across the ticket's code
     /// runs — the pull requests a rework reads its review from.</summary>
     public IReadOnlyDictionary<string, string> PullRequestUrls { get; init; } = new Dictionary<string, string>();

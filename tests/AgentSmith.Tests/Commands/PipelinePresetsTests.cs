@@ -8,6 +8,7 @@ public class PipelinePresetsTests
 {
     [Theory]
     [InlineData("code")]
+    [InlineData("fast-edit")]
     [InlineData("init-project")]
     [InlineData("security-scan")]
     public void TryResolve_KnownPreset_ReturnsCommands(string name)
@@ -64,6 +65,32 @@ public class PipelinePresetsTests
     }
 
     [Fact]
+    public void FastEdit_SkipsSpecificationCeremony_ButKeepsSandboxImplementationAndDraftPr()
+    {
+        var fast = PipelinePresets.FastEdit;
+
+        fast.Should().ContainInOrder(
+            CommandNames.FetchTicket,
+            CommandNames.CheckoutSource,
+            CommandNames.RunPreflight,
+            CommandNames.AgenticMaster,
+            CommandNames.MasterOpenQuestions,
+            CommandNames.WriteRunResult,
+            CommandNames.CommitAndPR);
+        fast.Should().NotContain(CommandNames.ScopeRepos)
+            .And.NotContain(CommandNames.AnalyzeCode)
+            .And.NotContain(CommandNames.DeriveSpec)
+            .And.NotContain(CommandNames.ReviewSpecs)
+            .And.NotContain(CommandNames.SpecGate)
+            .And.NotContain(CommandNames.SpecSequence)
+            .And.NotContain(CommandNames.ReviewSpecDiff);
+        PipelinePresets.ExpectsCodeChanges(PipelinePresets.FastEditName).Should().BeTrue();
+        PipelinePresets.ParksOpenQuestions(PipelinePresets.FastEditName).Should().BeTrue();
+        PipelinePresets.MasterFor(PipelinePresets.FastEditName).Should().Be(PipelinePresets.CodingMaster);
+        PipelinePresets.CatalogPipelineName(PipelinePresets.FastEditName).Should().Be(PipelinePresets.CodeName);
+    }
+
+    [Fact]
     public void SpecSequence_Splice_ContainsNoPlanCommands()
     {
         // p0394a: the ratified spec is the run's single planning artifact — the
@@ -100,6 +127,8 @@ public class PipelinePresetsTests
         // build+test verification via its real run_command calls.
         PipelinePresets.Code.Should().NotContain("TestCommand");
         PipelinePresets.Code.Should().Contain(CommandNames.CommitAndPR);
+        PipelinePresets.FastEdit.Should().NotContain("TestCommand");
+        PipelinePresets.FastEdit.Should().Contain(CommandNames.CommitAndPR);
     }
 
     [Fact]

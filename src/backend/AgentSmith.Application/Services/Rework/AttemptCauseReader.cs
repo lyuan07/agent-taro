@@ -46,7 +46,8 @@ public sealed class AttemptCauseReader(
 
     private async Task<ReworkAct?> OperatorAsync(PipelineContext pipeline, CancellationToken cancellationToken)
     {
-        if (pipeline.TryGet<string>(ContextKeys.PipelineName, out var name) && name is not null && name != PipelinePresets.CodeName)
+        if (pipeline.TryGet<string>(ContextKeys.PipelineName, out var name) && name is not null
+            && !PipelinePresets.ExpectsCodeChanges(name))
             return null;
         if (!pipeline.TryGet<Ticket>(ContextKeys.Ticket, out var ticket) || ticket is null) return null;
         var record = await approvals.ResolveAsync(pipeline, TicketKeyFactory.For(ticket, pipeline), cancellationToken);

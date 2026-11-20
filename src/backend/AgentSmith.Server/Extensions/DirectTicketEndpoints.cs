@@ -26,11 +26,12 @@ internal static class DirectTicketEndpoints
         return app;
     }
 
-    internal sealed record DirectTicketRequest(string Title, string? Description);
+    internal sealed record DirectTicketRequest(string Title, string? Description, string? ExecutionMode);
+    internal sealed record DirectTicketRunRequest(string? ExecutionMode);
     internal sealed record DirectTicketProject(string Name, IReadOnlyList<string> Repos);
     internal sealed record DirectTicketResponse(
         string Project, string TicketId, string Title, string? TicketUrl,
-        string? RunId, string State, string? Note);
+        string? RunId, string State, string? Note, string ExecutionMode);
 
     private static IResult ProjectsAsync(
         ClaimsPrincipal user, SpecDialogProjectCatalog catalog, CallerProjectScope scopes)
@@ -64,16 +65,19 @@ internal static class DirectTicketEndpoints
             TicketTitle.Fit(title), description.Length == 0 ? title : description,
             labels: [], kinds.For(resolved, TicketFilingRole.Chat), cancellationToken);
 
+        var mode = NormalizeExecutionMode(request?.ExecutionMode);
+        if (mode is null)
+            return Results.Text("Choose 'fast' or 'big'.", "text/plain", statusCode: StatusCodes.Status400BadRequest);
         var launch = await launcher.LaunchAsync(
-            resolved.Name, created.Id.Value, PipelinePresets.CodeName, cancellationToken);
+            resolved.Name, created.Id.Value, PipelineFor(mode), cancellationToken);
         var state = launch.RunId is null ? "created" : launch.WaitReason is null ? "running" : "queued";
         var note = launch.RunId is null ? launch.Refusal : launch.WaitReason;
         return Results.Ok(new DirectTicketResponse(
-            resolved.Name, created.Id.Value, title, created.WebUrl, launch.RunId, state, note));
+            resolved.Name, created.Id.Value, title, created.WebUrl, launch.RunId, state, note, mode));
     }
 
     internal static async Task<IResult> RunExistingAsync(
-        string project, string ticketId,
+        string project, string ticketId, DirectTicketRunRequest? request,
         IConfigurationLoader configLoader, ServerContext serverContext,
         ChatTicketRunLauncher launcher, CancellationToken cancellationToken)
     {
@@ -86,11 +90,26 @@ internal static class DirectTicketEndpoints
         if (!config.Projects.TryGetValue(decodedProject, out var resolved))
             return Results.Text($"Project '{decodedProject}' is not configured.", "text/plain", statusCode: StatusCodes.Status404NotFound);
 
+        var mode = NormalizeExecutionMode(request?.ExecutionMode);
+        if (mode is null)
+            return Results.Text("Choose 'fast' or 'big'.", "text/plain", statusCode: StatusCodes.Status400BadRequest);
         var launch = await launcher.LaunchAsync(
-            resolved.Name, decodedTicketId, PipelinePresets.CodeName, cancellationToken);
+            resolved.Name, decodedTicketId, PipelineFor(mode), cancellationToken);
         var state = launch.RunId is null ? "created" : launch.WaitReason is null ? "running" : "queued";
         var note = launch.RunId is null ? launch.Refusal : launch.WaitReason;
         return Results.Ok(new DirectTicketResponse(
-            resolved.Name, decodedTicketId, string.Empty, null, launch.RunId, state, note));
+            resolved.Name, decodedTicketId, string.Empty, null, launch.RunId, state, note, mode));
     }
+
+    internal static string PipelineFor(string executionMode) =>
+        executionMode == "fast" ? PipelinePresets.FastEditName : PipelinePresets.CodeName;
+
+    private static string? NormalizeExecutionMode(string? executionMode) =>
+        executionMode?.Trim().ToLowerInvariant() switch
+        {
+            null or "" => "big",
+            "fast" => "fast",
+            "big" => "big",
+            _ => null,
+        };
 }

@@ -50,7 +50,7 @@ public static class PipelineExecutionExtensions
         // p0356: the sandbox toolchain probe feeding the master's capability line.
         services.AddTransient<ISandboxToolchainProbe, SandboxToolchainProbe>();
         services.TryAddSingleton<ICapacityQueue, Spawning.NoOpCapacityQueue>();
-        services.AddSingleton<IStepDataFlow, CodeDataFlow>(); // p0393
+        services.AddSingleton<IStepDataFlow, CodeDataFlow>().AddSingleton<IStepDataFlow, FastEditDataFlow>(); // p0393
         services.AddSingleton<IStepDataFlow, InitProjectDataFlow>();
         services.AddSingleton<IStepDataFlow, SecurityScanDataFlow>();
         services.AddSingleton<IStepDataFlow, ApiSecurityScanDataFlow>();

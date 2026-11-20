@@ -44,7 +44,7 @@ public sealed class RunDeletionRepository(IUnitOfWork unitOfWork, IUniqueViolati
     {
         if (violations is null) return;
         var tickets = await unitOfWork.Set<Run>().AsNoTracking()
-            .Where(r => ids.Contains(r.Id) && r.Pipeline == PipelinePresets.CodeName && r.TicketId != "")
+            .Where(r => ids.Contains(r.Id) && PipelinePresets.CodeChangingNames.Contains(r.Pipeline) && r.TicketId != "")
             .Select(r => new { r.Project, r.TicketId }).Distinct().ToListAsync(ct);
         var now = DateTimeOffset.UtcNow;
         var ledger = new ReworkLedgerRepository(unitOfWork, violations);

@@ -27,7 +27,7 @@ public sealed class TicketReviewsReader(
     {
         if (projects.Of(project) is not { } resolved) return null;
         var code = (await runQuery.ForTicketAsync(project, ticketId, ct))
-            .Where(r => r.Run.Pipeline == PipelinePresets.CodeName).ToList();
+            .Where(r => PipelinePresets.ExpectsCodeChanges(r.Run.Pipeline)).ToList();
         var key = TicketKey.For(resolved.Tracker.Type.ToString().ToLowerInvariant(), ticketId).Value;
         var record = await approvals.GetAsync(resolved.Tracker.Name, key, ct);
         if (code.Count == 0 && record is null) return null;

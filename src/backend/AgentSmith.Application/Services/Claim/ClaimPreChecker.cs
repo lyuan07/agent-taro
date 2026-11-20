@@ -38,7 +38,7 @@ internal static class ClaimPreChecker
         // the exemption moved with it. It follows that a claim naming `code` is never refused
         // as un-routed; the claim still has to name a real project with a trigger, and the
         // ticket still has to have carried the framework's own label to be bound at all.
-        if (string.Equals(pipelineName, PipelinePresets.CodeName, StringComparison.OrdinalIgnoreCase))
+        if (PipelinePresets.ExpectsCodeChanges(pipelineName))
             return true;
 
         // 2026-09-16-a4d7: an undeclared default still routes to the fallback, so the

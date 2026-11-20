@@ -50,7 +50,8 @@ public sealed class FiledTicketRows(
             .Select(a => new Filing(a.Tracker, a.TicketKey, a.TicketId, a.Project, a.ContentJson, a.ApprovedAt))
             .ToListAsync(ct);
         if (filings.Count == 0) return [];
-        var runs = uow.Set<Run>().AsNoTracking().Where(r => r.Pipeline == PipelinePresets.CodeName && r.TicketId != "");
+        var runs = uow.Set<Run>().AsNoTracking()
+            .Where(r => PipelinePresets.CodeChangingNames.Contains(r.Pipeline) && r.TicketId != "");
         if (ticketId is not null) runs = runs.Where(r => r.TicketId == ticketId);
         var resolved = new Dictionary<string, ResolvedProject?>(StringComparer.Ordinal);
         ResolvedProject? Of(string project) =>

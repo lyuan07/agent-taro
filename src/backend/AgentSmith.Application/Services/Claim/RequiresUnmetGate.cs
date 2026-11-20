@@ -20,7 +20,7 @@ public sealed class RequiresUnmetGate(UnmetTicketRequirements requirements)
     {
         ArgumentNullException.ThrowIfNull(request);
         ArgumentNullException.ThrowIfNull(config);
-        if (request.PipelineName != PipelinePresets.CodeName
+        if (!PipelinePresets.ExpectsCodeChanges(request.PipelineName)
             || !config.Projects.TryGetValue(request.ProjectName, out var project)) return null;
         var tracker = project.Tracker;
         var key = TicketKey.For(tracker.Type.ToString().ToLowerInvariant(), request.TicketId.Value).Value;

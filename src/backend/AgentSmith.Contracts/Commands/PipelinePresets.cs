@@ -23,6 +23,7 @@ public static partial class PipelinePresets
         All = new Dictionary<string, IReadOnlyList<string>>(StringComparer.OrdinalIgnoreCase)
         {
             [CodeName] = Code,
+            [FastEditName] = FastEdit,
             ["init-project"] = InitProject,
             ["mad-discussion"] = MadDiscussion,
             ["legal-analysis"] = LegalAnalysis,
@@ -41,6 +42,7 @@ public static partial class PipelinePresets
     private static readonly Dictionary<string, PipelineType> PipelineTypes = new(StringComparer.OrdinalIgnoreCase)
     {
         [CodeName] = PipelineType.Hierarchical,
+        [FastEditName] = PipelineType.Hierarchical,
         ["init-project"] = PipelineType.Discussion,
         ["security-scan"] = PipelineType.Structured,
         ["api-security-scan"] = PipelineType.Structured,
@@ -65,10 +67,13 @@ public static partial class PipelinePresets
     // fragile. p0393 collapsed the four coding presets into one, so the list is one
     // entry; it stays a list rather than becoming `== CodeName` because the property
     // being asserted is "this preset ships code", which a future preset may also have.
-    private static readonly HashSet<string> CodeChangingPresets = new(StringComparer.OrdinalIgnoreCase)
-    {
+    public static readonly IReadOnlyList<string> CodeChangingNames =
+    [
         CodeName,
-    };
+        FastEditName,
+    ];
+
+    private static readonly HashSet<string> CodeChangingPresets = new(CodeChangingNames, StringComparer.OrdinalIgnoreCase);
 
     /// <summary>
     /// p0241: true when the preset is expected to modify source. p0421: this no longer

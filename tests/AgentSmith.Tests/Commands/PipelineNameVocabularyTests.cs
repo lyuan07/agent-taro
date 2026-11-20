@@ -38,6 +38,7 @@ public sealed class PipelineNameVocabularyTests
         var publishers = PipelinePresets.Names
             .Where(n => PipelinePresets.TryResolve(n)!
                 .Contains(CommandNames.PipelineNameInitializer, StringComparer.Ordinal))
+            .Select(PipelinePresets.CatalogPipelineName)
             .ToList();
 
         publishers.Should().BeSubsetOf(declared,

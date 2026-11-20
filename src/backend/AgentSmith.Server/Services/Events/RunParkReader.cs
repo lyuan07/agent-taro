@@ -51,7 +51,7 @@ public sealed class RunParkReader
             .Select(r => new { r.Project, r.TicketId }).FirstOrDefaultAsync(ct);
         var next = ticket is null || ticket.TicketId.Length == 0 ? null : await uow.Set<Run>().AsNoTracking()
             .Where(r => r.Project == ticket.Project && r.TicketId == ticket.TicketId
-                && r.Pipeline == PipelinePresets.CodeName && string.Compare(r.Id, runId) > 0)
+                && PipelinePresets.CodeChangingNames.Contains(r.Pipeline) && string.Compare(r.Id, runId) > 0)
             .Join(uow.Set<RunAttempt>(), r => r.Id, a => a.RunId, (r, a) => new { r.Id, a.CauseAt, a.CauseActor })
             .OrderBy(x => x.Id).FirstOrDefaultAsync(ct);
         return new RunComputeParkView(RunParkKinds.Handback, asked.At, null, next?.CauseAt, next?.CauseActor, null);

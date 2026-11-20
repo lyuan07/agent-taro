@@ -37,7 +37,7 @@ public sealed class ParkedRunRepository(IUnitOfWork unitOfWork)
         var runs = unitOfWork.Set<Run>().AsNoTracking();
         return await runs
             .Where(r => r.FinishedAt == null && !r.CancelRequested && r.Status == RunStatuses.WaitingForInput
-                && r.Pipeline == PipelinePresets.CodeName && r.TicketId != ""
+                && PipelinePresets.CodeChangingNames.Contains(r.Pipeline) && r.TicketId != ""
                 && !unitOfWork.Set<RunCheckpoint>().Any(c => c.RunId == r.Id && c.ResumedAt != null)
                 && !unitOfWork.Set<QueuedTicket>().Any(q => q.ReservedRunId == r.Id))
             .OrderBy(r => r.Id)
@@ -45,7 +45,7 @@ public sealed class ParkedRunRepository(IUnitOfWork unitOfWork)
             {
                 r.Id, r.Project, r.TicketId,
                 Newer = runs.Where(n => n.Project == r.Project && n.TicketId == r.TicketId
-                        && n.Pipeline == PipelinePresets.CodeName && string.Compare(n.Id, r.Id) > 0
+                        && PipelinePresets.CodeChangingNames.Contains(n.Pipeline) && string.Compare(n.Id, r.Id) > 0
                         && unitOfWork.Set<RunStep>().Any(s => s.RunId == n.Id))
                     .OrderByDescending(n => n.Id).Select(n => n.Id).FirstOrDefault(),
             })

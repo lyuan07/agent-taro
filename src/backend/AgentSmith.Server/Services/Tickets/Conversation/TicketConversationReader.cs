@@ -27,7 +27,8 @@ public sealed class TicketConversationReader(
         string project, string ticketId, bool mayReadTranscript, CancellationToken ct)
     {
         if (projects.Of(project) is not { } resolved) return null;
-        var code = (await runQuery.ForTicketAsync(project, ticketId, ct)).Where(r => r.Run.Pipeline == PipelinePresets.CodeName).ToList();
+        var code = (await runQuery.ForTicketAsync(project, ticketId, ct))
+            .Where(r => PipelinePresets.ExpectsCodeChanges(r.Run.Pipeline)).ToList();
         var session = await transcript.SessionAsync(resolved, ticketId, ct);
         if (code.Count == 0 && session is null) return null;
         var ordered = attempts.Of(code).Select(a => a.Run).ToList();

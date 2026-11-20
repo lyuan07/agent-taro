@@ -23,7 +23,7 @@ public sealed class RunRetryGate(
         string project, string ticketId, string runId, RetryOrigin origin, CancellationToken ct)
     {
         var code = (await runQuery.ForTicketAsync(project, ticketId, ct))
-            .Where(r => r.Run.Pipeline == PipelinePresets.CodeName).ToList();
+            .Where(r => PipelinePresets.ExpectsCodeChanges(r.Run.Pipeline)).ToList();
         RetryRefusalView Refuse(string reason, string text) => new(reason, text, project, ticketId);
         var head = attempts.Head(code).Run;
         if (head.Id != runId && head.Status == RunStatuses.Queued)

@@ -24,7 +24,7 @@ internal sealed class BoundaryStopGate(IPreviousAttemptReader attempts)
     public async Task<ClaimResult?> RefusalAsync(ClaimRequest request, CancellationToken cancellationToken)
     {
         ArgumentNullException.ThrowIfNull(request);
-        if (request.PipelineName != PipelinePresets.CodeName || AdmitsStart(request.InitialContext)) return null;
+        if (!PipelinePresets.ExpectsCodeChanges(request.PipelineName) || AdmitsStart(request.InitialContext)) return null;
         var latest = await attempts.LatestAsync(
             request.ProjectName, request.TicketId.Value, request.ExistingRunId, cancellationToken);
         return latest is { StoppedAtBoundary: true }

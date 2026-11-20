@@ -18,7 +18,7 @@ public sealed class TicketTextReader(
     public async Task<TicketTextView?> ReadAsync(string project, string ticketId, CancellationToken ct)
     {
         var code = (await runQuery.ForTicketAsync(project, ticketId, ct))
-            .Where(r => r.Run.Pipeline == PipelinePresets.CodeName).ToList();
+            .Where(r => PipelinePresets.ExpectsCodeChanges(r.Run.Pipeline)).ToList();
         if (code.Count == 0) return null;
         var read = projects.Of(project) is { } resolved
             ? await tracker.ReadAsync(resolved, ticketId, ct)

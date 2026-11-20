@@ -33,7 +33,8 @@ public sealed class TicketBetweenAttemptsChecker(
     public static readonly TimeSpan ReusedFor = TimeSpan.FromMinutes(5);
 
     public async Task CheckAsync(string project, string ticketId, CancellationToken ct) =>
-        await CheckAsync([.. (await runs.ForTicketAsync(project, ticketId, ct)).Where(r => r.Run.Pipeline == PipelinePresets.CodeName)], ct);
+        await CheckAsync([.. (await runs.ForTicketAsync(project, ticketId, ct))
+            .Where(r => PipelinePresets.ExpectsCodeChanges(r.Run.Pipeline))], ct);
 
     /// <param name="code">The ticket's code-pipeline runs, as the detail read already holds them.</param>
     public async Task CheckAsync(IReadOnlyList<TicketRunRow> code, CancellationToken ct)

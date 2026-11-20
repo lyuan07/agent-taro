@@ -34,7 +34,7 @@ public sealed class SeriesRunwayReader(
     public async Task<SeriesRunwayRead?> ReadAsync(string project, string ticketId, CancellationToken ct)
     {
         var code = (await runQuery.ForTicketAsync(project, ticketId, ct))
-            .Where(r => r.Run.Pipeline == PipelinePresets.CodeName).ToList();
+            .Where(r => PipelinePresets.ExpectsCodeChanges(r.Run.Pipeline)).ToList();
         if (code.Count == 0) return null;
         var tried = attempts.Of(code).Select(r => r.Run).ToList();
         var newest = code.Where(r => r.Run.Status != RunStatuses.Queued).MaxBy(r => r.Run.Id, StringComparer.Ordinal)?.Run;

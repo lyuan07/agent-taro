@@ -26,7 +26,7 @@ public sealed class TicketListQuery(IServiceScopeFactory scopes)
         // Run.Steps is an unmapped holder (RunChildConfiguration), so the EXISTS is spelled out.
         var steps = uow.Set<RunStep>();
         var runs = uow.Set<Run>().AsNoTracking()
-            .Where(r => r.Pipeline == PipelinePresets.CodeName && r.TicketId != "").Within(project);
+            .Where(r => PipelinePresets.CodeChangingNames.Contains(r.Pipeline) && r.TicketId != "").Within(project);
         var rows = await runs.OrderByDescending(r => r.Id).Take(Ceiling + 1)
             .Select(r => new TicketRunRow(new Run
             {

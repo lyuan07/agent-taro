@@ -36,7 +36,7 @@ public sealed class TicketDetailReader(
     public async Task<TicketDetailView?> ReadAsync(string project, string ticketId, CancellationToken ct)
     {
         var rows = await runQuery.ForTicketAsync(project, ticketId, ct);
-        var code = rows.Where(r => r.Run.Pipeline == PipelinePresets.CodeName).ToList();
+        var code = rows.Where(r => PipelinePresets.ExpectsCodeChanges(r.Run.Pipeline)).ToList();
         var derived = await derivations.OfAsync(rows.Select(r => r.Run), ct);
         var derivedCost = derived.Sum(d => d.Cost);
         if (code.Count == 0)
@@ -71,5 +71,5 @@ public sealed class TicketDetailReader(
 
     private static TicketOtherRunView Other(TicketRunRow row) =>
         new(row.Run.Id, row.Run.Pipeline, row.Run.Status, row.Run.StartedAt, row.Run.FinishedAt,
-            row.Run.CostTotalUsd, NeverStarted: row.Run.Pipeline == PipelinePresets.CodeName);
+            row.Run.CostTotalUsd, NeverStarted: PipelinePresets.ExpectsCodeChanges(row.Run.Pipeline));
 }

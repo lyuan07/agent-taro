@@ -13,7 +13,10 @@ export interface DirectTicketResult {
   runId: string | null;
   state: "created" | "queued" | "running";
   note: string | null;
+  executionMode: DirectTicketExecutionMode;
 }
+
+export type DirectTicketExecutionMode = "fast" | "big";
 
 export function fetchDirectTicketProjects(signal?: AbortSignal): Promise<DirectTicketProject[]> {
   return getJson<DirectTicketProject[]>("/api/direct-tickets/projects", signal);
@@ -23,12 +26,13 @@ export function createAndRunTicket(
   project: string,
   title: string,
   description: string,
+  executionMode: DirectTicketExecutionMode,
   signal?: AbortSignal,
 ): Promise<DirectTicketResult> {
   return sendJson<DirectTicketResult>(
     "POST",
     `/api/direct-tickets/${encodeURIComponent(project)}`,
-    { title, description },
+    { title, description, executionMode },
     signal,
   );
 }
@@ -36,12 +40,13 @@ export function createAndRunTicket(
 export function startDirectTicketRun(
   project: string,
   ticketId: string,
+  executionMode: DirectTicketExecutionMode,
   signal?: AbortSignal,
 ): Promise<DirectTicketResult> {
   return sendJson<DirectTicketResult>(
     "POST",
     `/api/direct-tickets/${encodeURIComponent(project)}/${encodeURIComponent(ticketId)}/run`,
-    {},
+    { executionMode },
     signal,
   );
 }

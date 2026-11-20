@@ -25,7 +25,7 @@ public sealed class TicketSeriesReader(
     public async Task<TicketSeriesView?> ReadAsync(string project, string ticketId, string? runId, CancellationToken ct)
     {
         var code = (await runQuery.ForTicketAsync(project, ticketId, ct))
-            .Where(r => r.Run.Pipeline == PipelinePresets.CodeName).ToList();
+            .Where(r => PipelinePresets.ExpectsCodeChanges(r.Run.Pipeline)).ToList();
         if (code.Count == 0) return null;
         var numbers = attempts.Of(code).Select((a, i) => (a.Run.Id, Number: i + 1))
             .ToDictionary(a => a.Id, a => a.Number, StringComparer.Ordinal);

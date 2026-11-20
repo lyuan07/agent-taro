@@ -28,11 +28,10 @@ public sealed class PipelineNameInitializerHandler(
     {
         var resolved = context.Pipeline.Get<ResolvedPipelineConfig>(ContextKeys.ResolvedPipeline);
         var concepts = conceptsFactory(context.Pipeline);
-        // 2026-09-25-e5b1: the resolved name IS the published name. p0393 had aliases to
-        // canonicalise here; with the alias map gone a run can only have been started under a
-        // name the presets declare, and SetEnum still rejects anything the catalog vocabulary
-        // does not — a typo fails loudly rather than mis-keying every downstream rule.
-        var published = resolved.PipelineName;
+        // Fast edit is a different execution path, not a different skill family. Publish the
+        // catalog's existing `code` vocabulary value so it loads the same coding master without
+        // requiring every operator-pinned catalog to learn a product-specific UI mode.
+        var published = PipelinePresets.CatalogPipelineName(resolved.PipelineName);
         concepts.SetEnum("pipeline_name", published);
         logger.LogDebug("Published pipeline_name={Name}", published);
         return Task.FromResult(CommandResult.Ok($"pipeline_name={published}"));

@@ -27,7 +27,7 @@ public sealed class DbReworkNudges(IServiceScopeFactory scopes) : IReworkNudges,
         using var scope = scopes.CreateScope();
         var run = await scope.ServiceProvider.GetRequiredService<IUnitOfWork>().Set<Run>().AsNoTracking().Where(r => r.Id == runId)
             .Select(r => new { r.Project, r.TicketId, r.Pipeline }).FirstOrDefaultAsync(cancellationToken);
-        if (run is null || run.Pipeline != PipelinePresets.CodeName || string.IsNullOrEmpty(run.TicketId)) return;
+        if (run is null || !PipelinePresets.ExpectsCodeChanges(run.Pipeline) || string.IsNullOrEmpty(run.TicketId)) return;
         await scope.ServiceProvider.GetRequiredService<ReworkLedgerRepository>().RaiseAsync(run.Project, run.TicketId, at, cancellationToken);
     }
 }

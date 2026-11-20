@@ -22,7 +22,8 @@ public sealed class NamedPullRequestReader(IUnitOfWork unitOfWork)
         ReadAsync(CodeRuns().Where(r => runIds.Contains(r.Id)), ct);
 
     private IQueryable<Run> CodeRuns() =>
-        unitOfWork.Set<Run>().AsNoTracking().Where(r => r.Pipeline == PipelinePresets.CodeName && r.PullRequestsJson != null);
+        unitOfWork.Set<Run>().AsNoTracking()
+            .Where(r => PipelinePresets.CodeChangingNames.Contains(r.Pipeline) && r.PullRequestsJson != null);
 
     private static async Task<IReadOnlyList<NamedPullRequest>> ReadAsync(IQueryable<Run> runs, CancellationToken ct)
     {

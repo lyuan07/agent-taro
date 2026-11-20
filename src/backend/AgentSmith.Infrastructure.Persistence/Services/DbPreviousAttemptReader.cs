@@ -24,10 +24,10 @@ public sealed class DbPreviousAttemptReader(IServiceScopeFactory scopeFactory, I
         var uow = scope.ServiceProvider.GetRequiredService<IUnitOfWork>();
         var run = await uow.Set<Run>().AsNoTracking()
             .Where(r => r.Project == project && r.TicketId == ticketId
-                && r.Pipeline == PipelinePresets.CodeName && r.Status != RunStatuses.Queued
+                && PipelinePresets.CodeChangingNames.Contains(r.Pipeline) && r.Status != RunStatuses.Queued
                 && (excludingRunId == null || r.Id != excludingRunId))
             .OrderByDescending(r => r.Id)
-            .Select(r => new { r.Id, r.Status, r.StartedAt, r.FinishedAt, r.ActsReadAt, r.CancelReason })
+            .Select(r => new { r.Id, r.Pipeline, r.Status, r.StartedAt, r.FinishedAt, r.ActsReadAt, r.CancelReason })
             .FirstOrDefaultAsync(cancellationToken);
         if (run is null) return null;
         // 2026-10-13-9a59n: the Retry a person asked of this attempt, a row of the run.
@@ -35,6 +35,7 @@ public sealed class DbPreviousAttemptReader(IServiceScopeFactory scopeFactory, I
             .Select(q => new { q.RequestedBy, q.RequestedAt }).FirstOrDefaultAsync(cancellationToken);
         return new PreviousAttempt(run.Id, run.Status, run.StartedAt, run.FinishedAt is not null)
         {
+            Pipeline = run.Pipeline,
             RetryRequestedBy = retry?.RequestedBy,
             RetryRequestedAt = retry?.RequestedAt,
             PullRequestUrls = await OpenedPullRequestsAsync(uow, project, ticketId, cancellationToken),
@@ -57,7 +58,7 @@ public sealed class DbPreviousAttemptReader(IServiceScopeFactory scopeFactory, I
         using var scope = scopeFactory.CreateScope();
         return await scope.ServiceProvider.GetRequiredService<IUnitOfWork>().Set<Run>().AsNoTracking()
             .AnyAsync(r => r.Project == project && r.TicketId == ticketId
-                && r.Pipeline == PipelinePresets.CodeName && r.Status == RunStatuses.Queued, cancellationToken);
+                && PipelinePresets.CodeChangingNames.Contains(r.Pipeline) && r.Status == RunStatuses.Queued, cancellationToken);
     }
 
     // 2026-10-08-e8b9d: the newest opened URL per repo over the ticket's code runs — an attempt that
@@ -67,7 +68,7 @@ public sealed class DbPreviousAttemptReader(IServiceScopeFactory scopeFactory, I
     {
         var rows = await uow.Set<Run>().AsNoTracking()
             .Where(r => r.Project == project && r.TicketId == ticketId
-                && r.Pipeline == PipelinePresets.CodeName && r.PullRequestsJson != null)
+                && PipelinePresets.CodeChangingNames.Contains(r.Pipeline) && r.PullRequestsJson != null)
             .OrderByDescending(r => r.Id).Take(20).Select(r => r.PullRequestsJson).ToListAsync(cancellationToken);
         var urls = new Dictionary<string, string>(StringComparer.Ordinal);
         foreach (var json in rows)

@@ -22,7 +22,7 @@ public sealed class DecidedDefaults(IServiceScopeFactory scopeFactory) : IDecide
         using var scope = scopeFactory.CreateScope();
         var uow = scope.ServiceProvider.GetRequiredService<IUnitOfWork>();
         var codeRuns = uow.Set<Run>().Where(r => r.Project == project && r.TicketId == ticketId
-            && r.Pipeline == PipelinePresets.CodeName).Select(r => r.Id);
+            && PipelinePresets.CodeChangingNames.Contains(r.Pipeline)).Select(r => r.Id);
         var rows = await uow.Set<RunDefaultDecision>().AsNoTracking()
             .Where(d => d.Verdict != DefaultDecisionVerdicts.Pending
                 && (codeRuns.Contains(d.RunId) || (conversation != null && d.Conversation == conversation)))

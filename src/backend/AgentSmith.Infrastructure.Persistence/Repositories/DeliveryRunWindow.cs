@@ -13,7 +13,9 @@ namespace AgentSmith.Infrastructure.Persistence.Repositories;
 public static class DeliveryRunWindow
 {
     public static IQueryable<Run> InWindow(this IQueryable<Run> runs, ProjectScope scope, string fromId, string toId) =>
-        runs.Of(PipelinePresets.CodeName, scope, fromId, toId);
+        runs.Where(r => PipelinePresets.CodeChangingNames.Contains(r.Pipeline) && r.TicketId != ""
+                        && string.Compare(r.Id, fromId) >= 0 && string.Compare(r.Id, toId) < 0)
+            .Within(scope);
 
     public static IQueryable<Run> DerivationsInWindow(this IQueryable<Run> runs, ProjectScope scope, string fromId, string toId) =>
         runs.Of(PipelinePresets.SpecDeriveName, scope, fromId, toId);

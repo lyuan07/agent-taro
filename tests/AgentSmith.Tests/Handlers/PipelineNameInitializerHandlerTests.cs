@@ -69,6 +69,17 @@ public sealed class PipelineNameInitializerHandlerTests
     }
 
     [Fact]
+    public async Task ExecuteAsync_FastEdit_ReusesTheCatalogCodeSkillFamily()
+    {
+        var pipeline = PipelineFor(PipelinePresets.FastEditName);
+
+        await _sut.ExecuteAsync(new PipelineNameInitializerContext(pipeline), CancellationToken.None);
+
+        RunStateConceptsTestFactory.Default(pipeline)
+            .GetEnum("pipeline_name").Should().Be(PipelinePresets.CodeName);
+    }
+
+    [Fact]
     public async Task ExecuteAsync_PipelineNotInEnum_ThrowsAtSetEnum()
     {
         // Defensive: typo / unknown preset still fails loud at the concept

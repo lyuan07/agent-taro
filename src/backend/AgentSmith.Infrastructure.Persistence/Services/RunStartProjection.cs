@@ -58,7 +58,7 @@ public sealed class RunStartProjection(
     private async Task AnnounceAsync(Run run, CancellationToken ct)
     {
         // 2026-10-26-bdd0e: a spec derivation's start refreshes the ticket page too.
-        if (activity is null || run.Pipeline is not (PipelinePresets.CodeName or PipelinePresets.SpecDeriveName) || string.IsNullOrEmpty(run.TicketId)
+        if (activity is null || (!PipelinePresets.ExpectsCodeChanges(run.Pipeline) && run.Pipeline != PipelinePresets.SpecDeriveName) || string.IsNullOrEmpty(run.TicketId)
             || string.IsNullOrEmpty(run.Platform) || string.IsNullOrEmpty(run.Project)) return;
         try
         {
