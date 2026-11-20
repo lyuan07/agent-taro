@@ -10,7 +10,7 @@ namespace AgentSmith.Server.Services.Tickets;
 /// </summary>
 public sealed class TicketSummaryComposer(
     TicketAttempts attempts, TicketBucketRule buckets, TicketAttemptMarker marker, TicketKeyResolver keys,
-    Checks.TicketStuckRule stuck)
+    Checks.TicketStuckRule stuck, TicketProjects projects)
 {
     /// <summary>The spec status of a spec that was built through.</summary>
     private const string DoneSpec = "done";
@@ -48,7 +48,10 @@ public sealed class TicketSummaryComposer(
             [.. ordered.Select(a => marker.Mark(a.Run, live, specStatuses, launches))], pullRequests,
             record?.Cause, record?.TrackerState, record?.WebUrl,
             UnchangedSinceLastAttempt: unchanged, CheckedAt: check?.CheckedAt, Landing: state.Landing,
-            Closed: TicketClosedView.Of(closed));
+            Closed: TicketClosedView.Of(closed))
+        {
+            Repositories = projects.Of(head.Project)?.Repos.Select(repo => repo.Name).ToList() ?? [],
+        };
         return standing?.Apply(summary) ?? summary;
     }
 

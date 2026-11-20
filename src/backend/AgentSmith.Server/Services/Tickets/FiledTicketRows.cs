@@ -79,14 +79,16 @@ public sealed class FiledTicketRows(
                 titles.GetValueOrDefault((e.Tracker, e.RequiredTicketKey)) ?? Name(e.RequiredTicketId))).ToList();
             rows.Add(Compose(filing, record, landed.GetValueOrDefault((filing.Tracker, filing.TicketKey)), waits,
                 type?.ToString().ToLowerInvariant(), record.Set.Goal ?? Name(filing.TicketId),
-                closed.GetValueOrDefault((filing.Tracker, filing.TicketKey))));
+                closed.GetValueOrDefault((filing.Tracker, filing.TicketKey)),
+                Of(filing.Project)?.Repos.Select(repo => repo.Name).ToList() ?? []));
         }
         return rows;
     }
 
     // A landing makes it done; else a close mark closes it (a never-run ticket has no attempt or entry to bring it back).
     private static TicketSummaryView Compose(Filing filing, SpecApprovalRecord record, TicketLandingFact? landing,
-        IReadOnlyList<TicketWaitsForView> waits, string? platform, string title, TicketClosedMark? closed)
+        IReadOnlyList<TicketWaitsForView> waits, string? platform, string title, TicketClosedMark? closed,
+        IReadOnlyList<string> repositories)
     {
         var bucket = landing is not null ? TicketBucket.Done : closed is not null ? TicketBucket.Closed
             : waits.Count > 0 ? TicketBucket.Blocked : TicketBucket.Filed;
@@ -94,6 +96,9 @@ public sealed class FiledTicketRows(
         return new TicketSummaryView(filing.Project, filing.TicketId, filing.TicketKey, platform, title, bucket,
             byHand is null ? null : TicketClosedKinds.ByHand, landing?.LandedAt ?? byHand?.ClosedAt ?? filing.ApprovedAt,
             0, 0m, string.Empty, string.Empty, null, null, null, 0, 0, [], [],
-            WaitsFor: waits, TicketText: record.TicketText, Closed: TicketClosedView.Of(closed));
+            WaitsFor: waits, TicketText: record.TicketText, Closed: TicketClosedView.Of(closed))
+        {
+            Repositories = repositories,
+        };
     }
 }

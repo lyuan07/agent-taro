@@ -25,14 +25,11 @@ internal static class DirectTicketEndpoints
             .Needs(Permissions.RunsControl).InProject(ProjectFrom.Route("project"));
         return app;
     }
-
-    internal sealed record DirectTicketRequest(string Title, string? Description, string? ExecutionMode);
+    internal sealed record DirectTicketRequest(string Title, string? Description, string? ExecutionMode, string? AttachmentDialogId);
     internal sealed record DirectTicketRunRequest(string? ExecutionMode);
     internal sealed record DirectTicketProject(string Name, IReadOnlyList<string> Repos);
-    internal sealed record DirectTicketResponse(
-        string Project, string TicketId, string Title, string? TicketUrl,
+    internal sealed record DirectTicketResponse(string Project, string TicketId, string Title, string? TicketUrl,
         string? RunId, string State, string? Note, string ExecutionMode);
-
     private static IResult ProjectsAsync(
         ClaimsPrincipal user, SpecDialogProjectCatalog catalog, CallerProjectScope scopes)
     {
@@ -45,10 +42,11 @@ internal static class DirectTicketEndpoints
     }
 
     internal static async Task<IResult> CreateAndRunAsync(
-        string project, DirectTicketRequest? request,
+        string project, DirectTicketRequest? request, ClaimsPrincipal user,
         IConfigurationLoader configLoader, ServerContext serverContext,
         ITicketProviderFactory ticketFactory, TicketKindResolver kinds,
-        ChatTicketRunLauncher launcher, CancellationToken cancellationToken)
+        ChatTicketRunLauncher launcher, DirectTicketAttachmentBinder attachments,
+        CancellationToken cancellationToken)
     {
         var title = request?.Title.Trim() ?? string.Empty;
         var description = request?.Description?.Trim() ?? string.Empty;
@@ -60,10 +58,17 @@ internal static class DirectTicketEndpoints
         if (!config.Projects.TryGetValue(decodedProject, out var resolved))
             return Results.Text($"Project '{decodedProject}' is not configured.", "text/plain", statusCode: StatusCodes.Status404NotFound);
 
+        var attachmentDialogId = request?.AttachmentDialogId?.Trim();
+        var attachment = await attachments.ResolveAsync(attachmentDialogId, resolved, user, cancellationToken);
+        if (attachment.Refusal is not null) return attachment.Refusal;
+
         var provider = ticketFactory.Create(resolved.Tracker);
         var created = await provider.CreateAsync(
             TicketTitle.Fit(title), description.Length == 0 ? title : description,
             labels: [], kinds.For(resolved, TicketFilingRole.Chat), cancellationToken);
+
+        await attachments.RecordAsync(
+            attachment.State, attachmentDialogId, resolved, created.Id.Value, title, description, CancellationToken.None);
 
         var mode = NormalizeExecutionMode(request?.ExecutionMode);
         if (mode is null)

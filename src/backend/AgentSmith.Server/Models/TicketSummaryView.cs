@@ -55,4 +55,8 @@ public sealed record TicketSummaryView(
     string? Landing = null,
     IReadOnlyList<TicketWaitsForView>? WaitsFor = null,
     bool? TicketText = null,
-    TicketClosedView? Closed = null);
+    TicketClosedView? Closed = null)
+{
+    /// <summary>The configured repositories this project can change.</summary>
+    public IReadOnlyList<string> Repositories { get; init; } = [];
+}

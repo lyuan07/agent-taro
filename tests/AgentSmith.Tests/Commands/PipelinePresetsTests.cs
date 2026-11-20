@@ -73,6 +73,7 @@ public class PipelinePresetsTests
             CommandNames.FetchTicket,
             CommandNames.CheckoutSource,
             CommandNames.RunPreflight,
+            CommandNames.MaterializeReferenceSets,
             CommandNames.AgenticMaster,
             CommandNames.MasterOpenQuestions,
             CommandNames.WriteRunResult,

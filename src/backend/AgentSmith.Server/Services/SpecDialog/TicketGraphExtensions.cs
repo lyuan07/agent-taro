@@ -13,6 +13,7 @@ internal static class TicketGraphExtensions
         services.AddScoped<TicketGraphFiler>();
         services.AddScoped<TicketGraphStarts>();
         services.AddScoped<GraphTicketApproval>();
+        services.AddScoped<DirectTicketAttachmentBinder>();
         services.AddScoped<TicketGraphLinks>();
         return services;
     }

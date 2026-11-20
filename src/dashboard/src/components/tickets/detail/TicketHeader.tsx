@@ -31,6 +31,12 @@ export function TicketHeader({ detail }: { detail: TicketDetail }) {
   const newest = attempts.length > 0 ? attempts[attempts.length - 1] : null;
   const cancelling = live.events.some((e) => e.type === EventType.RunCancelRequested);
   const parts: React.ReactNode[] = [];
+  parts.push(
+    <span key="project" data-testid="ticket-project-repos">
+      <b>{summary.project}</b>
+      {(summary.repositories ?? []).map((repo) => <span key={repo}> / <span className="mono">{repo}</span></span>)}
+    </span>,
+  );
   if (summary.webUrl) {
     const platform = summary.platform ? platformWords(summary.platform) : "tracker";
     parts.push(<a key="tracker" href={summary.webUrl} target="_blank" rel="noreferrer">{platform} ↗</a>);

@@ -154,7 +154,10 @@ describe("TicketList", () => {
   it("Row_OpensTheTicketPage", async () => {
     serve(list([ticket({ newestRunId: "r-9" })], { working: 1 }));
     renderTickets();
-    expect(await screen.findByTestId("ticket-row-shop-101")).toHaveAttribute("href", "/tickets/shop/101");
+    const row = await screen.findByTestId("ticket-row-shop-101");
+    expect(row).toHaveAttribute("href", "/tickets/shop/101");
+    expect(within(row).getByTestId("ticket-project-repos")).toHaveTextContent("shop");
+    expect(within(row).getByTestId("ticket-project-repos")).toHaveTextContent("shop-web");
   });
 
   it("StuckBucket_FetchesItsBucket_ShowsOnlyStuck_MarksItsRailEntry_AndPages", async () => {

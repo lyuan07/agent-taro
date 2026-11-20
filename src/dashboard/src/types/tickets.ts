@@ -100,6 +100,7 @@ export interface TicketPendingQuestion {
 
 export interface TicketSummary {
   project: string;
+  repositories?: string[];
   ticketId: string;
   ticketKey: string | null;
   platform: string | null;

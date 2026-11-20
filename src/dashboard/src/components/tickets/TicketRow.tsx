@@ -51,6 +51,12 @@ function RowLink({ ticket }: { ticket: TicketSummary }) {
           <span className="tick">{ticketLabel(ticket)}</span>
           <span className="ttl">{ticket.title ?? ticket.ticketId}</span>
         </div>
+        <div className="mt-1 flex flex-wrap items-center gap-1.5 text-[11px] text-stone-500" data-testid="ticket-project-repos">
+          <span className="font-semibold text-stone-600">{ticket.project}</span>
+          {(ticket.repositories ?? []).map((repo) => (
+            <span key={repo} className="rounded bg-stone-100 px-1.5 py-0.5 font-mono">{repo}</span>
+          ))}
+        </div>
         <TicketActivity ticket={ticket} />
       </div>
       {isNeverRun(ticket) ? (

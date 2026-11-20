@@ -37,8 +37,8 @@ export function TicketsHome() {
           <h1>Tickets</h1>
           <div className="msub">
             {view === "graph"
-              ? "Every ticket that requires or is required, an arrow from each ticket to what it requires."
-              : "Every ticket agent-smith has worked, grouped by who has to act next. A ticket is the work; each run is one attempt at it."}
+              ? "Ticket dependencies."
+              : "Work grouped by what happens next."}
           </div>
         </div>
         <div className="viewsw" role="group" aria-label="View">

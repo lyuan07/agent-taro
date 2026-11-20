@@ -6,6 +6,7 @@ import type { TicketCounts, TicketListView, TicketPullRequest, TicketSummary } f
 export function ticket(over: Partial<TicketSummary> = {}): TicketSummary {
   return {
     project: "shop",
+    repositories: ["shop-web"],
     ticketId: "101",
     ticketKey: "GH-101",
     platform: "github",

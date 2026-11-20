@@ -31,6 +31,7 @@ public static partial class PipelinePresets
         CommandNames.LoadCodingPrinciples, CommandNames.LoadMemoryIndex,
         CommandNames.LoadDesignSystem,
         CommandNames.LoadContext,
+        CommandNames.MaterializeReferenceSets,
         CommandNames.AgenticMaster,
         CommandNames.MasterOpenQuestions,
         CommandNames.WriteRunResult,

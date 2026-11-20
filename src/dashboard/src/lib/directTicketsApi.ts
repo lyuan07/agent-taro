@@ -27,12 +27,13 @@ export function createAndRunTicket(
   title: string,
   description: string,
   executionMode: DirectTicketExecutionMode,
+  attachmentDialogId?: string,
   signal?: AbortSignal,
 ): Promise<DirectTicketResult> {
   return sendJson<DirectTicketResult>(
     "POST",
     `/api/direct-tickets/${encodeURIComponent(project)}`,
-    { title, description, executionMode },
+    { title, description, executionMode, attachmentDialogId: attachmentDialogId || null },
     signal,
   );
 }

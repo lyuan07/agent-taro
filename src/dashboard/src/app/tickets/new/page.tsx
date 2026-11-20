@@ -7,7 +7,7 @@ export default function NewTicketPage() {
       <main className="main">
         <PageHead
           title="New ticket"
-          sub="Already know what needs to change? Send it straight to Agent Taro."
+          sub="Describe the change and start work."
         />
         <NewTicketForm />
       </main>
