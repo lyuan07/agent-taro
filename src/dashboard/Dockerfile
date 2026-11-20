@@ -48,6 +48,9 @@ FROM node:20-alpine AS runtime
 WORKDIR /app
 ENV NODE_ENV=production
 ENV PORT=3000
+# Next.js standalone otherwise binds to the container hostname. Binding all interfaces keeps
+# Docker's loopback-only host port mapping reachable without exposing it beyond the host.
+ENV HOSTNAME=0.0.0.0
 COPY --from=build /repo/src/dashboard/.next/standalone ./
 COPY --from=build /repo/src/dashboard/.next/static ./.next/static
 COPY --from=build /repo/src/dashboard/public ./public
