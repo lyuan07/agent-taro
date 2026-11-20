@@ -154,6 +154,7 @@
 .mock-shell .nav.on .nc { background: var(--panel); color: var(--accent); }
 .mock-shell .nav .nc.hot { background: var(--run-wash); color: var(--run); font-weight: 700; }
 .mock-shell .nav .nc.danger { background: var(--bad-wash); color: var(--bad); font-weight: 700; }
+.mock-shell .nav .nc.muted { background: var(--panel-2); color: var(--ink-3); font-weight: 400; }
 
 /* shared answer/quick-reply primitives (runs-list.html; reused inside the
    viewer's dialogue drawer, which hosts the same PendingQuestionCard) */

@@ -24,6 +24,8 @@ export interface AppRailItemProps {
   hot?: boolean;
   /** Unread attention tone. `hot` remains the amber compatibility path. */
   attention?: "warning" | "danger";
+  /** Keep a viewed attention bucket's count neutral, including while selected. */
+  mutedCount?: boolean;
   /** Kept for API compatibility; the mock rail has no indent tier. */
   indent?: boolean;
   /** The mock's .ni glyph (◉ ? ▶ ≡ ✓ ◈ …). Falls back to the live/idle dot. */
@@ -71,7 +73,12 @@ export function AppRailItem(props: AppRailItemProps) {
       {props.count !== undefined && (
         <span
           data-testid={`app-rail-count-${props.label}`}
-          className={cn("nc", attention === "warning" && "hot", attention === "danger" && "danger")}
+          className={cn(
+            "nc",
+            attention === "warning" && "hot",
+            attention === "danger" && "danger",
+            props.mutedCount && "muted",
+          )}
         >
           {props.count}
         </span>

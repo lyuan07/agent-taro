@@ -77,6 +77,7 @@ export function WorkRailSection() {
             active={isChosen(bucket)}
             count={count}
             attention={isAttentionBucket(bucket) ? attention[bucket] : undefined}
+            mutedCount={isAttentionBucket(bucket) && !attention[bucket]}
             onClick={choose(bucket)}
           />
         );

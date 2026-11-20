@@ -274,4 +274,11 @@ describe("AppRailItem", () => {
     expect(item).toHaveAttribute("data-attention", "danger");
     expect(within(item).getByTestId("app-rail-count-Failed")).toHaveClass("danger");
   });
+
+  it("AppRailItem_ViewedAttentionBucket_KeepsASelectedCountNeutral", () => {
+    render(<AppRailItem label="Stuck" href="/#stuck" active count={1} mutedCount />);
+    const item = screen.getByTestId("app-rail-item-Stuck");
+    expect(item).toHaveAttribute("data-attention", "none");
+    expect(within(item).getByTestId("app-rail-count-Stuck")).toHaveClass("muted");
+  });
 });
