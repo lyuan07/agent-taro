@@ -1,5 +1,5 @@
 import { describe, it, expect, vi, beforeEach } from "vitest";
-import { render, screen, fireEvent, waitFor } from "@testing-library/react";
+import { render, screen, fireEvent } from "@testing-library/react";
 import { ConfigStudio } from "../ConfigStudio";
 import { ConfigCatalogProvider } from "../ConfigCatalogProvider";
 
@@ -135,23 +135,13 @@ describe("ConfigStudio", () => {
     expect(screen.getByTestId("config-card-key-gpt5")).toHaveAttribute("data-resolved", "true");
   });
 
-  it("ConfigStudio_ExportButton_FetchesExportYml", async () => {
-    const { fetchConfigExportYml } = await import("@/lib/configApi");
-    // jsdom has no createObjectURL — stub the download plumbing.
-    const createObjectURL = vi.fn(() => "blob:fake");
-    const revokeObjectURL = vi.fn();
-    vi.stubGlobal("URL", Object.assign(URL, { createObjectURL, revokeObjectURL }));
-    const click = vi.spyOn(HTMLAnchorElement.prototype, "click").mockImplementation(() => {});
-
+  it("ConfigStudio_HidesLegacyAgentSmithYamlTools", async () => {
     render(<ConfigCatalogProvider><ConfigStudio section="agents" /></ConfigCatalogProvider>);
-    await screen.findByTestId("config-thesis-note");
-    fireEvent.click(screen.getByTestId("config-export-yml"));
+    await screen.findByTestId("config-card-agents-claude");
 
-    await waitFor(() => expect(fetchConfigExportYml).toHaveBeenCalledTimes(1));
-    await waitFor(() => expect(click).toHaveBeenCalled());
-    expect(createObjectURL).toHaveBeenCalled();
-    click.mockRestore();
-    vi.unstubAllGlobals();
+    expect(screen.queryByTestId("config-thesis-note")).not.toBeInTheDocument();
+    expect(screen.queryByTestId("config-import-yml")).not.toBeInTheDocument();
+    expect(screen.queryByTestId("config-export-yml")).not.toBeInTheDocument();
   });
 
   it("ConfigStudio_NewProject_OpensDrawerWithCatalogPickers", async () => {
@@ -265,54 +255,4 @@ describe("ConfigStudio", () => {
     expect(container.querySelector(".ecard")).not.toHaveClass("inert");
   });
 
-  // 2026-10-08-e8b9i: a filled store answers the import 409; the overwrite is asked in the page's
-  // own dialog, and only Overwrite sends it again with force.
-  describe("import into a filled store", () => {
-    function importAnswers() {
-      const imports: string[] = [];
-      vi.stubGlobal("fetch", vi.fn(async (url: string) => {
-        if (!String(url).includes("/api/config/import")) return { ok: false, status: 404, json: async () => ({}) };
-        imports.push(String(url));
-        return imports.length === 1
-          ? { ok: false, status: 409, json: async () => ({ error: "The config store already holds 7 entities." }) }
-          : { ok: true, status: 200, json: async () => ({ imported: 7, dropped: [] }) };
-      }));
-      return imports;
-    }
-
-    async function pickYaml() {
-      render(<ConfigCatalogProvider><ConfigStudio section="agents" /></ConfigCatalogProvider>);
-      const input = await screen.findByTestId("config-import-file");
-      // jsdom's File has no text(); the handler reads the file through it.
-      const file = Object.assign(new File(["agents: []"], "agentsmith.yml"), { text: async () => "agents: []" });
-      Object.defineProperty(input, "files", { value: [file], configurable: true });
-      fireEvent.change(input);
-    }
-
-    it("ConfigStudio_ImportIntoFilledStore_AsksInPageDialogAndOverwritesOnConfirm", async () => {
-      const imports = importAnswers();
-      await pickYaml();
-
-      const asked = await screen.findByTestId("confirm-dialog");
-      expect(asked.textContent).toContain("Overwrite the current config?");
-      expect(asked.textContent).toContain("already holds 7 entities");
-      expect(screen.getByTestId("config-import-yml")).not.toBeDisabled();
-      fireEvent.click(screen.getByTestId("confirm-dialog-confirm"));
-
-      await waitFor(() => expect(screen.getByTestId("config-import-ok").textContent).toContain("Imported 7"));
-      expect(imports).toEqual(["/api/config/import", "/api/config/import?force=true"]);
-      vi.unstubAllGlobals();
-    });
-
-    it("ConfigStudio_ImportIntoFilledStore_KeepCurrent_DoesNotOverwrite", async () => {
-      const imports = importAnswers();
-      await pickYaml();
-
-      fireEvent.click(await screen.findByTestId("confirm-dialog-cancel"));
-
-      await waitFor(() => expect(screen.queryByTestId("confirm-dialog")).not.toBeInTheDocument());
-      expect(imports).toEqual(["/api/config/import"]);
-      vi.unstubAllGlobals();
-    });
-  });
 });

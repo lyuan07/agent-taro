@@ -22,6 +22,7 @@ export function DialogScopePanel({
   session,
   projects,
   starting,
+  selectedProject,
   onProjectSelected,
 }: {
   session: SpecDialogSession | null;
@@ -29,61 +30,55 @@ export function DialogScopePanel({
   /** 2026-09-27-481bd: what the NEXT conversation is already settled on — the project it will be
    *  grounded in, and the ticket it starts from. Absent while nothing has been chosen. */
   starting?: { ticketId: string; title: string; kind?: string | null } | null;
+  /** The project the current or next conversation is grounded in. */
+  selectedProject?: string | null;
   /** When several projects are available, the Scope cards are the primary picker. */
   onProjectSelected?: (project: string) => void;
 }) {
-  const selectable = session === null && projects.length > 1 && onProjectSelected !== undefined;
+  const activeProject = selectedProject ?? session?.scope.name ?? null;
+  const selectable = projects.length > 1 && onProjectSelected !== undefined;
 
   return (
     <div data-testid="dialog-scope">
       {/* The Scope tab above names this pane; a heading repeating it was the same noise the
           filed pane carried, one tab over. */}
-      {session ? (
-        <>
-          <p className="ec-sub mb-2">What this conversation may read.</p>
-          {/* 2026-09-27-481bc: the ticket comes FIRST, because it is the requirement the rest is
-              read against — and because it was the one thing the model read that a person could
-              not. It is the SEEDED copy: the conversation reasons from what it was given, and a
-              ticket that has since changed is exactly where the two differ. */}
-          {session.ticket && <BoundTicket ticket={session.ticket} />}
-          <Grounding project={session.scope} />
-        </>
-      ) : (
-        <>
-          {/* Until something is chosen this lists the candidates; once a project is settled it
-              is a statement about the conversation that is about to start, and saying "no
-              conversation is open" there reads as though nothing had been chosen at all. */}
-          <p className="ec-sub mb-2">
-            {projects.length === 1
-              ? "The conversation you are about to start will be grounded in:"
-              : "Choose a project to start a new conversation:"}
-          </p>
-          {starting && (
-            <div data-testid="dialog-scope-starting" className="mb-3">
-              <div className="fl">Ticket</div>
-              <div className="ec-marks ec-sub items-center">
-                <span className="ec-mark filed">{starting.ticketId}</span>
-                {starting.kind && <span>{starting.kind}</span>}
-                <span className="min-w-0 truncate text-ink">{starting.title}</span>
-              </div>
-            </div>
-          )}
-          {projects.length === 0 ? (
-            <p data-testid="dialog-scope-none" className="dsh-body text-ink">
-              No project is configured, so there is nothing to design against yet.
-            </p>
-          ) : (
-            projects.map((project) => (
-              <Grounding
-                key={project.name}
-                project={project}
-                selectable={selectable}
-                onSelect={onProjectSelected}
-              />
-            ))
-          )}
-        </>
+      <p className="ec-sub mb-2">
+        {session
+          ? "This conversation is grounded in this project:"
+          : projects.length === 1
+            ? "The conversation you are about to start will be grounded in this project:"
+          : activeProject
+            ? "Select a project below. The active project is highlighted."
+            : "Select a project to start a new conversation."}
+      </p>
+      {starting && (
+        <div data-testid="dialog-scope-starting" className="mb-3">
+          <div className="fl">Ticket</div>
+          <div className="ec-marks ec-sub items-center">
+            <span className="ec-mark filed">{starting.ticketId}</span>
+            {starting.kind && <span>{starting.kind}</span>}
+            <span className="min-w-0 truncate text-ink">{starting.title}</span>
+          </div>
+        </div>
       )}
+      {projects.length === 0 ? (
+        <p data-testid="dialog-scope-none" className="dsh-body text-ink">
+          No project is configured, so there is nothing to design against yet.
+        </p>
+      ) : (
+        projects.map((project) => (
+          <Grounding
+            key={project.name}
+            project={project}
+            selectable={selectable}
+            selected={activeProject === project.name}
+            onSelect={onProjectSelected}
+          />
+        ))
+      )}
+      {/* A bound ticket remains visible beneath the project switcher because it is the exact
+          requirement text the current conversation was seeded with. */}
+      {session?.ticket && <BoundTicket ticket={session.ticket} />}
     </div>
   );
 }
@@ -116,19 +111,26 @@ function BoundTicket({ ticket }: { ticket: SpecDialogSessionTicket }) {
 function Grounding({
   project,
   selectable = false,
+  selected = false,
   onSelect,
 }: {
   project: SpecDialogProject;
   selectable?: boolean;
+  selected?: boolean;
   onSelect?: (project: string) => void;
 }) {
   return (
     <div
       data-testid={`dialog-scope-project-${project.name}`}
-      className={selectable ? "agent-taro-project-choice mb-3" : "mb-3"}
+      className={
+        selectable
+          ? `agent-taro-project-choice mb-3${selected ? " selected" : ""}`
+          : `agent-taro-project-choice informational mb-3${selected ? " selected" : ""}`
+      }
       role={selectable ? "button" : undefined}
       tabIndex={selectable ? 0 : undefined}
-      aria-label={selectable ? `Start a conversation about ${project.name}` : undefined}
+      aria-label={selectable ? `Select ${project.name} project` : undefined}
+      aria-pressed={selectable ? selected : undefined}
       onClick={selectable ? () => onSelect?.(project.name) : undefined}
       onKeyDown={
         selectable
@@ -140,7 +142,14 @@ function Grounding({
           : undefined
       }
     >
-      <div className="ec-name given">{project.name}</div>
+      <div className="agent-taro-project-choice-title">
+        <div className="ec-name given">{project.name}</div>
+        {selectable && (
+          <span className="agent-taro-project-state" aria-hidden="true">
+            {selected ? "✓ Selected" : "Select"}
+          </span>
+        )}
+      </div>
       <div className="fl mt-2">Repositories</div>
       {project.repos.length === 0 ? (
         <div className="ec-sub">no repositories</div>

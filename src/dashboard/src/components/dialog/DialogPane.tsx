@@ -51,7 +51,9 @@ export function DialogPane({
   panelRef,
   dialogId = null,
   onRefresh,
+  selectedProject,
   onProjectSelected,
+  onProjectCleared,
 }: {
   session: SpecDialogSession | null;
   projects: SpecDialogProject[];
@@ -71,8 +73,12 @@ export function DialogPane({
   /** 2026-10-08-e8b9h: the dialog an upload is removed from, and the read that shows it gone. */
   dialogId?: string | null;
   onRefresh?: () => Promise<void>;
+  /** The project highlighted in the persistent desktop switcher. */
+  selectedProject?: string | null;
   /** Lets the unbound Scope cards choose the project for a new conversation. */
   onProjectSelected?: (project: string) => void;
+  /** Returns the mobile layout to the project picker. */
+  onProjectCleared?: () => void;
 }) {
   const shownProposal = focus?.tab === "proposal" && focus.proposal ? focus.proposal : proposal;
   const offered: DialogPaneTab[] = [
@@ -99,8 +105,22 @@ export function DialogPane({
       ref={paneRef}
       data-testid="dialog-pane"
       data-tab={tab}
+      data-mobile-project-selected={selectedProject ? "true" : undefined}
       className="ecard inert d-pane"
     >
+      {selectedProject && (
+        <div className="agent-taro-mobile-project-bar" data-testid="dialog-mobile-project-bar">
+          <button
+            type="button"
+            className="agent-taro-mobile-project-back"
+            onClick={onProjectCleared}
+            aria-label="Back to projects"
+          >
+            ← Projects
+          </button>
+          <span className="agent-taro-mobile-project-name">{selectedProject}</span>
+        </div>
+      )}
       <DialogPaneTabs
         offered={offered}
         tab={tab}
@@ -131,6 +151,7 @@ export function DialogPane({
             session={session}
             projects={projects}
             starting={starting}
+            selectedProject={selectedProject}
             onProjectSelected={onProjectSelected}
           />
         )}

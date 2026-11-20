@@ -253,10 +253,6 @@ export function SpecDialogSurface() {
   const strandedTicket = pickedTicket !== null && pickedTicket.projects.length === 0;
   const session = dialog.view?.session ?? null;
   const mustPick = !session && project === "";
-  // 2026-09-27-481bd: the pane branched on whether a SESSION was open and on nothing else, so
-  // between picking and sending it offered every project as a candidate while the composer, which
-  // appears only once a project is resolved, said the opposite.
-  const settled = !session && project !== "";
   // 2026-09-23-6e3f: what the choice may say while it holds no projects. The list is empty in
   // all three states, so the VIEW is what tells them apart: a read that has not answered leaves
   // it null, and a read that failed leaves the same null for ever with a failure beside it.
@@ -318,6 +314,22 @@ export function SpecDialogSurface() {
         void dialog.send(answer, project, answer === "approve" ? "approved" : "rejected", undefined, awaitingCard?.proposalId ?? undefined)}
     />
   ) : null;
+  const activeProject = session?.scope.name ?? (project || null);
+  const selectProject = (next: string) => {
+    if (next === activeProject) return;
+    setPicked(next);
+    setPickedTicket(null);
+    forgetAddressedTicket();
+    // Switching from an existing conversation starts a separate one; it never changes the
+    // project binding of work that is already open.
+    if (session) void dialog.startNew();
+  };
+  const clearProject = () => {
+    setPicked("");
+    setPickedTicket(null);
+    forgetAddressedTicket();
+    if (session) void dialog.startNew();
+  };
 
   return (
     <div className="mock-shell mock-dialog" data-testid="spec-dialog">
@@ -459,7 +471,7 @@ export function SpecDialogSurface() {
             </section>
             <DialogPane
               session={session}
-              projects={settled ? projects.filter((held) => held.name === project) : offered}
+              projects={offered}
               starting={session ? null : pickedTicket}
               proposal={dialog.proposal}
               filed={dialog.filed}
@@ -470,7 +482,9 @@ export function SpecDialogSurface() {
               panelRef={panel}
               dialogId={dialog.dialogId}
               onRefresh={dialog.refresh}
-              onProjectSelected={setPicked}
+              selectedProject={activeProject}
+              onProjectSelected={selectProject}
+              onProjectCleared={clearProject}
             />
           </div>
         </div>

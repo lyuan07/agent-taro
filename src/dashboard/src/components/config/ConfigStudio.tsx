@@ -1,8 +1,7 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useState } from "react";
 import type { ConfigEntityKind, StudioEntity } from "@/lib/configApi";
-import { ConfigStoreNotEmptyError, fetchConfigExportYml, importConfigYml } from "@/lib/configApi";
 import { EntityCard } from "./EntityCard";
 import { EntityDrawer } from "./EntityDrawer";
 import { ChangesView } from "./ChangesView";
@@ -12,7 +11,6 @@ import { useCapabilities } from "./useCapabilities";
 import { useConfigCatalogContext } from "./ConfigCatalogProvider";
 import { refusalIn } from "@/lib/apiResponse";
 import { RefusalSurface } from "@/components/shell/RefusalSurface";
-import { ConfirmDialog, useConfirmDialog } from "@/components/dialog/ConfirmDialog";
 
 // p0345: the Configuration studio — the catalog of the editable entity kinds
 // plus the Changes audit view. It loads the whole catalog once (the FK pickers
@@ -78,8 +76,6 @@ export function ConfigStudio({ section }: { section: StudioSection }) {
           )}
         </div>
 
-        <ThesisNote reload={reload} />
-
         {refusal ? (
           <RefusalSurface refusal={refusal} surface="the configuration catalog" />
         ) : (
@@ -114,134 +110,6 @@ export function ConfigStudio({ section }: { section: StudioSection }) {
           />
         )}
       </main>
-    </div>
-  );
-}
-
-// p0343b: the mock's thesis note — the catalog IS the source of truth, and the
-// export renders it as a loader-round-trippable agentsmith.yml on demand.
-// p0352: the import is the inverse — upload an agentsmith.yml straight into the
-// DB store (guarded: a non-empty store confirms an overwrite first).
-function ThesisNote({ reload }: { reload: () => void | Promise<void> }) {
-  const [exporting, setExporting] = useState(false);
-  const [exportError, setExportError] = useState<Error | null>(null);
-  const [importing, setImporting] = useState(false);
-  const [importMsg, setImportMsg] = useState<string | null>(null);
-  const [importError, setImportError] = useState<Error | null>(null);
-  const fileRef = useRef<HTMLInputElement>(null);
-  // 2026-10-08-e8b9i: the overwrite is asked in the page's own dialog, not the browser's.
-  const confirmation = useConfirmDialog();
-
-  const onExport = async () => {
-    setExporting(true);
-    setExportError(null);
-    try {
-      const yml = await fetchConfigExportYml();
-      const url = URL.createObjectURL(new Blob([yml], { type: "text/yaml" }));
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = "agentsmith.yml";
-      a.click();
-      URL.revokeObjectURL(url);
-    } catch (err) {
-      setExportError(err as Error);
-    } finally {
-      setExporting(false);
-    }
-  };
-
-  const runImport = async (yaml: string, force: boolean) => {
-    const { imported, dropped } = await importConfigYml(yaml, force);
-    const notKept = dropped.map((d) => `${d.path} (${d.reason})`).join("; ");
-    setImportMsg(
-      dropped.length === 0
-        ? `Imported ${imported} config entities.`
-        : `Imported ${imported} config entities. Not imported: ${notKept}.`,
-    );
-    await reload();
-  };
-
-  const onFile = async (e: React.ChangeEvent<HTMLInputElement>) => {
-    const file = e.target.files?.[0];
-    e.target.value = ""; // let the same file be picked again after an error
-    if (!file) return;
-    setImporting(true);
-    setImportError(null);
-    setImportMsg(null);
-    try {
-      const yaml = await file.text();
-      try {
-        await runImport(yaml, false);
-      } catch (err) {
-        if (err instanceof ConfigStoreNotEmptyError) {
-          // Not busy while the person decides; busy again only once they chose to overwrite.
-          setImporting(false);
-          const overwrite = await confirmation.ask(`Overwrite the current config?\n\n${err.message}`, {
-            confirmLabel: "Overwrite", cancelLabel: "Keep current",
-          });
-          if (!overwrite) return;
-          setImporting(true);
-          await runImport(yaml, true);
-        } else {
-          throw err;
-        }
-      }
-    } catch (err) {
-      setImportError(err as Error);
-    } finally {
-      setImporting(false);
-    }
-  };
-
-  return (
-    <div className="yaml-note" data-testid="config-thesis-note">
-      <span>◇</span>
-      <div>
-        The source of truth is this catalog — refs are picked, never typed, so a project can’t
-        point at an agent that doesn’t exist. <b>No hand-edited config map.</b>
-      </div>
-      {exportError && (
-        <span data-testid="config-export-error" style={{ color: "var(--bad)" }}>
-          export failed: {exportError.message}
-        </span>
-      )}
-      {importError && (
-        <span data-testid="config-import-error" style={{ color: "var(--bad)" }}>
-          import failed: {importError.message}
-        </span>
-      )}
-      {importMsg && (
-        <span data-testid="config-import-ok" style={{ color: "var(--good, #2e7d32)" }}>
-          {importMsg}
-        </span>
-      )}
-      <input
-        ref={fileRef}
-        type="file"
-        accept=".yml,.yaml,text/yaml"
-        style={{ display: "none" }}
-        onChange={(e) => void onFile(e)}
-        data-testid="config-import-file"
-      />
-      <button
-        type="button"
-        className="btn pull"
-        onClick={() => fileRef.current?.click()}
-        disabled={importing}
-        data-testid="config-import-yml"
-      >
-        {importing ? "Importing…" : "Import agentsmith.yml ↥"}
-      </button>
-      <button
-        type="button"
-        className="btn"
-        onClick={() => void onExport()}
-        disabled={exporting}
-        data-testid="config-export-yml"
-      >
-        {exporting ? "Exporting…" : "Export agentsmith.yml ↧"}
-      </button>
-      <ConfirmDialog {...confirmation.dialog} />
     </div>
   );
 }

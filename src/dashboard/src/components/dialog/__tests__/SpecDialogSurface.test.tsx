@@ -3425,7 +3425,9 @@ describe("SpecDialogSurface", () => {
 
     expect(screen.getByTestId("dialog-tab-scope")).toHaveTextContent("Scope");
     expect(pane.querySelector(".d-head .fl")).toHaveTextContent("");
-    expect(screen.getByTestId("dialog-scope")).toHaveTextContent("What this conversation may read.");
+    expect(screen.getByTestId("dialog-scope")).toHaveTextContent(
+      "This conversation is grounded in this project:",
+    );
   });
 
   // The run line read "…in sample · $2.50" and then a bare repository name, with nothing on it
@@ -4524,9 +4526,7 @@ describe("The ticket search", () => {
     expect(screen.getByTestId("dialog-ticket-clear")).toBeInTheDocument();
   });
 
-  // 2026-09-27-481bd: the pane branched on whether a session was open and on nothing else, so it
-  // offered every project as a candidate while the composer said one had been settled.
-  it("SpecDialogScopePanel_AProjectSettledWithoutASession_ShowsThatOneNotAllOfThem", async () => {
+  it("SpecDialogScopePanel_AProjectSettledWithoutASession_KeepsTheListAndHighlightsIt", async () => {
     fetchSpecDialog.mockResolvedValue(
       view({
         session: null,
@@ -4539,11 +4539,20 @@ describe("The ticket search", () => {
     expect(screen.getByTestId("dialog-scope-project-sample")).toBeInTheDocument();
     expect(screen.getByTestId("dialog-scope-project-beta")).toBeInTheDocument();
 
-    fireEvent.change(screen.getByTestId("dialog-choice-project"), { target: { value: "beta" } });
+    fireEvent.click(screen.getByTestId("dialog-scope-project-beta"));
 
     await waitFor(() =>
-      expect(screen.queryByTestId("dialog-scope-project-sample")).not.toBeInTheDocument());
-    expect(screen.getByTestId("dialog-scope-project-beta")).toBeInTheDocument();
+      expect(screen.getByTestId("dialog-scope-project-beta"))
+        .toHaveAttribute("aria-pressed", "true"));
+    expect(screen.getByTestId("dialog-scope-project-sample"))
+      .toHaveAttribute("aria-pressed", "false");
+    expect(screen.getByTestId("dialog-mobile-project-bar")).toHaveTextContent("beta");
+
+    fireEvent.click(screen.getByRole("button", { name: "Back to projects" }));
+
+    await waitFor(() =>
+      expect(screen.queryByTestId("dialog-mobile-project-bar")).not.toBeInTheDocument());
+    expect(screen.getByTestId("dialog-choice-project")).toHaveValue("");
   });
 
 

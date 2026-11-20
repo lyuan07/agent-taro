@@ -4,7 +4,6 @@ import { AppHeader } from "@/components/shell/AppHeader";
 import { AppRail } from "@/components/shell/AppRail";
 import { RenderBoundary } from "@/components/shell/RenderBoundary";
 import { DegradedBanner } from "@/components/shell/DegradedBanner";
-import { BuildMismatchBanner } from "@/components/shell/BuildMismatchBanner";
 import { AuthMisconfigurationBanner } from "@/components/shell/AuthMisconfigurationBanner";
 import { SignInGate } from "@/components/shell/SignInGate";
 import { ConfigCatalogProvider } from "@/components/config/ConfigCatalogProvider";
@@ -73,11 +72,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
                   <main className="shell-main">
                     <RenderBoundary surface="installation health banner">
                       <DegradedBanner />
-                    </RenderBoundary>
-                    {/* 2026-08-25-8c97: the same findings document, read for the one
-                      finding whose remedy is a reload rather than an operator. */}
-                    <RenderBoundary surface="build identity banner">
-                      <BuildMismatchBanner />
                     </RenderBoundary>
                     {/* 2026-08-25-4530: the two halves of sign-in live on two
                       machines and neither can diagnose the other. This is the

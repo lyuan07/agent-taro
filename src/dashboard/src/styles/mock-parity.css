@@ -1800,16 +1800,28 @@
   cursor: pointer;
   transition: border-color 120ms ease, background-color 120ms ease, box-shadow 120ms ease;
 }
-.agent-taro-project-choice::after {
-  display: inline-flex;
-  margin-top: 12px;
-  padding: 6px 10px;
-  border-radius: 8px;
-  background: var(--accent);
-  color: white;
-  content: "Choose this project →";
-  font-size: 12px;
-  font-weight: 700;
+.agent-taro-project-choice.informational {
+  cursor: default;
+}
+.agent-taro-project-choice-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.agent-taro-project-state {
+  flex: none;
+  color: var(--ink-3);
+  font-size: 11px;
+  font-weight: 650;
+}
+.agent-taro-project-choice.selected {
+  border-color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 8%, var(--panel));
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--accent) 18%, transparent);
+}
+.agent-taro-project-choice.selected .agent-taro-project-state {
+  color: var(--primary-deep);
 }
 .agent-taro-project-choice:hover {
   border-color: var(--accent);
@@ -1819,9 +1831,57 @@
   outline: 3px solid color-mix(in srgb, var(--accent) 30%, transparent);
   outline-offset: 2px;
 }
+.agent-taro-mobile-project-bar {
+  display: none;
+}
 @container (max-width: 767px) {
   [data-testid="dialog-layout"] {
     grid-template-columns: minmax(0, 1fr) !important;
+  }
+  [data-testid="dialog-pane"][data-mobile-project-selected="true"] {
+    position: sticky;
+    top: 0;
+    z-index: 30;
+  }
+  [data-testid="dialog-pane"][data-mobile-project-selected="true"] > .d-head,
+  [data-testid="dialog-pane"][data-mobile-project-selected="true"] > .d-panel {
+    display: none;
+  }
+  [data-testid="dialog-pane"][data-mobile-project-selected="true"] .agent-taro-mobile-project-bar {
+    display: flex;
+  }
+  .agent-taro-mobile-project-bar {
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    min-height: 42px;
+    padding: 7px 10px;
+    background: var(--panel);
+  }
+  .agent-taro-mobile-project-back {
+    border: 0;
+    background: transparent;
+    color: var(--primary-deep);
+    cursor: pointer;
+    font: inherit;
+    font-size: 12px;
+    font-weight: 650;
+    padding: 5px 6px;
+  }
+  .agent-taro-mobile-project-back:focus-visible {
+    border-radius: 6px;
+    outline: 2px solid var(--accent);
+    outline-offset: 1px;
+  }
+  .agent-taro-mobile-project-name {
+    min-width: 0;
+    overflow: hidden;
+    color: var(--ink);
+    font-family: var(--mono);
+    font-size: 12px;
+    font-weight: 650;
+    text-overflow: ellipsis;
+    white-space: nowrap;
   }
 }
 

@@ -298,7 +298,7 @@ describe("Mock parity", () => {
     expect(studioRoot.className).toContain("mock-shell");
     expect(studioRoot.className).toContain("mock-config");
     await screen.findByTestId("config-card-agents-azure_openai");
-    for (const cls of [".main", ".m-head", ".btn.primary", ".yaml-note", ".list", ".ecard", ".ec-top", ".ec-ic", ".ec-name", ".tybadge", ".edit-hint", ".fields"]) {
+    for (const cls of [".main", ".m-head", ".btn.primary", ".list", ".ecard", ".ec-top", ".ec-ic", ".ec-name", ".tybadge", ".edit-hint", ".fields"]) {
       expect(studioRoot.querySelector(cls), `config studio missing ${cls}`).not.toBeNull();
     }
   });
