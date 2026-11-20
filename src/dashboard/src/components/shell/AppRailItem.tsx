@@ -22,6 +22,8 @@ export interface AppRailItemProps {
   count?: number;
   /** Attention state — the count pill goes .nc.hot (amber). */
   hot?: boolean;
+  /** Unread attention tone. `hot` remains the amber compatibility path. */
+  attention?: "warning" | "danger";
   /** Kept for API compatibility; the mock rail has no indent tier. */
   indent?: boolean;
   /** The mock's .ni glyph (◉ ? ▶ ≡ ✓ ◈ …). Falls back to the live/idle dot. */
@@ -35,12 +37,14 @@ export interface AppRailItemProps {
 
 export function AppRailItem(props: AppRailItemProps) {
   const fresh = props.freshness && props.freshness !== "—" ? props.freshness : null;
+  const attention = props.attention ?? (props.hot ? "warning" : null);
   return (
     <Link
       href={props.href}
       data-testid={`app-rail-item-${props.label}`}
       data-active={props.active ? "true" : "false"}
-      data-hot={props.hot ? "true" : "false"}
+      data-hot={attention ? "true" : "false"}
+      data-attention={attention ?? "none"}
       aria-current={props.active ? "page" : undefined}
       onClick={props.onClick}
       className={cn("nav", props.active && "on")}
@@ -51,13 +55,15 @@ export function AppRailItem(props: AppRailItemProps) {
             data-testid="app-rail-item-dot"
             className={cn(
               "inline-block h-2 w-2 rounded-full align-middle",
-              props.hot
+              attention === "danger"
+                ? "bg-[var(--bad)]"
+                : attention === "warning"
                 ? "bg-[var(--run)]"
                 : props.live
                 ? "bg-[var(--ok)]"
                 : "bg-[var(--idle)]",
             )}
-            aria-label={props.hot ? "needs attention" : props.live ? "live" : "idle"}
+            aria-label={attention ? "needs attention" : props.live ? "live" : "idle"}
           />
         )}
       </span>
@@ -65,7 +71,7 @@ export function AppRailItem(props: AppRailItemProps) {
       {props.count !== undefined && (
         <span
           data-testid={`app-rail-count-${props.label}`}
-          className={cn("nc", props.hot && "hot")}
+          className={cn("nc", attention === "warning" && "hot", attention === "danger" && "danger")}
         >
           {props.count}
         </span>

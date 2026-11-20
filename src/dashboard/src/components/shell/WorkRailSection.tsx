@@ -5,6 +5,8 @@ import { TICKETS_PATH, ticketBucketHref, useTicketBucketFilter, type TicketBucke
 import { useTicketList } from "@/lib/tickets/TicketListProvider";
 import { TICKET_SECTIONS, totalTickets } from "@/components/tickets/ticketSections";
 import { TICKET_BUCKETS } from "@/types/tickets";
+import { isAttentionBucket, type AttentionBucket } from "@/lib/tickets/ticketAttention";
+import { useTicketAttention } from "@/lib/tickets/useTicketAttention";
 import { AppRailItem } from "./AppRailItem";
 
 // 2026-10-13-9a59p: the rail's WORK section — the ticket list and its buckets, each with the
@@ -29,7 +31,16 @@ const ICON: Record<TicketBucketFilter, string> = {
 export function WorkRailSection() {
   const pathname = usePathname();
   const { filter, select } = useTicketBucketFilter();
-  const counts = useTicketList().list?.counts;
+  const list = useTicketList().list;
+  const counts = list?.counts;
+  const attentionCounts = {
+    "needs-you": counts?.needsYou ?? 0,
+    "waiting-on-review": counts?.waitingOnReview ?? 0,
+    stuck: counts?.stuck ?? 0,
+    failed: counts?.failed ?? 0,
+  } satisfies Record<AttentionBucket, number>;
+  const openAttentionBucket = pathname === TICKETS_PATH && isAttentionBucket(filter) ? filter : null;
+  const attention = useTicketAttention(list, attentionCounts, openAttentionBucket);
   const isChosen = (bucket: TicketBucketFilter) => pathname === TICKETS_PATH && filter === bucket;
   const choose = (bucket: TicketBucketFilter) => (event: React.MouseEvent) => {
     if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
@@ -65,7 +76,7 @@ export function WorkRailSection() {
             icon={ICON[bucket]}
             active={isChosen(bucket)}
             count={count}
-            hot={bucket === "needs-you" && (count ?? 0) > 0}
+            attention={isAttentionBucket(bucket) ? attention[bucket] : undefined}
             onClick={choose(bucket)}
           />
         );

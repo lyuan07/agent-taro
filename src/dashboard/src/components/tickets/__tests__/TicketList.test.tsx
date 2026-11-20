@@ -62,6 +62,18 @@ beforeEach(() => {
   hoisted.fetch.mockReset();
   hoisted.apiFetch.mockReset().mockResolvedValue({ ok: true, status: 202 });
   hoisted.fetchRun.mockReset().mockResolvedValue(null);
+  const stored = new Map<string, string>();
+  Object.defineProperty(window, "localStorage", {
+    configurable: true,
+    value: {
+      getItem: (key: string) => stored.get(key) ?? null,
+      setItem: (key: string, value: string) => void stored.set(key, value),
+      removeItem: (key: string) => void stored.delete(key),
+      clear: () => stored.clear(),
+      key: (index: number) => [...stored.keys()][index] ?? null,
+      get length() { return stored.size; },
+    },
+  });
 });
 
 describe("TicketList", () => {
@@ -114,6 +126,29 @@ describe("TicketList", () => {
     }
     expect(within(rail).getByTestId("app-rail-item-Needs you")).toHaveAttribute("data-hot", "false");
     expect(screen.getByTestId("ticket-metric-working")).toHaveTextContent("2 running · 1 queued");
+  });
+
+  it("Rail_AttentionCountsStayColoredUntilTheirBucketIsOpened", async () => {
+    serve(list([
+      ticket({ ticketId: "1", bucket: "needs_you", newestRunId: "r-1" }),
+      ticket({ ticketId: "2", bucket: "waiting_on_review", newestRunId: "r-2" }),
+      ticket({ ticketId: "3", bucket: "stuck", newestRunId: "r-3" }),
+      ticket({ ticketId: "4", bucket: "failed", newestRunId: "r-4" }),
+    ], { needsYou: 1, waitingOnReview: 1, stuck: 1, failed: 1 }));
+    renderTickets();
+    await screen.findByTestId("ticket-list");
+
+    const rail = screen.getByTestId("rail");
+    await waitFor(() => {
+      expect(within(rail).getByTestId("app-rail-item-Needs you")).toHaveAttribute("data-attention", "warning");
+      expect(within(rail).getByTestId("app-rail-item-Waiting on review")).toHaveAttribute("data-attention", "warning");
+      expect(within(rail).getByTestId("app-rail-item-Stuck")).toHaveAttribute("data-attention", "danger");
+      expect(within(rail).getByTestId("app-rail-item-Failed")).toHaveAttribute("data-attention", "danger");
+    });
+
+    fireEvent.click(within(rail).getByTestId("app-rail-item-Stuck"));
+    await waitFor(() => expect(within(rail).getByTestId("app-rail-item-Stuck")).toHaveAttribute("data-attention", "none"));
+    expect(within(rail).getByTestId("app-rail-item-Failed")).toHaveAttribute("data-attention", "danger");
   });
 
   it("Row_OpensTheTicketPage", async () => {

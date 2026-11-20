@@ -267,4 +267,11 @@ describe("AppRailItem", () => {
     expect(within(item).getByTestId("app-rail-item-dot")).toHaveAttribute("aria-label", "needs attention");
     expect(within(item).getByTestId("app-rail-count-Needs you")).toHaveTextContent("2");
   });
+
+  it("AppRailItem_DangerAttention_RendersARedCount", () => {
+    render(<AppRailItem label="Failed" href="/#failed" active={false} count={1} attention="danger" />);
+    const item = screen.getByTestId("app-rail-item-Failed");
+    expect(item).toHaveAttribute("data-attention", "danger");
+    expect(within(item).getByTestId("app-rail-count-Failed")).toHaveClass("danger");
+  });
 });
