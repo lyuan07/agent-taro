@@ -14,7 +14,7 @@ namespace AgentSmith.Application.Services.Polling;
 ///   - Lifecycle labels (the five known statuses: pending / enqueued /
 ///     in-progress / done / failed) are filtered before matching; they never
 ///     satisfy a pipeline_from_label entry. Operator-defined labels that share
-///     the `agent-smith:` prefix (e.g. `agent-smith:init`, `agent-smith:bug`)
+///     the `agent-taro:` prefix (e.g. `agent-taro:init`, `agent-taro:bug`)
 ///     pass through unchanged.
 ///   - Iteration order over pipeline_from_label is the dictionary's insertion
 ///     order. First key whose value appears in the (filtered) labels wins.

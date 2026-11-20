@@ -45,7 +45,7 @@ public sealed class GitHubIssueCommentWebhookHandler(
 
             var commentBody = root.GetProperty("comment").GetProperty("body").GetString() ?? "";
             if (OwnTicketComment.IsOurs(commentBody))
-                return WebhookResult.NotHandled("the comment is agent-smith's own");
+                return WebhookResult.NotHandled("the comment is Agent Taro's own");
             var repoUrl = root.GetProperty("repository").GetProperty("html_url").GetString() ?? "";
             var issueNumber = issueEl.GetProperty("number").GetInt32();
             var issueState = issueEl.GetProperty("state").GetString() ?? "open";

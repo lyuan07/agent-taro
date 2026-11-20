@@ -71,5 +71,5 @@ public sealed class AgentPromptBuilderVerifyNotesTests
         "{}");
 
     private static Repository SampleRepo() =>
-        new(new BranchName("agent-smith/feat/1"), "https://example/repo");
+        new(new BranchName("agent-taro/feat/1"), "https://example/repo");
 }

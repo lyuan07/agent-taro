@@ -152,7 +152,7 @@ public sealed class ConfigDraftRulesTests
     [Fact]
     public void ConfigDraftRules_TrackerMapsLabelToInitProject_NoFinding()
     {
-        var draft = Routed(new Dictionary<string, string> { ["agent-smith:init"] = "init-project" });
+        var draft = Routed(new Dictionary<string, string> { ["agent-taro:init"] = "init-project" });
 
         _rules.ForTracker(draft).Should().BeEmpty("a label starts project initialisation");
     }

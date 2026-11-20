@@ -70,7 +70,7 @@ public sealed class AzureDevOpsPrCommentWebhookHandlerTests
     {
         Effective(ReadAndContribute);
 
-        var result = await CreateSut().HandleAsync(Comment("/agent-smith fix #99 in payments"), EmptyHeaders);
+        var result = await CreateSut().HandleAsync(Comment("/agent-taro fix #99 in payments"), EmptyHeaders);
 
         result.Handled.Should().BeTrue();
         _fixture.LaunchedAs().Should().Be("code #99 pr:MyProject/my-api#58");
@@ -81,7 +81,7 @@ public sealed class AzureDevOpsPrCommentWebhookHandlerTests
     {
         Effective(Read);
 
-        var result = await CreateSut().HandleAsync(Comment("/agent-smith fix"), EmptyHeaders);
+        var result = await CreateSut().HandleAsync(Comment("/agent-taro fix"), EmptyHeaders);
 
         result.Handled.Should().BeFalse();
         _fixture.VerifyModelNeverAsked();
@@ -92,7 +92,7 @@ public sealed class AzureDevOpsPrCommentWebhookHandlerTests
     {
         Effective(ReadAndContribute, deny: 4);
 
-        var result = await CreateSut().HandleAsync(Comment("/agent-smith fix"), EmptyHeaders);
+        var result = await CreateSut().HandleAsync(Comment("/agent-taro fix"), EmptyHeaders);
 
         result.Handled.Should().BeFalse();
         _fixture.VerifyModelNeverAsked();
@@ -105,7 +105,7 @@ public sealed class AzureDevOpsPrCommentWebhookHandlerTests
                 It.IsAny<IReadOnlyList<string>>(), It.IsAny<Guid>(), It.IsAny<CancellationToken>()))
             .ThrowsAsync(new InvalidOperationException("no Security scope"));
 
-        var result = await CreateSut().HandleAsync(Comment("/agent-smith fix"), EmptyHeaders);
+        var result = await CreateSut().HandleAsync(Comment("/agent-taro fix"), EmptyHeaders);
 
         result.Handled.Should().BeFalse();
         _fixture.VerifyModelNeverAsked();
@@ -113,7 +113,7 @@ public sealed class AzureDevOpsPrCommentWebhookHandlerTests
 
     [Theory]
     [InlineData("Just a regular comment")]
-    [InlineData("/agent-smith help")]
+    [InlineData("/agent-taro help")]
     [InlineData("/approve")]
     public async Task AzureDevOpsPrComment_WithoutACommand_IsNotHandled_AndCostsNoLookup(string content)
     {

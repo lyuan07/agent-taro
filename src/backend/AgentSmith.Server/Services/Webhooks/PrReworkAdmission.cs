@@ -18,7 +18,7 @@ public sealed class PrReworkAdmission(IPrTicketOwner owners, IReworkNudges nudge
     public async Task<WebhookResult> AdmitAsync(PrReviewRequest request, CancellationToken ct)
     {
         if (TicketBranchNamer.TicketOf(request.HeadRef) is not { } ticketId)
-            return WebhookResult.NotHandled("the pull request is not from an agent-smith ticket branch");
+            return WebhookResult.NotHandled("the pull request is not from an Agent Taro ticket branch");
         if (!request.SameRepository) return WebhookResult.NotHandled("the pull request comes from a fork");
         if (string.Equals(request.Reviewer.AuthorId, request.PrAuthorId, StringComparison.OrdinalIgnoreCase))
             return WebhookResult.NotHandled("the reviewer is the pull request's author");

@@ -29,7 +29,7 @@ public sealed class StatusBackCauseTests
         pipeline.Set(ContextKeys.PreviousAttempt, new PreviousAttempt("run-1", "success", Start, true) { ActsReadAt = Start.AddMinutes(1) });
         if (moved) pipeline.Set(ContextKeys.StatusBackAct, new ReworkAct("alice", Start.AddHours(2), ReworkChannel.Status));
         pipeline.Set<IReadOnlyList<TicketComment>>(ContextKeys.TicketComments,
-            [new TicketComment("Agent Smith", Start.AddMinutes(-5), $"## Agent Smith — {SpecSetComment.CutMarker}"), .. comments]);
+            [new TicketComment("Agent Taro", Start.AddMinutes(-5), $"## Agent Taro — {SpecSetComment.CutMarker}"), .. comments]);
         return pipeline;
     }
 

@@ -34,7 +34,7 @@ public sealed class SeriesBaseTests
 
         start.Should().Be(new SeriesStart("c1^", "origin/main"));
         sandbox.Ran.Should().Contain(
-            "rev-list --no-merges --fixed-strings --grep=[checkpoint] agent-smith run HEAD --not origin/main rev1");
+            "rev-list --no-merges --fixed-strings --grep=[checkpoint] Agent Taro run --grep=[checkpoint] agent-smith run HEAD --not origin/main rev1");
     }
 
     [Fact]

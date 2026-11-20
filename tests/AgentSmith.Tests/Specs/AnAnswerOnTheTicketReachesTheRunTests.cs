@@ -44,8 +44,8 @@ public sealed class AnAnswerOnTheTicketReachesTheRunTests
     {
         var inbox = new RecordingInbox();
         var sut = Build(inbox, Reply(
-            "Agent Smith", Asked.AddSeconds(1),
-            "<!--agent-smith:open-questions--> **Agent Smith — open questions**"));
+            "Agent Taro", Asked.AddSeconds(1),
+            "<!--agent-taro:open-questions--> **Agent Taro — open questions**"));
 
         (await sut.TryCollectAnswerAsync(Checkpoint(), CancellationToken.None)).Should().BeFalse();
 
@@ -53,8 +53,8 @@ public sealed class AnAnswerOnTheTicketReachesTheRunTests
     }
 
     [Theory]
-    [InlineData("Agent Smith — working on this issue…")]
-    [InlineData("Agent Smith is working on this issue...")]
+    [InlineData("Agent Taro — working on this issue…")]
+    [InlineData("Agent Taro is working on this issue...")]
     public async Task OurWorkingComment_IsNeverReadAsTheAnswer(string working)
     {
         var inbox = new RecordingInbox();
@@ -70,7 +70,7 @@ public sealed class AnAnswerOnTheTicketReachesTheRunTests
     {
         var inbox = new RecordingInbox();
         var sut = Build(inbox, [
-            Reply("jane", Asked.AddMinutes(10), "Agent Smith — working on this issue…"),
+            Reply("jane", Asked.AddMinutes(10), "Agent Taro — working on this issue…"),
             Reply("jane", Asked.AddMinutes(20), "Q1: option-a"),
         ]);
 

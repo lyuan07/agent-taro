@@ -54,7 +54,7 @@ public sealed class PremiseBaseReplayTests
         superseded!.Base.Should().Be("c1^");
         superseded.Paths.Should().Equal("src/Callers.cs");
         superseded.Commits.Should().Equal("c2");
-        sandbox.Ran.Should().Contain(a => a.StartsWith("log --no-merges --fixed-strings --grep=[checkpoint] agent-smith run "
+        sandbox.Ran.Should().Contain(a => a.StartsWith("log --no-merges --fixed-strings --grep=[checkpoint] Agent Taro run --grep=[checkpoint] agent-smith run "
             + "--format=%H c1^..HEAD --not origin/main -- src/Callers.cs", StringComparison.Ordinal));
     }
 

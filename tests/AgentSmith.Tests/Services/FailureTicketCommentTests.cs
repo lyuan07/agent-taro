@@ -22,7 +22,7 @@ public sealed class FailureTicketCommentTests
 
         var comment = _sut.ForStep(failure, new PipelineContext());
 
-        comment.Should().StartWith("<b>Agent Smith — Failed</b>")
+        comment.Should().StartWith("<b>Agent Taro — Failed</b>")
             .And.Contain("<b>Step:</b> Test (2/3)")
             .And.Contain("&lt;b&gt;raw&lt;/b&gt;")
             .And.NotContain("Partial work");
@@ -32,13 +32,13 @@ public sealed class FailureTicketCommentTests
     public void ForStep_WorkPersistedByTheTail_NamesTheDraftPrAndBranch()
     {
         var pipeline = new PipelineContext();
-        pipeline.Set(ContextKeys.Repository, new Repository(new BranchName("agent-smith/ticket-7"), "/work"));
+        pipeline.Set(ContextKeys.Repository, new Repository(new BranchName("agent-taro/ticket-7"), "/work"));
         pipeline.Set<IReadOnlyList<OpenedPullRequest>>(ContextKeys.OpenedPullRequests,
             [new OpenedPullRequest("primary", "https://stub.test/pulls/7", OpenStatus.Opened)]);
 
         var comment = _sut.ForStep(CommandResult.Fail("boom"), pipeline);
 
-        comment.Should().Contain("https://stub.test/pulls/7").And.Contain("agent-smith/ticket-7")
+        comment.Should().Contain("https://stub.test/pulls/7").And.Contain("agent-taro/ticket-7")
             .And.Contain("not completed").And.NotContain("Completed across");
     }
 
@@ -64,6 +64,6 @@ public sealed class FailureTicketCommentTests
     public void ForMessage_EncodesTheMessageUnderTheHeading()
     {
         _sut.ForMessage("the sandbox <vanished>")
-            .Should().Be("<b>Agent Smith — Failed</b><br/>the sandbox &lt;vanished&gt;");
+            .Should().Be("<b>Agent Taro — Failed</b><br/>the sandbox &lt;vanished&gt;");
     }
 }

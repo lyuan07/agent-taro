@@ -33,7 +33,7 @@ public sealed class TicketCommentHandlerTests
         var f = new TicketCommentHandlerFixture(TrackerType.AzureDevOps);
 
         var result = await f.AzureDevOpsComment().HandleAsync(
-            AzureCommented("<div>please @agent-smith <b>fix</b></div>"), TicketCommentHandlerFixture.NoHeaders);
+            AzureCommented("<div>please @agent-taro <b>fix</b></div>"), TicketCommentHandlerFixture.NoHeaders);
 
         result.Handled.Should().BeTrue();
         f.VerifySpawned("5", Times.Once());
@@ -78,7 +78,7 @@ public sealed class TicketCommentHandlerTests
         var azure = new TicketCommentHandlerFixture(TrackerType.AzureDevOps);
         var github = new TicketCommentHandlerFixture(TrackerType.GitHub);
         var gitlab = new TicketCommentHandlerFixture(TrackerType.GitLab);
-        const string ours = "Agent Smith — no agent-smith project matched this ticket. @agent-smith";
+        const string ours = "Agent Taro — no agent-smith project matched this ticket. @agent-taro";
 
         (await azure.AzureDevOpsComment().HandleAsync(AzureCommented(ours), TicketCommentHandlerFixture.NoHeaders))
             .Handled.Should().BeFalse();
@@ -89,7 +89,7 @@ public sealed class TicketCommentHandlerTests
     }
 
     [Theory]
-    [InlineData("Agent Smith — working on this issue… @agent-smith")]
+    [InlineData("Agent Taro — working on this issue… @agent-taro")]
     [InlineData("Agent Smith is working on this issue... @agent-smith")]
     public async Task CommentHandlers_OurWorkingStatus_NotHandled(string working)
     {
@@ -99,7 +99,7 @@ public sealed class TicketCommentHandlerTests
 
         var azureResult = await azure.AzureDevOpsComment().HandleAsync(AzureCommented(working), TicketCommentHandlerFixture.NoHeaders);
         azureResult.Handled.Should().BeFalse();
-        azureResult.SkipReason.Should().Be("the comment is agent-smith's own");
+        azureResult.SkipReason.Should().Be("the comment is Agent Taro's own");
         azure.VerifySpawned("5", Times.Never());
         (await github.GitHubComment().HandleAsync(GitHubComment(working, pullRequest: false), TicketCommentHandlerFixture.NoHeaders))
             .Handled.Should().BeFalse();
@@ -114,7 +114,7 @@ public sealed class TicketCommentHandlerTests
     {
         var f = new TicketCommentHandlerFixture(TrackerType.GitHub);
 
-        var result = await f.GitHubComment().HandleAsync(GitHubComment("@agent-smith go", pullRequest: true), TicketCommentHandlerFixture.NoHeaders);
+        var result = await f.GitHubComment().HandleAsync(GitHubComment("@agent-taro go", pullRequest: true), TicketCommentHandlerFixture.NoHeaders);
 
         result.Handled.Should().BeFalse();
     }
@@ -124,7 +124,7 @@ public sealed class TicketCommentHandlerTests
     {
         var f = new TicketCommentHandlerFixture(TrackerType.GitHub);
 
-        await f.GitHubComment().HandleAsync(GitHubComment("@agent-smith go", pullRequest: false), TicketCommentHandlerFixture.NoHeaders);
+        await f.GitHubComment().HandleAsync(GitHubComment("@agent-taro go", pullRequest: false), TicketCommentHandlerFixture.NoHeaders);
 
         f.VerifySpawned("7", Times.Once());
     }
@@ -134,7 +134,7 @@ public sealed class TicketCommentHandlerTests
     {
         var f = new TicketCommentHandlerFixture(TrackerType.GitLab);
 
-        var result = await f.GitLabComment().HandleAsync(GitLabNote("@agent-smith go", "MergeRequest"), TicketCommentHandlerFixture.NoHeaders);
+        var result = await f.GitLabComment().HandleAsync(GitLabNote("@agent-taro go", "MergeRequest"), TicketCommentHandlerFixture.NoHeaders);
 
         result.Handled.Should().BeFalse();
     }
@@ -144,7 +144,7 @@ public sealed class TicketCommentHandlerTests
     {
         var f = new TicketCommentHandlerFixture(TrackerType.GitLab);
 
-        await f.GitLabComment().HandleAsync(GitLabNote("@agent-smith go", "Issue"), TicketCommentHandlerFixture.NoHeaders);
+        await f.GitLabComment().HandleAsync(GitLabNote("@agent-taro go", "Issue"), TicketCommentHandlerFixture.NoHeaders);
 
         f.VerifySpawned("3", Times.Once());
     }

@@ -19,7 +19,7 @@ public sealed class ContextReadBranchesTests
         var pipeline = new PipelineContext();
         pipeline.Set(ContextKeys.TicketId, new TicketId("4711"));
 
-        ContextReadBranches.For(pipeline).Candidates.Should().Equal(new BranchName("agent-smith/4711"));
+        ContextReadBranches.For(pipeline).Candidates.Should().Equal(new BranchName("agent-taro/4711"));
     }
 
     [Fact]
@@ -41,7 +41,7 @@ public sealed class ContextReadBranchesTests
             [FiledTicketLabels.ParentStamp("4700")]));
 
         ContextReadBranches.For(pipeline).Candidates.Should()
-            .Equal(new BranchName("agent-smith/4712"), new BranchName("agent-smith/4700"));
+            .Equal(new BranchName("agent-taro/4712"), new BranchName("agent-taro/4700"));
     }
 
     [Fact]

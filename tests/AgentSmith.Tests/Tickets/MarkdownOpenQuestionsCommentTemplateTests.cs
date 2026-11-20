@@ -49,4 +49,10 @@ public sealed class MarkdownOpenQuestionsCommentTemplateTests
 
         OpenQuestionsCommentMarkers.IsOpenQuestionsComment(body).Should().BeTrue();
     }
+
+    [Theory]
+    [InlineData("<!--agent-smith:open-questions-->\nlegacy markdown")]
+    [InlineData("[agent-smith open questions]\nlegacy plain text")]
+    public void LegacyMarkers_RemainRecognized(string body) =>
+        OpenQuestionsCommentMarkers.IsOpenQuestionsComment(body).Should().BeTrue();
 }

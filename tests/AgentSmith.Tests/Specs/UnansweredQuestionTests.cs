@@ -73,7 +73,7 @@ public sealed class UnansweredQuestionTests
     {
         var pipeline = PipelineWith(
             OurQuestion(Asked),
-            Comment("agent-smith", Asked.AddHours(1), "## Agent Smith — Cancelled\n\nCancelled by operator."));
+            Comment("agent-smith", Asked.AddHours(1), "## Agent Taro — Cancelled\n\nCancelled by operator."));
 
         new UnansweredQuestionPin(NullLogger<UnansweredQuestionPin>.Instance)
             .Pin(Previous(taken: 0), pipeline)

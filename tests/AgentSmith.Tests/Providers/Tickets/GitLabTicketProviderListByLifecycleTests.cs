@@ -25,7 +25,7 @@ public sealed class GitLabTicketProviderListByLifecycleTests
         handler.LastRequest.Should().NotBeNull();
         var url = handler.LastRequest!.RequestUri!.ToString();
         url.Should().Contain("/api/v4/projects/group%2Fproj/issues");
-        url.Should().Contain("labels=agent-smith%3Apending");
+        url.Should().Contain("labels=agent-taro%3Apending");
         url.Should().Contain("state=opened");
     }
 
@@ -38,7 +38,7 @@ public sealed class GitLabTicketProviderListByLifecycleTests
                 """
                 [
                   { "iid": 17, "title": "first", "description": "d1", "state": "opened",
-                    "labels": ["agent-smith:pending", "bug"] },
+                    "labels": ["agent-taro:pending", "bug"] },
                   { "iid": 18, "title": "second", "description": null, "state": "opened",
                     "labels": [] }
                 ]
@@ -53,7 +53,7 @@ public sealed class GitLabTicketProviderListByLifecycleTests
         tickets[0].Id.Value.Should().Be("17");
         tickets[0].Title.Should().Be("first");
         tickets[0].Description.Should().Be("d1");
-        tickets[0].Labels.Should().BeEquivalentTo(new[] { "agent-smith:pending", "bug" });
+        tickets[0].Labels.Should().BeEquivalentTo(new[] { "agent-taro:pending", "bug" });
         tickets[1].Id.Value.Should().Be("18");
         tickets[1].Description.Should().Be(""); // null description maps to empty
         tickets[1].Labels.Should().BeEmpty();

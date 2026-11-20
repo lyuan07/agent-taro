@@ -33,7 +33,7 @@ describe("ticketState", () => {
 
   it("ticketState_BootstrapMissing_OffersInitProject", () => {
     const view = state(failedTicket({ endKind: "bootstrap-missing" }));
-    expect(view.sentence).toContain("no agent-smith bootstrap");
+    expect(view.sentence).toContain("no Agent Taro bootstrap");
     expect(view.act).toEqual({ kind: "init", project: "shop" });
   });
 

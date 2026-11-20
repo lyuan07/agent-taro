@@ -49,7 +49,7 @@ export function whereOf(entry: TicketConversationEntry, attemptNumber: (runId: s
     }
     case "question":
       if (entry.kind === "default-answer") return "answered at the deadline";
-      return entry.kind === "answer" ? "answered in agent-smith" : "question";
+      return entry.kind === "answer" ? "answered in Agent Taro" : "question";
     case "pr-review": {
       const pr = prNumber(entry.url) ?? "";
       const kind = entry.kind === "command-answer" ? "command answer" : entry.kind;

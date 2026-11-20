@@ -18,7 +18,7 @@ public static class DerivedSpecDecision
     public const string Opening = "Derived from ticket ";
 
     /// <summary>The clause that says whose sentence it is.</summary>
-    public const string Attribution = "by agent-smith.";
+    public const string Attribution = "by Agent Taro.";
 
     /// <summary>The entry as the deriver writes it, naming the companion IN the spec: a spec
     /// whose constraints live in a file nobody is told to open is a spec that drops them.</summary>

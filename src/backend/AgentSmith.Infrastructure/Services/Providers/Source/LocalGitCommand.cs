@@ -19,8 +19,8 @@ internal sealed record LocalGitResult(int Exit, string Out, string Error)
 internal static class LocalGitCommand
 {
     private const int TimeoutSeconds = 60;
-    private const string Identity = "agent-smith";
-    private const string IdentityEmail = "agent-smith@localhost";
+    private const string Identity = "Agent Taro";
+    private const string IdentityEmail = "agent-taro@localhost";
 
     internal static async Task<LocalGitResult> RunAsync(
         string repoPath, string? indexFile, string? stdin, CancellationToken ct, params string[] args)

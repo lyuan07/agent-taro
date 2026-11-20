@@ -186,7 +186,7 @@ public sealed class SpecArtifactTests
             new Dictionary<string, ISandbox> { ["primary"] = sandbox ?? Mock.Of<ISandbox>() });
         pipeline.Set(
             ContextKeys.Repository,
-            new Repository(new BranchName("agent-smith/19106"), "https://example.test/repo.git"));
+            new Repository(new BranchName("agent-taro/19106"), "https://example.test/repo.git"));
         pipeline.Set<IReadOnlyList<TicketSegment>>(
             ContextKeys.TicketSegments, [new TicketSegment(1, "verbatim from segment one", 1, 1)]);
         return pipeline;

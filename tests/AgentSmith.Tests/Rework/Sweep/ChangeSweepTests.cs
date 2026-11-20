@@ -80,7 +80,7 @@ public sealed class ChangeSweepTests : IDisposable
         Ran("p", "12");
         var prs = Sources(Config("p")).Single(s => s.Key.StartsWith("pr:", StringComparison.Ordinal));
 
-        await prs.NudgeAsync(new ChangedItem(Noon, PrUrl: "https://github.com/o/r/pull/4", HeadRef: "agent-smith/12", SameRepository: false), CancellationToken.None);
+        await prs.NudgeAsync(new ChangedItem(Noon, PrUrl: "https://github.com/o/r/pull/4", HeadRef: "agent-taro/12", SameRepository: false), CancellationToken.None);
 
         _nudges.VerifyNoOtherCalls();
     }
@@ -92,7 +92,7 @@ public sealed class ChangeSweepTests : IDisposable
         Ran("q", "12");
         var prs = Sources(Config("p", "q")).Single(s => s.Key.StartsWith("pr:", StringComparison.Ordinal));
 
-        await prs.NudgeAsync(new ChangedItem(Noon, PrUrl: "https://github.com/o/r/pull/4", HeadRef: "agent-smith/12"), CancellationToken.None);
+        await prs.NudgeAsync(new ChangedItem(Noon, PrUrl: "https://github.com/o/r/pull/4", HeadRef: "agent-taro/12"), CancellationToken.None);
 
         _nudges.VerifyNoOtherCalls();
     }
@@ -102,7 +102,7 @@ public sealed class ChangeSweepTests : IDisposable
     {
         Ran("p", "12");
         var prs = Sources(Config("p")).Single(s => s.Key.StartsWith("pr:", StringComparison.Ordinal));
-        var vote = new ChangedItem(Noon, PrUrl: "https://dev.azure.com/o/p/_git/r/pullrequest/9", HeadRef: "refs/heads/agent-smith/12", Dedupe: "9|v-1");
+        var vote = new ChangedItem(Noon, PrUrl: "https://dev.azure.com/o/p/_git/r/pullrequest/9", HeadRef: "refs/heads/agent-taro/12", Dedupe: "9|v-1");
 
         await prs.NudgeAsync(vote, CancellationToken.None);
         await prs.NudgeAsync(vote, CancellationToken.None);

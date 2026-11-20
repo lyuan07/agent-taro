@@ -17,8 +17,8 @@ public sealed class LocalGitProcessInitializer : IDemoGitInitializer
         await RunGitAsync(workspaceDir, ["add", "-A"], cancellationToken);
         await RunGitAsync(workspaceDir,
         [
-            "-c", "user.email=demo@agent-smith.local",
-            "-c", "user.name=Agent Smith Demo",
+            "-c", "user.email=demo@agent-taro.local",
+            "-c", "user.name=Agent Taro Demo",
             "commit", "-m", "Demo sample project with seeded bug",
         ], cancellationToken);
     }

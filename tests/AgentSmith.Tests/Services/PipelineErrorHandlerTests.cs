@@ -122,7 +122,7 @@ public sealed class PipelineErrorHandlerTests
         ticketProvider.Verify(t => t.FinalizeAsync(
             It.Is<TicketId>(id => id.Value == "99"),
             It.Is<string>(s =>
-                s.Contains("<b>Agent Smith — Failed</b>")
+                s.Contains("<b>Agent Taro — Failed</b>")
                 && s.Contains("<b>Step:</b> Test (2/3)")
                 && s.Contains("<b>Error:</b> boom")),
             "Blocked",
@@ -154,7 +154,7 @@ public sealed class PipelineErrorHandlerTests
 
         ticketProvider.Verify(t => t.FinalizeAsync(
             It.IsAny<TicketId>(),
-            It.Is<string>(c => c.Contains("Agent Smith — Failed") && c.Contains("https://stub.test/pulls/7")
+            It.Is<string>(c => c.Contains("Agent Taro — Failed") && c.Contains("https://stub.test/pulls/7")
                 && !c.Contains("Completed")),
             "Blocked", It.IsAny<CancellationToken>()), Times.Once);
     }

@@ -94,7 +94,7 @@ public sealed class RawTrackerEntry
     public string? InProgressStatus { get; set; }
 
     /// <summary>2026-10-29-6bd3a, Jira only: the user an issue is assigned to to start a run. Unset is
-    /// 'Agent Smith', as a project without a trigger block always got.</summary>
+    /// 'Agent Taro', as a project without a trigger block always got.</summary>
     public string? AssigneeName { get; set; }
 
     /// <summary>2026-10-29-6bd3a, Jira only: the reference to the secret webhook deliveries are signed

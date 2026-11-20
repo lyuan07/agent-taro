@@ -53,11 +53,11 @@ public sealed class RoutingWordCollisionTests : IDisposable
         var tracker = Tracker();
 
         var refuse = () => _h.Store.UpsertTracker(
-            tracker with { PipelineFromLabel = new Dictionary<string, string> { ["agent-smith:pending"] = "fix-bug" } },
+            tracker with { PipelineFromLabel = new Dictionary<string, string> { ["agent-taro:pending"] = "fix-bug" } },
             Tester);
 
         refuse.Should().Throw<ConfigurationException>()
-            .WithMessage("*agent-smith:pending*Pending*lifecycle label*");
+            .WithMessage("*agent-taro:pending*Pending*lifecycle label*");
     }
 
     /// <summary>
@@ -137,7 +137,7 @@ public sealed class RoutingWordCollisionTests : IDisposable
         _h.Import(SampleYaml);
 
         _h.Store.UpsertProject(
-            Project() with { Resolution = new ProjectResolution("area_path", "agent-smith:done") }, Tester);
+            Project() with { Resolution = new ProjectResolution("area_path", "agent-taro:done") }, Tester);
 
         Project().Resolution!.Strategy.Should().Be("area_path");
     }

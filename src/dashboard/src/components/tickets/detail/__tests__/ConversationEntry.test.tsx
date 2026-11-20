@@ -40,10 +40,10 @@ describe("ConversationEntry", () => {
 
   it("ConversationEntry_HtmlTicketComment_ShowsNoTagSource", () => {
     show({ source: "ticket", kind: "comment", role: "agent", isOurs: true, format: "html",
-      text: '<h2 id="x">Agent Smith - Completed across 2 repo(s)</h2><ul><li><a href="https://example.com/pr/1">api#1</a></li></ul>' });
+      text: '<h2 id="x">Agent Taro - Completed across 2 repo(s)</h2><ul><li><a href="https://example.com/pr/1">api#1</a></li></ul>' });
 
     const body = screen.getByTestId("conv-entry").querySelector(".mb")!;
-    expect(screen.getByRole("heading", { level: 2 }).textContent).toBe("Agent Smith - Completed across 2 repo(s)");
+    expect(screen.getByRole("heading", { level: 2 }).textContent).toBe("Agent Taro - Completed across 2 repo(s)");
     expect(body.textContent).not.toContain("<h2");
   });
 

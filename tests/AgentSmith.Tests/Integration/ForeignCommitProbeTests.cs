@@ -23,7 +23,7 @@ namespace AgentSmith.Tests.Integration;
 [Collection(ExternalProcessCollection.Name)]
 public sealed class ForeignCommitProbeTests : IAsyncDisposable
 {
-    private const string Branch = "agent-smith/1001";
+    private const string Branch = "agent-taro/1001";
     private const string Repo = "Server";
     private readonly string _root = Path.Combine(Path.GetTempPath(), $"agentsmith-probe-{Guid.NewGuid():N}");
 

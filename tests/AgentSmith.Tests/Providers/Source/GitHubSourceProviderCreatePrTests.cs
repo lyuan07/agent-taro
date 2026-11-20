@@ -17,7 +17,7 @@ public sealed class GitHubSourceProviderCreatePrTests
     [Fact]
     public void PullRequestAlreadyExists_ErrorMentionsAlreadyExists_ReturnsTrue()
     {
-        var ex = ApiValidation("A pull request already exists for example:agent-smith/SCR-431.");
+        var ex = ApiValidation("A pull request already exists for example:agent-taro/SCR-431.");
 
         GitHubSourceProvider.PullRequestAlreadyExists(ex).Should().BeTrue();
     }

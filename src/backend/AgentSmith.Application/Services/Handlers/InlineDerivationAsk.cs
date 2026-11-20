@@ -60,7 +60,7 @@ public sealed class InlineDerivationAsk(IDialogueAskGate askGate, ILogger<Inline
         pipeline.Set<IReadOnlyList<TicketComment>>(ContextKeys.TicketComments,
         [
             .. thread,
-            new TicketComment("agent-smith", asked, SpecHandbackComment.Build(handback, null, string.Empty)),
+            new TicketComment("agent-taro", asked, SpecHandbackComment.Build(handback, null, string.Empty)),
             new TicketComment(author, asked.AddSeconds(1), answer),
         ]);
     }

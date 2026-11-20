@@ -21,7 +21,7 @@ public sealed class JiraStatusWebhookTests
         { "webhookEvent": "jira:issue_updated", "timestamp": 1791460800000,
           "user": { "accountId": "alice-id", "displayName": "Alice" },
           "issue": { "key": "A-1", "fields": { "status": { "name": "To Do" }, "labels": [] } },
-          "changelog": { "items": [ { "field": "assignee", "toString": "Agent Smith" }, { "field": "status", "toString": "To Do" } ] } }
+          "changelog": { "items": [ { "field": "assignee", "toString": "Agent Taro" }, { "field": "status", "toString": "To Do" } ] } }
         """;
 
     [Fact]
@@ -34,7 +34,7 @@ public sealed class JiraStatusWebhookTests
                 ["p"] = new()
                 {
                     Name = "p", Tracker = new TrackerConnection { Name = "jira", Type = TrackerType.Jira },
-                    JiraTrigger = new JiraTriggerConfig { TriggerStatuses = ["To Do"], DoneStatus = "Done", AssigneeName = "Agent Smith" },
+                    JiraTrigger = new JiraTriggerConfig { TriggerStatuses = ["To Do"], DoneStatus = "Done", AssigneeName = "Agent Taro" },
                 },
             },
         };

@@ -41,7 +41,7 @@ public sealed class GitLabIssueCommentWebhookHandler(
 
             var noteBody = noteAttrs.GetProperty("note").GetString() ?? "";
             if (OwnTicketComment.IsOurs(noteBody))
-                return WebhookResult.NotHandled("the comment is agent-smith's own");
+                return WebhookResult.NotHandled("the comment is Agent Taro's own");
             var repoUrl = root.TryGetProperty("project", out var proj)
                 ? proj.GetProperty("web_url").GetString() ?? "" : "";
 

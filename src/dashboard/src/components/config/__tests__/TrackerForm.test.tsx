@@ -125,7 +125,7 @@ describe("TrackerForm (2026-10-06-cea8)", () => {
   it("TrackerForm_ClosedStatus_RendersOnTheOutcomesTab", () => {
     const caps = {
       ...CAPS,
-      trackerTypes: [{ type: "jira", fields: [...JIRA, f("closedStatus", "transition", { label: "Closed status (a close from agent-smith)" })] }],
+      trackerTypes: [{ type: "jira", fields: [...JIRA, f("closedStatus", "transition", { label: "Closed status (a close from Agent Taro)" })] }],
     } as ConfigCapabilities;
     renderForm({ ...JIRA_TRACKER, closedStatus: "Won't Do" }, [], caps);
     fireEvent.click(screen.getByTestId("tracker-tab-outcomes"));

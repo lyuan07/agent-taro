@@ -13,7 +13,8 @@ public static class RunCheckpointCommit
 {
     /// <summary>2026-11-04-6768a: the part every run's checkpoint shares, so a reader can find the
     /// series' work across runs without knowing their ids.</summary>
-    public const string Marker = "[checkpoint] agent-smith run";
+    public const string Marker = "[checkpoint] Agent Taro run";
+    public const string LegacyMarker = "[checkpoint] agent-smith run";
 
     public static string MessageFor(string runId) => $"{Marker} {runId}";
 }

@@ -18,10 +18,10 @@ public sealed class AzureReposSourceProviderBranchExistsTests
     [Fact]
     public async Task BranchExists_OnlyTheExactRefCounts()
     {
-        var sut = Sut("refs/heads/agent-smith/123");
+        var sut = Sut("refs/heads/agent-taro/123");
 
-        (await sut.BranchExistsAsync(new BranchName("agent-smith/12"), CancellationToken.None)).Should().BeFalse();
-        (await sut.BranchExistsAsync(new BranchName("agent-smith/123"), CancellationToken.None)).Should().BeTrue();
+        (await sut.BranchExistsAsync(new BranchName("agent-taro/12"), CancellationToken.None)).Should().BeFalse();
+        (await sut.BranchExistsAsync(new BranchName("agent-taro/123"), CancellationToken.None)).Should().BeTrue();
     }
 
     private static AzureReposSourceProvider Sut(params string[] refs)

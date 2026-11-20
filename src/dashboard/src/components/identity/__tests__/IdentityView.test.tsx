@@ -196,7 +196,7 @@ describe("IdentityView", () => {
       requirements({
         tokenRefusal: "audience",
         audience: "agent-smith",
-        presentedAudience: "api://agent-smith",
+        presentedAudience: "api://agent-taro",
         presentedIssuer: "https://sts.example/tenant/",
         presentedTokenVersion: "1.0",
       }),
@@ -207,7 +207,7 @@ describe("IdentityView", () => {
 
     const refused = await screen.findByTestId("identity-token-refused");
     await waitFor(() =>
-      expect(screen.getByTestId("presented-audience")).toHaveTextContent("api://agent-smith"),
+      expect(screen.getByTestId("presented-audience")).toHaveTextContent("api://agent-taro"),
     );
     expect(refused).toHaveTextContent("agent-smith");
     expect(screen.getByTestId("presented-issuer")).toHaveTextContent("https://sts.example/tenant/");

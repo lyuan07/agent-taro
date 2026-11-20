@@ -20,7 +20,7 @@ public sealed class JiraAssigneeWebhookHandlerTests
         new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
 
     private static string BuildPayload(
-        string assigneeName = "Agent Smith",
+        string assigneeName = "Agent Taro",
         string issueKey = "PROJ-123",
         string[]? labels = null,
         string changeField = "assignee",
@@ -54,7 +54,7 @@ public sealed class JiraAssigneeWebhookHandlerTests
     }
 
     private static AgentSmithConfig BuildConfig(
-        string assigneeName = "Agent Smith",
+        string assigneeName = "Agent Taro",
         List<string>? triggerStatuses = null)
     {
         return new AgentSmithConfig

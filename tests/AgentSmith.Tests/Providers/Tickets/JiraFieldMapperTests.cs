@@ -30,7 +30,7 @@ public sealed class JiraFieldMapperTests
                   "content": [{ "type": "paragraph", "content": [{ "type": "text", "text": "D" }] }]
                 },
                 "status": { "name": "In Progress" },
-                "labels": ["bug", "agent-smith:pending"]
+                "labels": ["bug", "agent-taro:pending"]
               }
             }
             """);
@@ -41,7 +41,7 @@ public sealed class JiraFieldMapperTests
         ticket.Description.Should().Be("D");
         ticket.Status.Should().Be("In Progress");
         ticket.Source.Should().Be("Jira");
-        ticket.Labels.Should().BeEquivalentTo(["bug", "agent-smith:pending"]);
+        ticket.Labels.Should().BeEquivalentTo(["bug", "agent-taro:pending"]);
     }
 
     [Fact]

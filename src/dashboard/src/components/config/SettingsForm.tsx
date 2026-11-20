@@ -139,9 +139,9 @@ function SandboxForm({
       <TextField label="Agent registry" value={value.agentRegistry} onChange={(v) => set({ agentRegistry: v })}
         mono testId="setting-sandbox-registry"
         help={`the registry the sandbox agent image is pulled from — ${AFTER_RESTART}`} />
-      <TextField label="Agent version" value={value.agentVersion} onChange={(v) => set({ agentVersion: v })}
-        mono placeholder="0.48.0" testId="setting-sandbox-version"
-        help={`sandbox agent image tag — ${AFTER_RESTART}`} />
+      <p className="help" data-testid="setting-sandbox-version-policy">
+        Sandbox version is shared by every project and managed in Settings → Deployment.
+      </p>
       {/* p0495: the pair is one rule, said once, above the two fields it governs. */}
       <p className="help" data-testid="setting-sandbox-timeouts-note">
         A run_command gets the default when it asks for no timeout, may ask for more, and is

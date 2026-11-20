@@ -44,7 +44,7 @@ export function InstallationIdentityView() {
     <div data-testid="installation-view">
       <PageHead
         title="Installation"
-        sub="Which build of agent-smith this installation runs — server, dashboard and sandbox agent — the database behind them, and the skill catalog they run on. Server, dashboard and agent are published together; a release they do not share is a redeploy waiting to happen."
+        sub="Which build of Agent Taro this installation runs — server, dashboard and sandbox agent — the database behind them, and the skill catalog they run on. Server, dashboard and agent are published together; a release they do not share is a redeploy waiting to happen."
       />
 
       {refusal ? (

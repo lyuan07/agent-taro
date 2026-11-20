@@ -47,7 +47,7 @@ public sealed class RunParentTicketTests
 
         branch.Should().NotBeNull();
         branch!.ParentTicketId.Should().Be("4711");
-        branch.Name.Value.Should().Be("agent-smith/19106",
+        branch.Name.Value.Should().Be("agent-taro/19106",
             "a feature segment in the name would abandon the open pull request of every "
             + "ticket that already has one");
     }

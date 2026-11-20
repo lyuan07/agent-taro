@@ -129,8 +129,8 @@ public sealed class ProjectResolverTests
         var trigger = TriggerWithTag("alpha");
         trigger.PipelineFromLabel = new Dictionary<string, string>
         {
-            ["agent-smith:bug"] = "code",
-            ["agent-smith:feature"] = "code",
+            ["agent-taro:bug"] = "code",
+            ["agent-taro:feature"] = "code",
         };
         var config = ConfigWith(("alpha", new TrackerConnection { Name = "gh", Type = TrackerType.GitHub },
             project => project with { GithubTrigger = trigger }));
@@ -146,13 +146,13 @@ public sealed class ProjectResolverTests
         var trigger = TriggerWithTag("alpha");
         trigger.PipelineFromLabel = new Dictionary<string, string>
         {
-            ["agent-smith:bug"] = "code",
-            ["agent-smith:feature"] = "code",
+            ["agent-taro:bug"] = "code",
+            ["agent-taro:feature"] = "code",
         };
         var config = ConfigWith(("alpha", new TrackerConnection { Name = "gh", Type = TrackerType.GitHub },
             project => project with { GithubTrigger = trigger }));
 
-        var matches = _sut.Resolve(config, new IncomingTicketEnvelope { Labels = ["alpha", "agent-smith:feature"] });
+        var matches = _sut.Resolve(config, new IncomingTicketEnvelope { Labels = ["alpha", "agent-taro:feature"] });
 
         matches.Should().ContainSingle()
             .Which.PipelineName.Should().Be("code");
@@ -175,8 +175,8 @@ public sealed class ProjectResolverTests
     {
         var globalTriggers = new PipelineTriggerMap(new Dictionary<string, string>
         {
-            ["agent-smith:bug"] = "code",
-            ["agent-smith:feature"] = "code",
+            ["agent-taro:bug"] = "code",
+            ["agent-taro:feature"] = "code",
         });
         var config = ConfigWith(globalTriggers,
             ("alpha", new TrackerConnection { Name = "gh", Type = TrackerType.GitHub },

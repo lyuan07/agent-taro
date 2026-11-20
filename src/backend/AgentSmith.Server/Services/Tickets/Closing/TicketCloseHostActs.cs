@@ -59,7 +59,7 @@ public sealed class TicketCloseHostActs(
 
     /// <summary>The tracker's resolution comment; it starts with agent-smith's own comment marker.</summary>
     public static string Resolution(string by, string? note) =>
-        note is null ? $"Agent Smith — closed by {by}" : $"Agent Smith — closed by {by}: {note}";
+        note is null ? $"Agent Taro — closed by {by}" : $"Agent Taro — closed by {by}: {note}";
 
     private static async Task<bool> CloseAsync(
         ITicketProvider provider, TrackerConnection tracker, TicketId ticket, string resolution, CancellationToken ct)

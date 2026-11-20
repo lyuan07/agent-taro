@@ -20,8 +20,8 @@ public sealed class TicketConversationDietTests
     public void OurOwnAnnouncements_AreNotFedBackAsInstruction()
     {
         var rendered = TicketConversationPromptSection.Render([
-            Comment("agent-smith", "## Agent Smith — this is how I understood the ticket\nspecs…"),
-            Comment("agent-smith", "<b>Agent Smith — Failed</b><br/>build red"),
+            Comment("agent-smith", "## Agent Taro — this is how I understood the ticket\nspecs…"),
+            Comment("agent-smith", "<b>Agent Taro — Failed</b><br/>build red"),
             Comment("operator", "Please also cover the worker repository."),
         ]);
 
@@ -34,7 +34,7 @@ public sealed class TicketConversationDietTests
     public void AQuestionTheOperatorAnswered_IsKept_BecauseTheAnswerNeedsIt()
     {
         var rendered = TicketConversationPromptSection.Render([
-            Comment("agent-smith", "<!--agent-smith:open-questions-->Q1: inventory or migrate?"),
+            Comment("agent-smith", "<!--agent-taro:open-questions-->Q1: inventory or migrate?"),
             Comment("operator", "Q1: migrate"),
         ]);
 

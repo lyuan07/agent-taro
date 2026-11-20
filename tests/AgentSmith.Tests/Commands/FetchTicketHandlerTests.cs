@@ -96,7 +96,7 @@ public sealed class FetchTicketHandlerTests
         var ticket = new Ticket(
             ticketId, "Fix refresh-token expiry", "Long description body…",
             "Should return 401 on expired tokens", "Active", "azuredevops",
-            labels: ["Sample", "agent-smith:bug"]);
+            labels: ["Sample", "agent-taro:bug"]);
         var providerMock = new Mock<ITicketProvider>();
         providerMock.Setup(p => p.GetTicketAsync(It.IsAny<TicketId>(), It.IsAny<CancellationToken>()))
             .ReturnsAsync(ticket);
@@ -114,7 +114,7 @@ public sealed class FetchTicketHandlerTests
         ev.TicketId.Should().Be("18794");
         ev.Title.Should().Be("Fix refresh-token expiry");
         ev.State.Should().Be("Active");
-        ev.Labels.Should().BeEquivalentTo(new[] { "Sample", "agent-smith:bug" });
+        ev.Labels.Should().BeEquivalentTo(new[] { "Sample", "agent-taro:bug" });
         ev.Source.Should().Be("azuredevops");
         ev.AttachmentCount.Should().Be(0);
     }

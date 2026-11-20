@@ -154,15 +154,10 @@ export function ProjectSandboxSection({
         testId="form-field-sandbox-agentRegistry"
         onChange={(v) => set({ agentRegistry: text(v) })}
       />
-      <TextField
-        label="agent version"
-        value={block.agentVersion ?? ""}
-        mono
-        placeholder={placeholder(row?.agentVersion)}
-        help={`sandbox agent image tag for this project — ${provenance(row?.agentVersion)}`}
-        testId="form-field-sandbox-agentVersion"
-        onChange={(v) => set({ agentVersion: text(v) })}
-      />
+      <p className="help" data-testid="form-sandbox-agent-version-policy">
+        Sandbox version is installation-wide for every project. Change it only in Settings →
+        Deployment when Agent Taro is upgraded as a whole.
+      </p>
 
       <NumberField
         label="sandbox hold (seconds)"

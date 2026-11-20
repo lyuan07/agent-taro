@@ -39,7 +39,7 @@ public sealed class AzureDevOpsWorkItemCommentWebhookHandler(
             var (workItemId, fields) = AzureDevOpsWorkItemPayload.Read(resource);
             var commentText = AzureDevOpsWorkItemPayload.CommentText(fields);
             if (OwnTicketComment.IsOurs(commentText))
-                return WebhookResult.NotHandled("the comment is agent-smith's own");
+                return WebhookResult.NotHandled("the comment is Agent Taro's own");
             var state = AzureDevOpsWorkItemPayload.State(fields);
             var ticketUrl = resource.TryGetProperty("url", out var urlEl) ? urlEl.GetString() : null;
 

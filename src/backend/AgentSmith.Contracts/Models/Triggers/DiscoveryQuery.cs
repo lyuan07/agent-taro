@@ -13,7 +13,7 @@ public sealed record DiscoveryQuery(
 {
     /// <summary>
     /// Union of the tracker's configured pipeline_from_label trigger keys (e.g.
-    /// <c>agent-smith:bug</c>). Providers that can express it push a server-side guard so
+    /// <c>agent-taro:bug</c>). Providers that can express it push a server-side guard so
     /// discovery fetches only trigger-labelled tickets instead of every project-tagged one;
     /// empty = no guard (broad). Populated by <c>TrackerDiscoveryQueryBuilder</c>.
     /// </summary>

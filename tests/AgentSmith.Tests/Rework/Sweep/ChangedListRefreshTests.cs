@@ -38,7 +38,7 @@ public sealed class ChangedListRefreshTests
 
     private static GitPullRequest Pr(int id, params (string Id, short Vote)[] reviewers) => new()
     {
-        PullRequestId = id, SourceRefName = "refs/heads/agent-smith/12", CreatedBy = new IdentityRef { Id = "creator" },
+        PullRequestId = id, SourceRefName = "refs/heads/agent-taro/12", CreatedBy = new IdentityRef { Id = "creator" },
         Reviewers = [.. reviewers.Select(r => new IdentityRefWithVote { Id = r.Id, Vote = r.Vote })],
     };
 
@@ -93,12 +93,12 @@ public sealed class ChangedListRefreshTests
     {
         const string reply = """
             { "data": { "repository": { "pullRequests": { "pageInfo": { "hasNextPage": false, "endCursor": null }, "nodes": [
-              { "url": "https://github.com/o/r/pull/1", "headRefName": "agent-smith/1", "isCrossRepository": false,
+              { "url": "https://github.com/o/r/pull/1", "headRefName": "agent-taro/1", "isCrossRepository": false,
                 "latestReviews": { "nodes": [ { "state": "APPROVED", "submittedAt": "2026-10-08T11:00:00Z" },
                                               { "state": "CHANGES_REQUESTED", "submittedAt": "2026-10-08T09:00:00Z" } ] } },
-              { "url": "https://github.com/o/r/pull/2", "headRefName": "agent-smith/2", "isCrossRepository": false,
+              { "url": "https://github.com/o/r/pull/2", "headRefName": "agent-taro/2", "isCrossRepository": false,
                 "latestReviews": { "nodes": [ { "state": "CHANGES_REQUESTED", "submittedAt": "2026-10-08T11:00:00Z" } ] } },
-              { "url": "https://github.com/o/r/pull/3", "headRefName": "agent-smith/3", "isCrossRepository": false,
+              { "url": "https://github.com/o/r/pull/3", "headRefName": "agent-taro/3", "isCrossRepository": false,
                 "latestReviews": { "nodes": [ { "state": "COMMENTED", "submittedAt": "2026-10-08T09:00:00Z" } ] } } ] } } } }
             """;
 
@@ -128,8 +128,8 @@ public sealed class ChangedListRefreshTests
         var source = new ChangeSweepSources(Mock.Of<ITicketProviderFactory>(), sources.Object, new ConfiguredRepoFinder(), attempts.Object, queue.Object)
             .For(config, [tracker]).Single();
 
-        await source.NudgeAsync(new ChangedItem(Since, PrUrl: "https://github.com/o/r/pull/1", HeadRef: "agent-smith/12", RefreshOnly: true), CancellationToken.None);
-        await source.NudgeAsync(new ChangedItem(Since, PrUrl: "https://github.com/o/r/pull/1", HeadRef: "agent-smith/12"), CancellationToken.None);
+        await source.NudgeAsync(new ChangedItem(Since, PrUrl: "https://github.com/o/r/pull/1", HeadRef: "agent-taro/12", RefreshOnly: true), CancellationToken.None);
+        await source.NudgeAsync(new ChangedItem(Since, PrUrl: "https://github.com/o/r/pull/1", HeadRef: "agent-taro/12"), CancellationToken.None);
 
         nudges.Select(n => n.Origin).Should().Equal(ReworkNudgeOrigin.Refresh, ReworkNudgeOrigin.Sweep);
         nudges[0].IsLate.Should().BeTrue("a sweep's refresh never pulls a backing-off nudge forward");

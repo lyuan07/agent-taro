@@ -51,7 +51,7 @@ public sealed class ApprovalHandler(
     private static DialogQuestion BuildQuestion(ApprovalContext context) => new(
         QuestionId: Guid.NewGuid().ToString("N"),
         Type: QuestionType.Approval,
-        Text: "Approve this plan? Agent Smith will start changing code once approved.",
+        Text: "Approve this plan? Agent Taro will start changing code once approved.",
         Context: BuildSummary(context),
         Choices: null,
         // Silence must never approve code changes — the timeout default rejects.

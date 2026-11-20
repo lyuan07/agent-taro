@@ -57,7 +57,7 @@ public sealed class WebhookTriggerConfigTests
             },
             JiraTrigger = new JiraTriggerConfig
             {
-                AssigneeName = "Agent Smith"
+                AssigneeName = "Agent Taro"
             }
         };
 

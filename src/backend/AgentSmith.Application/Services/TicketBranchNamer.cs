@@ -7,15 +7,16 @@ using AgentSmith.Domain.Models;
 namespace AgentSmith.Application.Services;
 
 /// <summary>
-/// Static helper for the agent-smith work-branch naming convention.
-/// Single-segment (<c>agent-smith/&lt;ticketId&gt;</c>) when no project context is provided —
+/// Static helper for the Agent Taro work-branch naming convention.
+/// Single-segment (<c>agent-taro/&lt;ticketId&gt;</c>) when no project context is provided —
 /// sufficient for one-repo-per-ticket-system deployments (the reference deployment pattern).
 /// Future deployments can pass platform + projectName for the hierarchical
-/// <c>agent-smith/&lt;platform&gt;/&lt;projectSlug&gt;/&lt;ticketId&gt;</c> form.
+/// <c>agent-taro/&lt;platform&gt;/&lt;projectSlug&gt;/&lt;ticketId&gt;</c> form.
 /// </summary>
 public static class TicketBranchNamer
 {
-    public const string Prefix = "agent-smith";
+    public const string Prefix = "agent-taro";
+    public const string LegacyPrefix = "agent-smith";
 
     /// <summary>The branch an init-project run works on, under the same prefix as every ticket run.</summary>
     public const string InitBranch = Prefix + "/init";
@@ -47,15 +48,21 @@ public static class TicketBranchNamer
     }
 
     /// <summary>
-    /// 2026-10-08-e8b9c: the ticket a pull request's head branch belongs to — <c>agent-smith/</c> plus
+    /// 2026-10-08-e8b9c: the ticket a pull request's head branch belongs to — <c>agent-taro/</c> plus
     /// exactly ONE segment that is not <c>init</c>; null for anything else (a foreign branch, the init
     /// branch, the unused hierarchical form). A <c>refs/heads/</c> prefix is ignored.
     /// </summary>
     public static string? TicketOf(string? headRef)
     {
         var name = BranchRef.ShortName(headRef);
-        if (name is null || !name.StartsWith(Prefix + "/", StringComparison.Ordinal)) return null;
-        var ticket = name[(Prefix.Length + 1)..];
+        if (name is null) return null;
+        var prefix = name.StartsWith(Prefix + "/", StringComparison.Ordinal)
+            ? Prefix
+            : name.StartsWith(LegacyPrefix + "/", StringComparison.Ordinal)
+                ? LegacyPrefix
+                : null;
+        if (prefix is null) return null;
+        var ticket = name[(prefix.Length + 1)..];
         return ticket.Length == 0 || ticket.Contains('/') || ticket == "init" ? null : ticket;
     }
 

@@ -21,7 +21,7 @@ namespace AgentSmith.Tests.Providers.Source;
 [Collection(ExternalProcessCollection.Name)]
 public sealed class LocalSourceProviderBranchWriteTests : IDisposable
 {
-    private const string Ticket = "agent-smith/19106";
+    private const string Ticket = "agent-taro/19106";
     private const string SpecPath = ".agentsmith/specs/azuredevops-19106/set.yaml";
 
     private readonly string _repoPath = Path.Combine(

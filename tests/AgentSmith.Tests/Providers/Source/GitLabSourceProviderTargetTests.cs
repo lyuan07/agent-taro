@@ -32,10 +32,10 @@ public sealed class GitLabSourceProviderTargetTests
         var sut = CreateSut(handler);
 
         await sut.CreatePullRequestAsync(
-            Repo("agent-smith/19107"), "t", "d", CancellationToken.None,
-            targetBranch: new BranchName("agent-smith/19100"));
+            Repo("agent-taro/19107"), "t", "d", CancellationToken.None,
+            targetBranch: new BranchName("agent-taro/19100"));
 
-        handler.LastBody.Should().Contain("\"target_branch\":\"agent-smith/19100\"");
+        handler.LastBody.Should().Contain("\"target_branch\":\"agent-taro/19100\"");
     }
 
     [Fact]
@@ -44,7 +44,7 @@ public sealed class GitLabSourceProviderTargetTests
         var handler = new CapturingHandler(_ => Json(HttpStatusCode.Created, $$"""{"web_url":"{{MrUrl}}"}"""));
         var sut = CreateSut(handler);
 
-        await sut.CreatePullRequestAsync(Repo("agent-smith/19107"), "t", "d", CancellationToken.None);
+        await sut.CreatePullRequestAsync(Repo("agent-taro/19107"), "t", "d", CancellationToken.None);
 
         handler.LastBody.Should().Contain($"\"target_branch\":\"{DefaultBranch}\"");
     }
@@ -57,7 +57,7 @@ public sealed class GitLabSourceProviderTargetTests
         const string workItem = "https://dev.azure.com/example/demo/_workitems/edit/4711";
 
         await CreateSut(handler).CreatePullRequestAsync(
-            Repo("agent-smith/4711"), "t", "d", CancellationToken.None,
+            Repo("agent-taro/4711"), "t", "d", CancellationToken.None,
             new PullRequestTicket(new TicketId("4711"), TrackerType.AzureDevOps, workItem));
 
         handler.LastBody.Should().Contain($"Ticket: {workItem}").And.NotContain("Closes").And.NotContain("#4711");
@@ -69,7 +69,7 @@ public sealed class GitLabSourceProviderTargetTests
         var handler = new CapturingHandler(_ => Json(HttpStatusCode.Created, $$"""{"web_url":"{{MrUrl}}"}"""));
 
         await CreateSut(handler).CreatePullRequestAsync(
-            Repo("agent-smith/5"), "t", "d", CancellationToken.None,
+            Repo("agent-taro/5"), "t", "d", CancellationToken.None,
             new PullRequestTicket(new TicketId("5"), TrackerType.GitLab, "https://gitlab.example.com/group/repo/-/issues/5"));
 
         handler.LastBody.Should().Contain("Ticket: #5").And.NotContain("Closes");
@@ -79,12 +79,12 @@ public sealed class GitLabSourceProviderTargetTests
     public async Task ReadPullRequestBase_ReturnsTheBranchTheMergeRequestTargets()
     {
         var handler = new CapturingHandler(_ =>
-            Json(HttpStatusCode.OK, """{"target_branch":"agent-smith/19100"}"""));
+            Json(HttpStatusCode.OK, """{"target_branch":"agent-taro/19100"}"""));
         var sut = CreateSut(handler);
 
         var current = await sut.ReadPullRequestBaseAsync(MrUrl, CancellationToken.None);
 
-        current.Should().Be("agent-smith/19100");
+        current.Should().Be("agent-taro/19100");
     }
 
     [Fact]
@@ -94,11 +94,11 @@ public sealed class GitLabSourceProviderTargetTests
         var sut = CreateSut(handler);
 
         var moved = await sut.RetargetPullRequestAsync(
-            MrUrl, new BranchName("agent-smith/19100"), CancellationToken.None);
+            MrUrl, new BranchName("agent-taro/19100"), CancellationToken.None);
 
         moved.Should().BeTrue();
         handler.LastMethod.Should().Be(HttpMethod.Put);
-        handler.LastBody.Should().Contain("\"target_branch\":\"agent-smith/19100\"");
+        handler.LastBody.Should().Contain("\"target_branch\":\"agent-taro/19100\"");
     }
 
     [Fact]
@@ -108,7 +108,7 @@ public sealed class GitLabSourceProviderTargetTests
         var sut = CreateSut(handler);
 
         var moved = await sut.RetargetPullRequestAsync(
-            MrUrl, new BranchName("agent-smith/19100"), CancellationToken.None);
+            MrUrl, new BranchName("agent-taro/19100"), CancellationToken.None);
 
         moved.Should().BeFalse("a run that has done its work is not failed by a refused move");
     }

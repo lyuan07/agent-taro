@@ -54,7 +54,7 @@ public sealed class GitLabMrCommentWebhookHandlerTests
     {
         AccessLevel(Developer);
 
-        var result = await CreateSut().HandleAsync(Note("/agent-smith fix #99 in core"), EmptyHeaders);
+        var result = await CreateSut().HandleAsync(Note("/agent-taro fix #99 in core"), EmptyHeaders);
 
         result.Handled.Should().BeTrue();
         _fixture.LaunchedAs().Should().Be("code #99 mr:org/my-api!15");
@@ -65,7 +65,7 @@ public sealed class GitLabMrCommentWebhookHandlerTests
     {
         AccessLevel(Developer);
 
-        var result = await CreateSut().HandleAsync(Note("/agent-smith security-scan"), EmptyHeaders);
+        var result = await CreateSut().HandleAsync(Note("/agent-taro security-scan"), EmptyHeaders);
 
         result.Handled.Should().BeTrue();
         _fixture.Launched.Single().Request.PipelineName.Should().Be("security-scan");
@@ -76,7 +76,7 @@ public sealed class GitLabMrCommentWebhookHandlerTests
     {
         AccessLevel(Reporter);
 
-        var result = await CreateSut().HandleAsync(Note("/agent-smith fix"), EmptyHeaders);
+        var result = await CreateSut().HandleAsync(Note("/agent-taro fix"), EmptyHeaders);
 
         result.Handled.Should().BeFalse();
         _fixture.VerifyModelNeverAsked();
@@ -87,7 +87,7 @@ public sealed class GitLabMrCommentWebhookHandlerTests
     {
         AccessLevel(null);
 
-        var result = await CreateSut().HandleAsync(Note("/agent-smith fix"), EmptyHeaders);
+        var result = await CreateSut().HandleAsync(Note("/agent-taro fix"), EmptyHeaders);
 
         result.Handled.Should().BeFalse();
         _fixture.VerifyModelNeverAsked();
@@ -100,7 +100,7 @@ public sealed class GitLabMrCommentWebhookHandlerTests
                 It.IsAny<RepoConnection>(), It.IsAny<string>(), It.IsAny<string>(), It.IsAny<CancellationToken>()))
             .ThrowsAsync(new HttpRequestException("gitlab down"));
 
-        var result = await CreateSut().HandleAsync(Note("/agent-smith fix"), EmptyHeaders);
+        var result = await CreateSut().HandleAsync(Note("/agent-taro fix"), EmptyHeaders);
 
         result.Handled.Should().BeFalse();
         _fixture.VerifyModelNeverAsked();
@@ -111,7 +111,7 @@ public sealed class GitLabMrCommentWebhookHandlerTests
     {
         AccessLevel(Developer);
 
-        var result = await CreateSut(configuredUrl: null).HandleAsync(Note("/agent-smith fix"), EmptyHeaders);
+        var result = await CreateSut(configuredUrl: null).HandleAsync(Note("/agent-taro fix"), EmptyHeaders);
 
         result.Handled.Should().BeFalse();
         _fixture.VerifyModelNeverAsked();
@@ -119,7 +119,7 @@ public sealed class GitLabMrCommentWebhookHandlerTests
 
     [Theory]
     [InlineData("Just a regular comment")]
-    [InlineData("/agent-smith help")]
+    [InlineData("/agent-taro help")]
     [InlineData("/approve looks good")]
     public async Task GitLabMrComment_WithoutACommand_IsNotHandled_AndCostsNoLookup(string body)
     {
@@ -133,7 +133,7 @@ public sealed class GitLabMrCommentWebhookHandlerTests
     [Fact]
     public async Task GitLabMrComment_OnAnIssue_IsNotHandled()
     {
-        var result = await CreateSut().HandleAsync(Note("/agent-smith fix", "Issue"), EmptyHeaders);
+        var result = await CreateSut().HandleAsync(Note("/agent-taro fix", "Issue"), EmptyHeaders);
 
         result.Handled.Should().BeFalse();
     }

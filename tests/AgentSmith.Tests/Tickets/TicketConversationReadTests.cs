@@ -109,7 +109,7 @@ public sealed class TicketConversationReadTests : IDisposable
     public async Task TicketConversation_WorkerLaterAnswerComment_IsOursTicketEntry()
     {
         await _h.AddAsync(Attempt("r-1", 0));
-        Thread(Comment("c-5", "agent-smith", 40, "Agent Smith — this follow-up was not started: the approval was refused."));
+        Thread(Comment("c-5", "agent-smith", 40, "Agent Taro — this follow-up was not started: the approval was refused."));
 
         var entry = (await ReadAsync()).Entries.Should().ContainSingle().Subject;
 
@@ -191,9 +191,9 @@ public sealed class TicketConversationReadTests : IDisposable
     public async Task TicketConversation_HandbackRewrittenByTracker_FoldsByMarker()
     {
         await _h.AddAsync(Attempt("r-1", 0, status: "waiting_for_input"), Record("7"),
-            Row("r-1", 4, RunConversationKinds.HandBack, 20, "## Agent Smith — the ticket reads two ways, and the work differs"),
-            Note("7", "c-8", "## Agent Smith — the ticket reads two ways, and the work differs", 21, author: "agent-smith", ours: true));
-        Thread(Comment("c-9", "agent-smith", 21, "<h2>Agent Smith &#8212; the ticket reads two ways, and the work differs</h2>"));
+            Row("r-1", 4, RunConversationKinds.HandBack, 20, "## Agent Taro — the ticket reads two ways, and the work differs"),
+            Note("7", "c-8", "## Agent Taro — the ticket reads two ways, and the work differs", 21, author: "agent-smith", ours: true));
+        Thread(Comment("c-9", "agent-smith", 21, "<h2>Agent Taro &#8212; the ticket reads two ways, and the work differs</h2>"));
 
         var entries = (await ReadAsync()).Entries;
 
@@ -226,7 +226,7 @@ public sealed class TicketConversationReadTests : IDisposable
             Row("r-1", 3, RunConversationKinds.Question, 5, "Which **branch**?", "q-1"), Answer("r-1", "q-1", "main", "ann", null, 6),
             Row("r-1", 4, RunConversationKinds.Question, 7, "Which repo?", "q-2"), Answer("r-1", "q-2", "api", "jane", "ticket-comment", 8),
             Row("r-1", 5, RunConversationKinds.Question, 9, "Which port?", "q-3"), Answer("r-1", "q-3", "80", "joe", "ticket-comment", 11),
-            Row("r-1", 6, RunConversationKinds.HandBack, 20, "## Agent Smith — refused"),
+            Row("r-1", 6, RunConversationKinds.HandBack, 20, "## Agent Taro — refused"),
             Session(null, Turn(TranscriptRole.User, "Can it be faster?", 90), Turn(TranscriptRole.Assistant, "**Yes.**", 91)));
         Thread(Comment("c-1", "carol", 2, "<h2>Plan</h2>") with { Format = TicketTextFormat.Html },
             Comment("c-2", "jane", 8, "api") with { Format = TicketTextFormat.Markdown });

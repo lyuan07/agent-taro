@@ -14,8 +14,8 @@ public sealed class AzureReposBranchRead(
     string organizationUrl, string personalAccessToken, ILogger logger)
 {
     /// <summary>
-    /// The refs filter is a PREFIX match (<c>heads/agent-smith/12</c> also answers
-    /// <c>agent-smith/123</c>), so only the exact name counts. Failures throw.
+    /// The refs filter is a PREFIX match (<c>heads/agent-taro/12</c> also answers
+    /// <c>agent-taro/123</c>), so only the exact name counts. Failures throw.
     /// </summary>
     public async Task<bool> ExistsAsync(string branch, CancellationToken ct)
     {

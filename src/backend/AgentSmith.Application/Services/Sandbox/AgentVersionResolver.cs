@@ -4,15 +4,13 @@ using Microsoft.Extensions.Options;
 namespace AgentSmith.Application.Services.Sandbox;
 
 /// <summary>
-/// 2026-08-25-0d01: derives the sandbox-agent tag from the release this server is, and
-/// steps aside when an operator names one.
+/// Resolves one installation-wide sandbox-agent tag for every Agent Taro project.
 /// <para>
 /// The image the tag belongs to is OUR carrier image, not anything a customer builds: its
-/// name is a compiled-in constant and only the registry and the tag are configurable. So
-/// the only skew a deployment can produce here is an operator pinning an old tag of our
-/// own binary — which used to be MANDATORY, with an error message that told them to pick a
-/// tag "matching the agent-smith release in use" and nothing on earth to enforce it.
-/// Deriving it removes that whole class for everyone who does not opt out.
+/// name is a compiled-in constant and only the registry and the tag are configurable.
+/// The installation may pin one version or derive it from the server release. Projects do not
+/// override it: every current and future project must run the same sandbox protocol until the
+/// product adds an explicit, reviewed per-project upgrade workflow.
 /// </para>
 /// <para>
 /// The derived tag is <see cref="BuildIdentity.Version"/>, which is version.txt as it stood
@@ -27,9 +25,12 @@ public sealed class AgentVersionResolver(
 {
     public AgentVersionChoice Resolve(ResolvedProject projectConfig)
     {
-        var pinned = FirstNonEmpty(projectConfig.Sandbox?.AgentVersion, globalConfig.Value.AgentVersion);
+        if (!string.IsNullOrWhiteSpace(projectConfig.Sandbox?.AgentVersion))
+            throw ProjectOverrideNotSupported(projectConfig.Name);
+
+        var pinned = globalConfig.Value.AgentVersion;
         if (!string.IsNullOrEmpty(pinned))
-            return new AgentVersionChoice(pinned!, build.Version, IsPinned: true);
+            return new AgentVersionChoice(pinned, build.Version, IsPinned: true);
 
         var derived = build.Version?.Trim();
         if (string.IsNullOrEmpty(derived)) throw UndeducibleVersion();
@@ -42,10 +43,11 @@ public sealed class AgentVersionResolver(
     private static InvalidOperationException UndeducibleVersion() =>
         new("The sandbox agent version is normally derived from the release this server is, "
             + $"but this build carries no {BuildIdentity.VersionVariable} — it was not built by "
-            + "the publish workflow. Set 'deployment.version' (or 'sandbox.agent_version', or "
-            + "projects.<name>.sandbox.agent_version) in agentsmith.yml to name a published "
-            + "tag explicitly.");
+            + "the publish workflow. Set the installation-wide 'deployment.version' in "
+            + "agentsmith.yml to name the published tag every Agent Taro project uses.");
 
-    private static string? FirstNonEmpty(string? a, string? b) =>
-        !string.IsNullOrEmpty(a) ? a : b;
+    private static InvalidOperationException ProjectOverrideNotSupported(string project) =>
+        new($"Project '{project}' sets sandbox.agent_version, but Agent Taro currently uses "
+            + "one installation-wide sandbox version. Remove the project override and set "
+            + "deployment.version instead.");
 }

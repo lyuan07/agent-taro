@@ -110,7 +110,7 @@ public sealed class SingleRepoRegressionTests
         {
             JiraTrigger = new JiraTriggerConfig
             {
-                AssigneeName = "Agent Smith",
+                AssigneeName = "Agent Taro",
                 TriggerStatuses = new List<string> { "Open" },
                 ProjectResolution = new ProjectResolutionConfig
                 {
@@ -128,14 +128,14 @@ public sealed class SingleRepoRegressionTests
             "issue": {
                 "key": "PROJ-99",
                 "fields": {
-                    "assignee": { "displayName": "Agent Smith" },
+                    "assignee": { "displayName": "Agent Taro" },
                     "status": { "name": "Open" },
                     "labels": ["agent-smith"]
                 }
             },
             "changelog": {
                 "items": [
-                    { "field": "assignee", "fromString": "Alice", "toString": "Agent Smith" }
+                    { "field": "assignee", "fromString": "Alice", "toString": "Agent Taro" }
                 ]
             }
         }

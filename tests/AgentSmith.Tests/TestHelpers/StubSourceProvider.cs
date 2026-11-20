@@ -22,7 +22,7 @@ internal sealed class StubSourceProvider(string? contextYaml = null) : ISourcePr
 
     public Task<Repository> CheckoutAsync(BranchName? branch, CancellationToken cancellationToken) =>
         Task.FromResult(new Repository(
-            branch ?? new BranchName("agent-smith/stub"), "git://stub"));
+            branch ?? new BranchName("agent-taro/stub"), "git://stub"));
 
     // 2026-09-13-a284: the stub remembers the base it was asked to open against, so a
     // test can assert WHICH rung reached the provider instead of only that a PR was opened.

@@ -34,13 +34,13 @@ public sealed class CompletedRunTicketSummary
             {changeLines}
             {RunAccountSection.Build(pipeline)}{DeclinedCriteriaSection.Build(pipeline)}{ShortfallSection.Build(shortfall)}
 
-            This ticket was automatically processed by Agent Smith.
+            This ticket was automatically processed by Agent Taro.
             """;
     }
 
     private static string Heading(int repoCount, RunShortfall? shortfall) => shortfall is null
-        ? $"## Agent Smith - Completed across {repoCount} repo(s)"
-        : $"## Agent Smith - Delivered with a shortfall ({shortfall.Delivered.Count} of "
+        ? $"## Agent Taro - Completed across {repoCount} repo(s)"
+        : $"## Agent Taro - Delivered with a shortfall ({shortfall.Delivered.Count} of "
           + $"{shortfall.SpecCount} specs) across {repoCount} repo(s)";
 
     private static string RenderPullRequestList(IReadOnlyList<OpenedPullRequest> opened) =>

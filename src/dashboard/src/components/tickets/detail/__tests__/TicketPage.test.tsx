@@ -99,7 +99,7 @@ describe("Ticket page", () => {
     const head = screen.getByTestId("ticket-head");
     expect(within(head).getByRole("link")).toHaveAttribute("href", "https://example.test/101");
     expect(head).toHaveTextContent("tracker status Active at attempt 1");
-    expect(head).toHaveTextContent("branch agent-smith/GH-101");
+    expect(head).toHaveTextContent("branch agent-taro/GH-101");
   });
 
   it("Header_FailedAttemptWithMergedPullRequests_IsOk_AndNamesBothFates", async () => {
@@ -300,7 +300,7 @@ describe("Ticket page", () => {
     world.detail = detail([attempt({ runId: "r-1", handedBack: true, revision: null })]);
     world.series["r-1"] = series("r-1", [], { handback: { case: "Question", runId: "r-1", attempt: 1, at: "x" }, gate: { status: "skipped", specCount: 0, runId: "r-1" } });
     world.conversation = conversation([entry({ id: "h1", source: "spec-cut", kind: "hand-back", attemptRunId: "r-1", format: "markdown",
-      text: "## Agent Smith — handed back\n\n<a href=\"#\" data-vss-mention=\"version:2.0,abc\">@Ada Example</a> which header?\n\nSee https://example.test/a/very/long/path/to/src/Sample.App.Server/File.cs" })]);
+      text: "## Agent Taro — handed back\n\n<a href=\"#\" data-vss-mention=\"version:2.0,abc\">@Ada Example</a> which header?\n\nSee https://example.test/a/very/long/path/to/src/Sample.App.Server/File.cs" })]);
     await open();
     fireEvent.click(node("handback"));
     const text = screen.getByTestId("handback-text");

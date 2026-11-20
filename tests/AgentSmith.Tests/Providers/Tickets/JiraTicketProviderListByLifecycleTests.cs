@@ -30,7 +30,7 @@ public sealed class JiraTicketProviderListByLifecycleTests
         using var doc = JsonDocument.Parse(handler.LastRequestBody!);
         var jql = doc.RootElement.GetProperty("jql").GetString();
         jql.Should().Contain("project = \"PROJ\"");
-        jql.Should().Contain("labels = \"agent-smith:pending\"");
+        jql.Should().Contain("labels = \"agent-taro:pending\"");
     }
 
     [Fact]
@@ -47,7 +47,7 @@ public sealed class JiraTicketProviderListByLifecycleTests
         using var doc = JsonDocument.Parse(handler.LastRequestBody!);
         var jql = doc.RootElement.GetProperty("jql").GetString();
         jql.Should().NotContain("project =");
-        jql.Should().Be("labels = \"agent-smith:pending\"");
+        jql.Should().Be("labels = \"agent-taro:pending\"");
     }
 
     [Fact]
@@ -74,7 +74,7 @@ public sealed class JiraTicketProviderListByLifecycleTests
                         "summary": "first",
                         "description": {{adf}},
                         "status": { "name": "To Do" },
-                        "labels": ["agent-smith:pending", "security-review"]
+                        "labels": ["agent-taro:pending", "security-review"]
                       }
                     },
                     {
@@ -100,7 +100,7 @@ public sealed class JiraTicketProviderListByLifecycleTests
         tickets[0].Title.Should().Be("first");
         tickets[0].Description.Should().Contain("hello world");
         tickets[0].Status.Should().Be("To Do");
-        tickets[0].Labels.Should().BeEquivalentTo(new[] { "agent-smith:pending", "security-review" });
+        tickets[0].Labels.Should().BeEquivalentTo(new[] { "agent-taro:pending", "security-review" });
         tickets[1].Id.Value.Should().Be("PROJ-43");
         tickets[1].Description.Should().Be(""); // null description maps to empty
         tickets[1].Labels.Should().BeEmpty();

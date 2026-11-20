@@ -110,5 +110,5 @@ public static class TrackerCapabilityFields
 
     // A named workflow state a board may tell apart from done; GitHub and GitLab close to one state.
     private static readonly CapabilityField ClosedStatus =
-        new("closedStatus", "Closed status (a close from agent-smith)", Required: false, Group: TrackerFieldGroups.Transition);
+        new("closedStatus", "Closed status (a close from Agent Taro)", Required: false, Group: TrackerFieldGroups.Transition);
 }

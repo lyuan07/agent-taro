@@ -53,7 +53,7 @@ public sealed class ChangeListerTests
 
     private static string Page(string id, bool hasNext, string? cursor) => $$"""
         { "data": { "repository": { "pullRequests": { "pageInfo": { "hasNextPage": {{(hasNext ? "true" : "false")}}, "endCursor": {{(cursor is null ? "null" : $"\"{cursor}\"")}} },
-          "nodes": [ { "url": "https://github.com/o/r/pull/{{id}}", "headRefName": "agent-smith/1", "isCrossRepository": false,
+          "nodes": [ { "url": "https://github.com/o/r/pull/{{id}}", "headRefName": "agent-taro/1", "isCrossRepository": false,
             "latestReviews": { "nodes": [ { "state": "CHANGES_REQUESTED", "submittedAt": "2026-10-08T11:00:00Z" } ] } } ] } } } }
         """;
 

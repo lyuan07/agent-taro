@@ -71,7 +71,7 @@ public sealed class PersistWorkBranchHandlerTests
     public async Task ExecuteAsync_NoSandboxInPipeline_FailsWithUnknownKind()
     {
         var pipeline = new PipelineContext();
-        var repo = new Repository(new BranchName("agent-smith/18693"), "https://x/y.git");
+        var repo = new Repository(new BranchName("agent-taro/18693"), "https://x/y.git");
         pipeline.Set(ContextKeys.Repository, repo);
 
         var result = await _handler.ExecuteAsync(NewContext(pipeline), CancellationToken.None);
@@ -212,7 +212,7 @@ public sealed class PersistWorkBranchHandlerTests
         // name only the genuinely-failed repo.
         var pipeline = new PipelineContext();
         pipeline.Set(ContextKeys.Repository,
-            new Repository(new BranchName("agent-smith/1"), "https://x/y.git"));
+            new Repository(new BranchName("agent-taro/1"), "https://x/y.git"));
         var clean = BuildSandbox(staged: false);
         var broken = BuildSandbox(staged: true, pushExit: 128, pushError: "fatal: HTTP 401 Unauthorized");
         pipeline.Set<IReadOnlyList<RepoConnection>>(ContextKeys.Repos, new[]
@@ -359,7 +359,7 @@ public sealed class PersistWorkBranchHandlerTests
     {
         var pipeline = NewPipelineWithSandbox();
         var repo = new Repository(
-            new BranchName("agent-smith/18693"),
+            new BranchName("agent-taro/18693"),
             "https://example.com/x/y.git");
         pipeline.Set(ContextKeys.Repository, repo);
         return pipeline;

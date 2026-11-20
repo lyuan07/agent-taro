@@ -86,18 +86,18 @@ public sealed class AzureDevOpsDiscoveryWiqlBuilderTests
     public void BuildWhere_WithTriggerLabels_GuardsBySpecificLabels()
     {
         // A label-opt-in tracker (pipeline_from_label) guards by the CONCRETE trigger labels
-        // (full-tag CONTAINS OR'd), not a bare 'agent-smith:' prefix.
+        // (full-tag CONTAINS OR'd), not a bare 'agent-taro:' prefix.
         var query = new DiscoveryQuery(
             [new DiscoveryBranch(["Active"], new DiscoveryCriterion(ResolutionStrategy.Tag, "component-x"))],
             [])
         {
-            TriggerLabels = ["agent-smith:bug", "agent-smith:feature"],
+            TriggerLabels = ["agent-taro:bug", "agent-taro:feature"],
         };
 
         var where = Builder.BuildWhere(query, OpenStates);
 
         where.Should().Be(
             "(([System.State] IN ('Active') AND [System.Tags] CONTAINS 'component-x')) "
-            + "AND ([System.Tags] CONTAINS 'agent-smith:bug' OR [System.Tags] CONTAINS 'agent-smith:feature')");
+            + "AND ([System.Tags] CONTAINS 'agent-taro:bug' OR [System.Tags] CONTAINS 'agent-taro:feature')");
     }
 }

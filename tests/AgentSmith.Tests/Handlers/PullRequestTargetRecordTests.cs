@@ -17,11 +17,11 @@ public sealed class PullRequestTargetRecordTests
     {
         var pipeline = new PipelineContext();
 
-        PullRequestTargets.Record(pipeline, "server", "agent-smith/4711");
-        PullRequestTargets.Record(pipeline, "client", "agent-smith/4712");
+        PullRequestTargets.Record(pipeline, "server", "agent-taro/4711");
+        PullRequestTargets.Record(pipeline, "client", "agent-taro/4712");
 
-        PullRequestTargets.For(pipeline, "server")!.Value.Should().Be("agent-smith/4711");
-        PullRequestTargets.For(pipeline, "client")!.Value.Should().Be("agent-smith/4712");
+        PullRequestTargets.For(pipeline, "server")!.Value.Should().Be("agent-taro/4711");
+        PullRequestTargets.For(pipeline, "client")!.Value.Should().Be("agent-taro/4712");
     }
 
     [Fact]
@@ -39,16 +39,16 @@ public sealed class PullRequestTargetRecordTests
     public void For_RepositoryNobodyRecorded_IsNull()
     {
         var pipeline = new PipelineContext();
-        PullRequestTargets.Record(pipeline, "server", "agent-smith/4711");
+        PullRequestTargets.Record(pipeline, "server", "agent-taro/4711");
 
         PullRequestTargets.For(pipeline, "client").Should().BeNull();
     }
 
     [Theory]
-    [InlineData("main", "agent-smith/4711", true)]
-    [InlineData("agent-smith/4711", "agent-smith/4711", false)]
-    [InlineData(null, "agent-smith/4711", false)]
-    [InlineData("", "agent-smith/4711", false)]
+    [InlineData("main", "agent-taro/4711", true)]
+    [InlineData("agent-taro/4711", "agent-taro/4711", false)]
+    [InlineData(null, "agent-taro/4711", false)]
+    [InlineData("", "agent-taro/4711", false)]
     public void NeedsMove_OnlyWhenAKnownBaseDiffersFromTheRung(string? current, string target, bool expected) =>
         PullRequestTargets.NeedsMove(current, new BranchName(target)).Should().Be(expected);
 
@@ -59,8 +59,8 @@ public sealed class PullRequestTargetRecordTests
     [Fact]
     public void Placement_ReadyOrStopped_AreTheTwoAnswers()
     {
-        WorkBranchPlacement.On("agent-smith/4711").Should().BeEquivalentTo(
-            new { Problem = (string?)null, Rung = "agent-smith/4711" });
+        WorkBranchPlacement.On("agent-taro/4711").Should().BeEquivalentTo(
+            new { Problem = (string?)null, Rung = "agent-taro/4711" });
         WorkBranchPlacement.Stop("the rung could not be checked out").Should().BeEquivalentTo(
             new { Problem = "the rung could not be checked out", Rung = (string?)null });
     }

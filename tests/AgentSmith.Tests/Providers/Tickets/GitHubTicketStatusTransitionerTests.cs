@@ -83,14 +83,14 @@ public sealed class GitHubTicketStatusTransitionerTests
     [Fact]
     public async Task TransitionAsync_OperatorAgentSmithPrefixedLabel_IsPreservedThroughTransition()
     {
-        // p0133 follow-up: operator-defined labels that share the agent-smith:
-        // prefix (e.g. agent-smith:init triggering init-project) must survive a
+        // p0133 follow-up: operator-defined labels that share the agent-taro:
+        // prefix (e.g. agent-taro:init triggering init-project) must survive a
         // status transition. Before tightening, BuildLabels stripped them via
         // a prefix-match and replaced the trigger label with the new status —
         // which is why init-project runs were silently re-routed to fix-bug
         // (default_pipeline) on the next poll cycle.
         var handler = new SequentialHandler();
-        handler.Enqueue(IssueResponseMulti(["agent-smith:init", "agent-smith:pending"], etag: "\"v1\""));
+        handler.Enqueue(IssueResponseMulti(["agent-taro:init", "agent-taro:pending"], etag: "\"v1\""));
         handler.Enqueue(new HttpResponseMessage(HttpStatusCode.OK));
 
         var sut = Create(handler);
@@ -102,11 +102,11 @@ public sealed class GitHubTicketStatusTransitionerTests
 
         result.IsSuccess.Should().BeTrue();
         var patchBody = handler.LastPatchBody;
-        patchBody.Should().Contain("agent-smith:init",
+        patchBody.Should().Contain("agent-taro:init",
             because: "operator trigger labels must survive transition");
-        patchBody.Should().Contain("agent-smith:enqueued",
+        patchBody.Should().Contain("agent-taro:enqueued",
             because: "new lifecycle status must be added");
-        patchBody.Should().NotContain("agent-smith:pending",
+        patchBody.Should().NotContain("agent-taro:pending",
             because: "the previous lifecycle status must be stripped");
     }
 

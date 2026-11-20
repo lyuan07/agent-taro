@@ -17,7 +17,7 @@ namespace AgentSmith.Tests.Sandbox;
 public sealed class SandboxLanguageResolverBranchTests
 {
     private const string ContextYaml = ".agentsmith/contexts/default/context.yaml";
-    private static readonly BranchName Ticket = new("agent-smith/4711");
+    private static readonly BranchName Ticket = new("agent-taro/4711");
     private readonly Mock<ISourceProvider> _provider = new();
     private readonly RepoConnection _source = new() { Name = "app", Url = "https://example.com/app.git" };
 
@@ -34,7 +34,7 @@ public sealed class SandboxLanguageResolverBranchTests
 
         var discovery = result.Should().ContainSingle().Subject;
         discovery.Language.Should().Be("scala");
-        discovery.Provenance.Should().Be($"{ContextYaml} read on branch 'agent-smith/4711'");
+        discovery.Provenance.Should().Be($"{ContextYaml} read on branch 'agent-taro/4711'");
         _provider.Verify(p => p.TryReadFileAsync(ContextYaml, It.IsAny<CancellationToken>()), Times.Never);
     }
 
@@ -50,7 +50,7 @@ public sealed class SandboxLanguageResolverBranchTests
         synthetic.Language.Should().BeNull();
         synthetic.Provenance.Should().Contain("no context.yaml under .agentsmith/contexts/")
             .And.Contain("the default branch")
-            .And.Contain("branch 'agent-smith/4711' is not on the remote");
+            .And.Contain("branch 'agent-taro/4711' is not on the remote");
     }
 
     [Fact]

@@ -17,7 +17,7 @@ public class MarkdownOpenQuestionsCommentTemplate : ITicketCommentTemplate
     {
         var sb = new StringBuilder();
         sb.AppendLine(OpenQuestionsCommentMarkers.MarkdownLeadingMarker);
-        sb.AppendLine("**Agent Smith — open questions**");
+        sb.AppendLine("**Agent Taro — open questions**");
         sb.AppendLine();
         sb.AppendLine(waitingLine);
         sb.AppendLine();

@@ -12,6 +12,7 @@ describe("ticketFormat", () => {
 
   it("ChannelWords_Series_IsAutomaticSeriesStart", () => {
     expect(channelWords("series")).toBe("series, started automatically");
-    expect(causeWords({ channel: "series", actor: "agent-smith", source: null })).toBe("series, started automatically by agent-smith");
+    expect(causeWords({ channel: "series", actor: "agent-taro", source: null })).toBe("series, started automatically by Agent Taro");
+    expect(causeWords({ channel: "series", actor: "agent-smith", source: null })).toBe("series, started automatically by Agent Taro");
   });
 });

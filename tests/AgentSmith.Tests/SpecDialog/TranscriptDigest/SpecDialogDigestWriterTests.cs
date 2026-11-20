@@ -88,14 +88,14 @@ public sealed class SpecDialogDigestWriterTests : IDisposable
     }
 
     [Fact]
-    public async Task SpecDialogDigestWriter_FoldedPersonTurns_ReachTheModelWithTheirAuthorAndTheDigestIsAuthoredAgentSmith()
+    public async Task SpecDialogDigestWriter_FoldedPersonTurns_ReachTheModelWithTheirAuthorAndTheDigestIsAuthoredAgentTaro()
     {
         var state = await SeedAsync([.. Long().Select((t, i) => i == 2 ? t with { Author = "Ada" } : t)]);
 
         await _writer.WriteAsync(state, CancellationToken.None);
 
         _chat.Prompts.Single().Should().Contain("[user: Ada] T2").And.Contain("WHO made each");
-        (await TranscriptAsync())[^1].Author.Should().Be("agent-smith");
+        (await TranscriptAsync())[^1].Author.Should().Be("agent-taro");
     }
 
     [Fact]

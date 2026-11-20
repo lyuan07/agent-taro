@@ -49,7 +49,8 @@ public sealed class PremiseBaseReplay(
         ISandbox sandbox, SeriesStart start, IReadOnlyList<string> paths, CancellationToken ct)
     {
         var log = await git.RunAsync(sandbox,
-            ["log", "--no-merges", "--fixed-strings", $"--grep={RunCheckpointCommit.Marker}", "--format=%H",
+            ["log", "--no-merges", "--fixed-strings", $"--grep={RunCheckpointCommit.Marker}",
+                $"--grep={RunCheckpointCommit.LegacyMarker}", "--format=%H",
                 $"{start.Commit}..HEAD", "--not", start.BaseRef, "--", .. paths], ct);
         return log.ExitCode != 0 ? null
             : (log.OutputContent ?? string.Empty)

@@ -1293,7 +1293,7 @@
 
 /* p0499: a string->string map is edited as one ROW PER ENTRY — a key input and a
    value input side by side, never a line of text. The key column is wider because
-   the operator's keys are label names (agent-smith:security-scan), not identifiers. */
+   the operator's keys are label names (agent-taro:security-scan), not identifiers. */
 .mock-config .maprows { display: flex; flex-direction: column; gap: 7px; }
 .mock-config .maprow { display: grid; grid-template-columns: 1.2fr 1fr auto; gap: 7px; align-items: center; }
 .mock-config .maprow input { font-family: var(--mono); font-size: 12.5px; }

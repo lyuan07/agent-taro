@@ -35,7 +35,7 @@ namespace AgentSmith.Tests.Rework.FollowUp;
 /// </summary>
 public sealed class ClosedTicketFollowUpTests : IDisposable
 {
-    private const string Keyword = "@agent-smith";
+    private const string Keyword = "@agent-taro";
     private const string PrUrl = "https://github.com/o/api/pull/4";
     private static readonly DateTimeOffset Later = TicketStoreHarness.T.AddHours(2);
 
@@ -63,7 +63,7 @@ public sealed class ClosedTicketFollowUpTests : IDisposable
     public async Task ClosedTicket_KeywordComment_FilesFollowUpWithCommentText_DoesNotReopen()
     {
         await AttemptAsync("r-1", RunStatuses.Failed);
-        Comment("@agent-smith the export also needs a CSV column");
+        Comment("@agent-taro the export also needs a CSV column");
 
         (await HandleAsync()).Should().Be(ReworkNudgeDisposition.Finish);
 
@@ -77,7 +77,7 @@ public sealed class ClosedTicketFollowUpTests : IDisposable
     public async Task Harness_KeywordCommentOnPersonClosedTicket_FollowUpFiledAndLinked()
     {
         await AttemptAsync("r-1", RunStatuses.Success);
-        Comment("@agent-smith also cover the archive view");
+        Comment("@agent-taro also cover the archive view");
 
         await RouteAsync(new ProjectMatch("alpha", "code", "github"));
         (await HandleAllAsync()).Should().Equal(ReworkNudgeDisposition.Finish);
@@ -93,7 +93,7 @@ public sealed class ClosedTicketFollowUpTests : IDisposable
     {
         await AttemptAsync("r-1", RunStatuses.Failed);
         await AttemptAsync("r-b", RunStatuses.Failed, "beta");
-        Comment("@agent-smith one more field");
+        Comment("@agent-taro one more field");
 
         await RouteAsync(new ProjectMatch("alpha", "code", "github"), new ProjectMatch("beta", "code", "github"));
         (await HandleAllAsync()).Should().HaveCount(2);
@@ -105,7 +105,7 @@ public sealed class ClosedTicketFollowUpTests : IDisposable
     public async Task ClosedTicket_SameActTwice_FilesOnce()
     {
         await AttemptAsync("r-1", RunStatuses.Failed);
-        Comment("@agent-smith one more field");
+        Comment("@agent-taro one more field");
 
         await HandleAsync();
         await HandleAsync();
@@ -117,7 +117,7 @@ public sealed class ClosedTicketFollowUpTests : IDisposable
     public async Task ClosedTicket_CreateFails_KeySpent_NoDuplicate()
     {
         await AttemptAsync("r-1", RunStatuses.Failed);
-        Comment("@agent-smith one more field");
+        Comment("@agent-taro one more field");
         _h.Tracker.CreateFails = new HttpRequestException("tracker down");
 
         (await HandleAsync()).Should().Be(ReworkNudgeDisposition.Finish, "a failed create is logged, never retried");
@@ -131,7 +131,7 @@ public sealed class ClosedTicketFollowUpTests : IDisposable
     public async Task ClosedTicket_FollowedUpAct_TicketReopenedLater_NeverReworks()
     {
         await AttemptAsync("r-1", RunStatuses.Failed);
-        Comment("@agent-smith one more field");
+        Comment("@agent-taro one more field");
         await HandleAsync();
         _h.Tracker.Status = "Open";
         _h.Tracker.IsClosed = false;
@@ -147,7 +147,7 @@ public sealed class ClosedTicketFollowUpTests : IDisposable
     {
         await _h.AddAsync(TicketStoreHarness.Run("r-1", status: RunStatuses.WaitingForInput), TicketStoreHarness.Step("r-1"),
             TicketStoreHarness.Checkpoint("r-1"));
-        Comment("@agent-smith forget the question, add the CSV column");
+        Comment("@agent-taro forget the question, add the CSV column");
 
         (await HandleAsync()).Should().Be(ReworkNudgeDisposition.Finish, "nobody answers a question on a closed ticket");
 
@@ -215,7 +215,7 @@ public sealed class ClosedTicketFollowUpTests : IDisposable
         await HandleAsync(Pending(new PendingReworkAct(new ReworkAct("owner", Later, channel))));
 
         _h.Tracker.Created.Should().BeEmpty();
-        _h.Tracker.Comments.Should().ContainSingle(c => c.TicketId == "42" && c.Comment.StartsWith("Agent Smith —")
+        _h.Tracker.Comments.Should().ContainSingle(c => c.TicketId == "42" && c.Comment.StartsWith("Agent Taro —")
             && c.Comment.Contains("approve a change in its conversation to file a follow-up"));
     }
 

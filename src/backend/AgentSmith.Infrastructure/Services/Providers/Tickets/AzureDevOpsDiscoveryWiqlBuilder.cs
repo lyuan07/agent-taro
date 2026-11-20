@@ -22,7 +22,7 @@ public sealed class AzureDevOpsDiscoveryWiqlBuilder : IAzureDevOpsDiscoveryWiqlB
         // pipeline_from_label keys, carried on DiscoveryQuery.TriggerLabels) ONLY when the
         // tracker uses label opt-in — mirrors the Jira builder. A tracker that triggers on
         // area_path/status has NO trigger labels → NO guard; the original unconditional
-        // `CONTAINS 'agent-smith:'` prefix excluded every fresh, un-lifecycle-tagged work item
+        // `CONTAINS 'agent-taro:'` prefix excluded every fresh, un-lifecycle-tagged work item
         // and broke AzDO reception. Full-tag CONTAINS (not a bare prefix) is AzDO's reliable
         // tag filter; a label-gated ticket that lacks a trigger label is dropped in-process
         // anyway, so this never hides a claimable ticket.

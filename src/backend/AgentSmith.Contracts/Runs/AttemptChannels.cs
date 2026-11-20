@@ -29,5 +29,5 @@ public static class AttemptChannels
     public const string Series = "series";
 
     /// <summary>2026-10-13-8762v: the actor a series start names.</summary>
-    public const string SeriesActor = "agent-smith";
+    public const string SeriesActor = "agent-taro";
 }

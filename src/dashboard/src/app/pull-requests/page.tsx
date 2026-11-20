@@ -12,7 +12,7 @@ import { refusalIn } from "@/lib/apiResponse";
 import { RefusalSurface } from "@/components/shell/RefusalSurface";
 import { NoProjectReach } from "@/components/shell/NoProjectReach";
 
-// p0347: agent-smith's OUTPUT gets its own surface. The Pull Requests page lists
+// p0347: Agent Taro's OUTPUT gets its own surface. The Pull Requests page lists
 // every PR the agent opened — per repo, so multi-repo runs keep all their PRs —
 // each linking OUT to the provider and BACK to its run/ticket. Opened PRs are
 // the headline (metric strip + .rrow rows with a green status pill + external
@@ -87,7 +87,7 @@ export default function PullRequestsPage() {
           <div>
             <h1>Pull requests</h1>
             <div className="msub">
-              Every PR agent-smith opened — per repo, linked out and back to its run.
+              Every PR Agent Taro opened — per repo, linked out and back to its run.
             </div>
           </div>
         </div>

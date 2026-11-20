@@ -37,7 +37,7 @@ public static class ApprovedSetKept
     /// <see cref="SpecSetComment.CutMarker"/>: that phrase is the anchor the comment rule measures
     /// from, and a second comment carrying it would move the anchor past the operator's own.
     /// </summary>
-    public const string Heading = "## Agent Smith — the approved specification stands";
+    public const string Heading = "## Agent Taro — the approved specification stands";
 
     /// <summary>Where a change to an approved set is made: on the branch, or (2026-10-13-9a59l) by approving
     /// a new proposal in the ticket's own conversation, which the next run merges into the series by spec

@@ -37,7 +37,7 @@ public interface ISpecSetDeriver
 /// <summary>
 /// p0393a: reads the set back from the CHECKED-OUT ticket branch. The clone is the
 /// fetch — a re-trigger or a PR-comment trigger lands on the same
-/// <c>agent-smith/&lt;ticketId&gt;</c> branch, so whatever a reviewer committed on the
+/// <c>agent-taro/&lt;ticketId&gt;</c> branch, so whatever a reviewer committed on the
 /// spec path is already in the working tree and is INPUT to the next revision.
 /// <para>
 /// 2026-09-22-6ad7: it answers WHY it found nothing, because the caller's two answers to that

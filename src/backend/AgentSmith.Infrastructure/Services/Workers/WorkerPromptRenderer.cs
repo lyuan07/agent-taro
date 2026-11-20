@@ -16,7 +16,7 @@ public sealed class WorkerPromptRenderer(WorkerJsonFormat json)
 
     private const string Instructions =
         """
-        You are answering ONE model call for the agent-smith framework. You occupy the
+        You are answering ONE model call for Agent Taro. You occupy the
         position the provider model occupies inside a running agent loop: the request
         below is verbatim what the provider would have received — the system prompt, the
         full conversation including previous tool calls and their results, and the tools

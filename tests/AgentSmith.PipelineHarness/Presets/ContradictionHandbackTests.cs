@@ -63,7 +63,7 @@ public sealed class ContradictionHandbackTests
         result.Message.Should().Contain("the loop ends here").And.Contain("does not contain");
         tickets.Finalized.Should().NotContain(f => f.Status == "needs-info", "the ticket is not parked a second time");
         tickets.Finalized.Should().ContainSingle("the failure is the ticket's only word")
-            .Which.Comment.Should().Contain("Agent Smith — Failed").And.Contain("the loop ends here");
+            .Which.Comment.Should().Contain("Agent Taro — Failed").And.Contain("the loop ends here");
         harness.ChatClient.ToolCalls.Should().BeEmpty("no master runs on a hand-back");
         runner.LastContext!.TryGet<bool>(ContextKeys.OpenQuestionsAwaitingAnswer, out _).Should().BeFalse();
     }

@@ -47,7 +47,7 @@ public sealed class FailedRunFinalizationTests
             "the ticket author must never read a green summary of a red run");
         var last = tickets.Finalized.Should().ContainSingle("one comment: the failure").Subject;
         last.Status.Should().Be("failed");
-        last.Comment.Should().Contain("Agent Smith — Failed").And.Contain("cost budget");
+        last.Comment.Should().Contain("Agent Taro — Failed").And.Contain("cost budget");
 
         // 2026-10-12-3a36c: nothing ran past derivation, so the spec PR opened there is the
         // run's whole persisted work — no record-carrier commit is made on top of it.

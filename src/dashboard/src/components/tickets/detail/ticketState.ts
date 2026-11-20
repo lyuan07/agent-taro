@@ -84,7 +84,7 @@ export function failureAct(head: TicketAttempt, project: string): { sentence: st
         act: { kind: "link", label: "Trust the registry in Settings", href: SANDBOX_SETTINGS_PATH,
           note: "Add the image's registry to the sandbox's trusted registries, then start the next attempt." } };
     case RUN_END_KINDS.bootstrapMissing:
-      return { sentence: `Attempt ${n} stopped before any work: a repository has no agent-smith bootstrap.`,
+      return { sentence: `Attempt ${n} stopped before any work: a repository has no Agent Taro bootstrap.`,
         act: { kind: "init", project } };
     case RUN_END_KINDS.criteriaUnmet:
       return { sentence: `Attempt ${n} failed: the acceptance gate did not accept a criterion.`,

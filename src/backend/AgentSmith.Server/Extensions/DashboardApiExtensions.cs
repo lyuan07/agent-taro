@@ -96,7 +96,7 @@ internal static class DashboardApiExtensions
         services.AddEndpointsApiExplorer();
         services.AddSwaggerGen(o =>
         {
-            o.SwaggerDoc("v1", new() { Title = "agent-smith", Version = "v1" });
+            o.SwaggerDoc("v1", new() { Title = "Agent Taro", Version = "v1" });
             o.DocInclusionPredicate((_, api) =>
                 api.RelativePath?.StartsWith("api/", StringComparison.OrdinalIgnoreCase) == true);
         });

@@ -22,7 +22,7 @@ namespace AgentSmith.Tests.Handlers;
 /// </summary>
 public sealed class BootstrapRefusalTests
 {
-    private const string WorkBranch = "agent-smith/19106";
+    private const string WorkBranch = "agent-taro/19106";
     private const string BaseBranch = "main";
 
     [Fact]

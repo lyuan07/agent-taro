@@ -39,7 +39,7 @@ public sealed class ConfigValidatorTests : IDisposable
             trackers:
               t: { type: GitHub, auth: t, trigger_statuses: [open], done_status: closed }
             pipeline_triggers:
-              agent-smith:nonsense: not-a-pipeline
+              agent-taro:nonsense: not-a-pipeline
             projects:
               demo:
                 agent: a

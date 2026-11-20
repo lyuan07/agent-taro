@@ -19,7 +19,7 @@ namespace AgentSmith.Tests.TestSupport;
 internal sealed class SandboxClones : IAsyncDisposable
 {
     internal const string Repo = "shop";
-    internal const string Branch = "agent-smith/7";
+    internal const string Branch = "agent-taro/7";
     internal static readonly string[] Keys = ["shop-dotnet", "shop-node", "shop-python"];
     internal static readonly byte[] Binary = [0x89, 0x50, 0x4E, 0x47, 0x0D, 0x0A, 0x1A, 0x0A, 0x00, 0xFF, 0x0D];
 

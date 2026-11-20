@@ -11,7 +11,7 @@ namespace AgentSmith.Server.Services.SpecDialog;
 internal static class SpecDialogDigestInstruction
 {
     /// <summary>The name a digest turn is shown under: the system's text, not a person's.</summary>
-    public const string Author = "agent-smith";
+    public const string Author = "agent-taro";
 
     public const string Text =
         "You are condensing the older part of a design conversation so it can be carried forward in place of the "

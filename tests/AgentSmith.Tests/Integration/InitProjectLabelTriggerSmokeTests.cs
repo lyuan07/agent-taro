@@ -23,7 +23,7 @@ namespace AgentSmith.Tests.Integration;
 public sealed class InitProjectLabelTriggerSmokeTests
 {
     private const string ConfigPath = "test-config.yml";
-    private const string InitLabel = "agent-smith:init";
+    private const string InitLabel = "agent-taro:init";
     private const string InitPipeline = "init-project";
 
     private static readonly IDictionary<string, string> EmptyHeaders =
@@ -239,7 +239,7 @@ public sealed class InitProjectLabelTriggerSmokeTests
                     Repos = new[] { new RepoConnection { Name = "my-repo" } },
                     JiraTrigger = new JiraTriggerConfig
                     {
-                        AssigneeName = "Agent Smith",
+                        AssigneeName = "Agent Taro",
                         TriggerStatuses = new List<string> { "Open" },
                         ProjectResolution = new ProjectResolutionConfig
                         {
@@ -268,7 +268,7 @@ public sealed class InitProjectLabelTriggerSmokeTests
             "issue": {
                 "key": "PROJ-99",
                 "fields": {
-                    "assignee": { "displayName": "Agent Smith" },
+                    "assignee": { "displayName": "Agent Taro" },
                     "status": { "name": "Open" },
                     "labels": {{labelsJson}}
                 }
@@ -279,7 +279,7 @@ public sealed class InitProjectLabelTriggerSmokeTests
                         "field": "assignee",
                         "fieldtype": "jira",
                         "fromString": "Alice",
-                        "toString": "Agent Smith"
+                        "toString": "Agent Taro"
                     }
                 ]
             }

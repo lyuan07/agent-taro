@@ -41,7 +41,7 @@ public static class SpecSetComment
         ArgumentNullException.ThrowIfNull(set);
         var sb = new StringBuilder();
         sb.AppendLine(Marker);
-        sb.AppendLine($"## Agent Smith — {CutMarker}");
+        sb.AppendLine($"## Agent Taro — {CutMarker}");
         sb.AppendLine();
         sb.AppendLine(SpecSetCommentPreamble.For(set));
         sb.AppendLine();

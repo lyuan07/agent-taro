@@ -15,7 +15,7 @@ namespace AgentSmith.Tests.Sandbox;
 public sealed class ContextBranchLocatorTests
 {
     private const string Contexts = ".agentsmith/contexts";
-    private static readonly BranchName Ticket = new("agent-smith/4711");
+    private static readonly BranchName Ticket = new("agent-taro/4711");
     private readonly Mock<ISourceProvider> _provider = new();
     private readonly ContextBranchLocator _sut = new(NullLogger<ContextBranchLocator>.Instance);
 
@@ -29,7 +29,7 @@ public sealed class ContextBranchLocatorTests
 
         directory.Branch.Should().Be(Ticket);
         directory.Children.Should().Equal("default");
-        directory.Where.Should().Be("branch 'agent-smith/4711'");
+        directory.Where.Should().Be("branch 'agent-taro/4711'");
         _provider.Verify(p => p.ListDirectoryAsync(Contexts, It.IsAny<CancellationToken>()), Times.Never);
     }
 
@@ -43,7 +43,7 @@ public sealed class ContextBranchLocatorTests
 
         directory.Branch.Should().BeNull();
         directory.Children.Should().Equal("api");
-        directory.PassedOver.Should().Equal("branch 'agent-smith/4711' is not on the remote");
+        directory.PassedOver.Should().Equal("branch 'agent-taro/4711' is not on the remote");
     }
 
     [Fact]
@@ -56,7 +56,7 @@ public sealed class ContextBranchLocatorTests
         var directory = await _sut.LocateAsync(_provider.Object, ContextReadBranches.ForBranch(Ticket), CancellationToken.None);
 
         directory.Branch.Should().BeNull("an existing branch gets its base merged in at checkout");
-        directory.PassedOver.Should().Equal("branch 'agent-smith/4711' has no .agentsmith/contexts/");
+        directory.PassedOver.Should().Equal("branch 'agent-taro/4711' has no .agentsmith/contexts/");
     }
 
     [Fact]

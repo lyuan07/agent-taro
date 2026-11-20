@@ -90,7 +90,7 @@ export function SystemView({ segment }: { segment: string | null }) {
           <>
             <PageHead
               title="Config file reads"
-              sub="How agent-smith is wired, and every config file the runtime actually read. Secrets are never sent to the dashboard."
+              sub="How Agent Taro is wired, and every config file the runtime actually read. Secrets are never sent to the dashboard."
               right={<ConnectionState state={connectionState} refusal={refusal} />}
             />
             <ConfigView activity={activity[subsystem]} />

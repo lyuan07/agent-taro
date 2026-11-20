@@ -54,7 +54,7 @@ public sealed class PrCommandLaunchTests
         .ReturnsAsync(new SpawnResult([claim], runId));
 
     private Task<WebhookResult> Command(string pipeline = "code") => Launch().LaunchAsync(
-        new PrCommentCommand("/agent-smith fix #12", new PrCommentAuthor("https://github.com/o/api", "o/api", "alice", "alice"),
+        new PrCommentCommand("/agent-taro fix #12", new PrCommentAuthor("https://github.com/o/api", "o/api", "alice", "alice"),
             "o/api#4", "pr:o/api#4", "4"),
         new PipelineRequest("api", pipeline, TicketId: new TicketId("12"), Headless: true), CancellationToken.None);
 

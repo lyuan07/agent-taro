@@ -180,7 +180,7 @@ public sealed class TicketStuckTests : IDisposable
     public async Task TicketNeedsYou_Handback_SinceIsRecordedTime()
     {
         await _h.AddAsync(Run("r-1", status: "waiting_for_input"), Step("r-1"),
-            Row("r-1", 4, RunConversationKinds.HandBack, 20, "## Agent Smith — refused"));
+            Row("r-1", 4, RunConversationKinds.HandBack, 20, "## Agent Taro — refused"));
 
         var list = await _h.List.ReadAsync(new TicketListRequest(ProjectScope.Single("alpha"), null, null, null), default);
 

@@ -145,13 +145,13 @@ public sealed class PrReviewTriggerTests
         { "action": "submitted",
           "review": { "state": "{{state}}", "user": { "login": "alice" }, "author_association": "MEMBER" },
           "pull_request": { "number": 4, "html_url": "{{GitHubPr}}", "user": { "login": "bot" },
-            "head": { "ref": "agent-smith/12", "repo": { "full_name": "o/app" } } },
+            "head": { "ref": "agent-taro/12", "repo": { "full_name": "o/app" } } },
           "repository": { "full_name": "o/app", "html_url": "https://github.com/o/app", "clone_url": "https://github.com/o/app.git" } }
         """;
 
     private static string Vote(int vote) => $$"""
         { "eventType": "git.pullrequest.updated",
-          "resource": { "pullRequestId": 9, "status": "active", "sourceRefName": "refs/heads/agent-smith/12", "createdBy": { "id": "creator" },
+          "resource": { "pullRequestId": 9, "status": "active", "sourceRefName": "refs/heads/agent-taro/12", "createdBy": { "id": "creator" },
             "repository": { "id": "r-id", "name": "r", "remoteUrl": "https://org@dev.azure.com/org/proj/_git/r" },
             "reviewers": [ { "id": "v-1", "vote": {{vote}} } ] } }
         """;
@@ -159,19 +159,19 @@ public sealed class PrReviewTriggerTests
     private static string GitHubState(string action) => $$"""
         { "action": "{{action}}",
           "pull_request": { "number": 4, "html_url": "{{GitHubPr}}", "merged": true,
-            "head": { "ref": "agent-smith/12", "repo": { "full_name": "o/app" } } },
+            "head": { "ref": "agent-taro/12", "repo": { "full_name": "o/app" } } },
           "repository": { "full_name": "o/app", "html_url": "https://github.com/o/app", "clone_url": "https://github.com/o/app.git" } }
         """;
 
     private static string GitLabState(string action) => $$"""
         { "object_kind": "merge_request", "project": { "id": 5, "web_url": "https://gitlab.example/o/app" },
-          "object_attributes": { "action": "{{action}}", "iid": 4, "url": "{{GitLabMr}}", "source_branch": "agent-smith/12",
+          "object_attributes": { "action": "{{action}}", "iid": 4, "url": "{{GitLabMr}}", "source_branch": "agent-taro/12",
             "source_project_id": 5, "target_project_id": 5 } }
         """;
 
     private static string AzureState(string eventType, string status) => $$"""
         { "eventType": "{{eventType}}",
-          "resource": { "pullRequestId": 9, "status": "{{status}}", "sourceRefName": "refs/heads/agent-smith/12",
+          "resource": { "pullRequestId": 9, "status": "{{status}}", "sourceRefName": "refs/heads/agent-taro/12",
             "repository": { "id": "r-id", "name": "r", "remoteUrl": "https://org@dev.azure.com/org/proj/_git/r" } } }
         """;
 }

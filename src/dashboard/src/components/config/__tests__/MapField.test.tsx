@@ -9,11 +9,11 @@ import { MapField } from "../MapField";
 // the dialog wiped the tracker's routing. These are the operator's exact strings —
 // a fixture with colon-free keys passes against the broken code and proves nothing.
 const OPERATOR_MAP: Record<string, string> = {
-  "agent-smith:init": "init-project",
-  "agent-smith:bug": "fix-bug",
-  "agent-smith:feature": "add-feature",
-  "agent-smith:security-scan": "security-scan",
-  "agent-smith:api-security-scan": "api-security-scan",
+  "agent-taro:init": "init-project",
+  "agent-taro:bug": "fix-bug",
+  "agent-taro:feature": "add-feature",
+  "agent-taro:security-scan": "security-scan",
+  "agent-taro:api-security-scan": "api-security-scan",
 };
 
 const TEST_ID = "form-field-pipelineFromLabel";
@@ -76,22 +76,22 @@ describe("MapField", () => {
 
     fireEvent.change(valueInput(1), { target: { value: "fix-bug-v2" } });
 
-    expect(lastEmit(onEmit)).toEqual({ ...OPERATOR_MAP, "agent-smith:bug": "fix-bug-v2" });
+    expect(lastEmit(onEmit)).toEqual({ ...OPERATOR_MAP, "agent-taro:bug": "fix-bug-v2" });
   });
 
   it("MapField_EditingAKeyThatContainsAColon_KeepsTheWholeKey", () => {
     const onEmit = renderField(OPERATOR_MAP);
 
-    fireEvent.change(keyInput(0), { target: { value: "agent-smith:initialise" } });
+    fireEvent.change(keyInput(0), { target: { value: "agent-taro:initialise" } });
 
     const emitted = lastEmit(onEmit)!;
     expect(Object.keys(emitted)).toHaveLength(5);
-    expect(emitted["agent-smith:initialise"]).toBe("init-project");
-    expect(emitted["agent-smith:init"]).toBeUndefined();
+    expect(emitted["agent-taro:initialise"]).toBe("init-project");
+    expect(emitted["agent-taro:init"]).toBeUndefined();
   });
 
   it("MapField_NewEmptyRow_SurvivesUntilItsKeyIsTyped", () => {
-    renderField({ "agent-smith:bug": "fix-bug" });
+    renderField({ "agent-taro:bug": "fix-bug" });
 
     fireEvent.click(screen.getByTestId(`${TEST_ID}-add`));
 
@@ -99,12 +99,12 @@ describe("MapField", () => {
     // is exactly why it has to live in the field's own state. A row that vanishes as
     // it is being typed is the milder half of the same defect.
     expect(keyInput(1)).toHaveValue("");
-    fireEvent.change(keyInput(1), { target: { value: "agent-smith:feature" } });
-    expect(keyInput(1)).toHaveValue("agent-smith:feature");
+    fireEvent.change(keyInput(1), { target: { value: "agent-taro:feature" } });
+    expect(keyInput(1)).toHaveValue("agent-taro:feature");
     expect(valueInput(1)).toHaveValue("");
 
     fireEvent.change(valueInput(1), { target: { value: "add-feature" } });
-    expect(keyInput(0)).toHaveValue("agent-smith:bug");
+    expect(keyInput(0)).toHaveValue("agent-taro:bug");
     expect(valueInput(1)).toHaveValue("add-feature");
   });
 
@@ -115,12 +115,12 @@ describe("MapField", () => {
 
     const emitted = lastEmit(onEmit)!;
     expect(Object.keys(emitted)).toHaveLength(4);
-    expect(emitted["agent-smith:init"]).toBeUndefined();
-    expect(emitted["agent-smith:api-security-scan"]).toBe("api-security-scan");
+    expect(emitted["agent-taro:init"]).toBeUndefined();
+    expect(emitted["agent-taro:api-security-scan"]).toBe("api-security-scan");
   });
 
   it("MapField_EveryRowRemoved_EmitsUndefined", () => {
-    const onEmit = renderField({ "agent-smith:bug": "fix-bug" });
+    const onEmit = renderField({ "agent-taro:bug": "fix-bug" });
 
     fireEvent.click(screen.getByTestId(`${TEST_ID}-remove-0`));
 
@@ -136,7 +136,7 @@ describe("a value side with declared choices", () => {
     render(
       <MapField
         label="Pipeline by label"
-        values={{ "agent-smith:code": "code" }}
+        values={{ "agent-taro:code": "code" }}
         valueChoices={["code", "security-scan"]}
         onChange={() => {}}
         testId="m"
@@ -154,7 +154,7 @@ describe("a value side with declared choices", () => {
     render(
       <MapField
         label="Pipeline by label"
-        values={{ "agent-smith:bug": "fix-bug" }}
+        values={{ "agent-taro:bug": "fix-bug" }}
         valueChoices={["code"]}
         onChange={() => {}}
         testId="m"

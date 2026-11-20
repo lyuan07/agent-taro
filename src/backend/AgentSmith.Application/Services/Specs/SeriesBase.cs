@@ -32,6 +32,7 @@ public sealed class SeriesBase(SandboxBaseLadder ladder, StructureGitRunner git,
             return Unread($"no revision of series {set.Series} is on the branch");
         var listed = await git.RunAsync(sandbox,
             ["rev-list", "--no-merges", "--fixed-strings", $"--grep={RunCheckpointCommit.Marker}",
+                $"--grep={RunCheckpointCommit.LegacyMarker}",
                 "HEAD", "--not", baseRef, anchor], cancellationToken);
         if (listed.ExitCode != 0) return Unread("the branch history cannot be read");
         var commits = Lines(listed.OutputContent);

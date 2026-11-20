@@ -110,7 +110,7 @@ public sealed class PrReviewFeedbackFetcherTests
             new PrReviewThread("a.cs", 1, false, [At("alice", "rename the parser", 20)]),
             new PrReviewThread("b.cs", 2, false, [At("alice", "drop the retry loop", 21)]),
             new PrReviewThread(null, null, null, [At("alice", "the README is out of date", 22)]),
-            new PrReviewThread(null, null, null, [At("alice", "/agent-smith", 23)]),
+            new PrReviewThread(null, null, null, [At("alice", "/agent-taro", 23)]),
         ]);
         var pipeline = Pipeline(new RepoConnection { Name = "api", Type = RepoType.GitHub });
 
@@ -129,7 +129,7 @@ public sealed class PrReviewFeedbackFetcherTests
     public async Task Fetcher_OurMarkedCommandOrUntrustedCommand_IsNoAct()
     {
         var (fetcher, _) = Fetcher([
-            new PrReviewThread(null, null, null, [At("bot", "<!-- agentsmith:handback -->\n/agent-smith", 20, ours: true)]),
+            new PrReviewThread(null, null, null, [At("bot", "<!-- agentsmith:handback -->\n/agent-taro", 20, ours: true)]),
             new PrReviewThread(null, null, null, [At("mallory", "/agentsmith rework", 21)]),
         ]);
         var pipeline = Pipeline(new RepoConnection { Name = "api", Type = RepoType.GitHub });

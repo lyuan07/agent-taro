@@ -34,7 +34,7 @@ public sealed class RenamedLabelVocabularyTests
     {
         var vocabulary = TicketLabelVocabulary.For(new TrackerConnection());
 
-        vocabulary.For(TicketLifecycleStatus.InProgress).Should().Be("agent-smith:in-progress");
+        vocabulary.For(TicketLifecycleStatus.InProgress).Should().Be("agent-taro:in-progress");
         vocabulary.ApprovedSetStamp.Should().Be("spec:approved");
     }
 
@@ -44,7 +44,7 @@ public sealed class RenamedLabelVocabularyTests
         var vocabulary = new TicketLabelVocabulary(Renamed);
 
         vocabulary.For(TicketLifecycleStatus.InProgress).Should().Be("board:working");
-        vocabulary.IsLifecycleLabel("agent-smith:in-progress").Should().BeTrue(
+        vocabulary.IsLifecycleLabel("agent-taro:in-progress").Should().BeTrue(
             "tickets carrying the old word sit on boards nobody will migrate");
         vocabulary.IsLifecycleLabel("board:working").Should().BeTrue();
         vocabulary.IsApprovedSetStamp("phase-spec:approved").Should().BeTrue();
@@ -55,14 +55,14 @@ public sealed class RenamedLabelVocabularyTests
     public void Vocabulary_AnUnnamedState_KeepsTodaysWord()
     {
         new TicketLabelVocabulary(Renamed).For(TicketLifecycleStatus.Done)
-            .Should().Be("agent-smith:done", "a rename names what it names and nothing else");
+            .Should().Be("agent-taro:done", "a rename names what it names and nothing else");
     }
 
     [Fact]
     public async Task Jira_ARenamedBoard_WritesTheNewWordAndRemovesTheHistoricalOne()
     {
         var handler = new RecordingHandler(
-            Json("""{"fields":{"labels":["agent-smith:enqueued","keep-me"]}}"""),
+            Json("""{"fields":{"labels":["agent-taro:enqueued","keep-me"]}}"""),
             new HttpResponseMessage(HttpStatusCode.NoContent));
         var sut = new JiraTicketStatusTransitioner(
             new JiraTicketConnection(
@@ -77,7 +77,7 @@ public sealed class RenamedLabelVocabularyTests
             TicketLifecycleStatus.InProgress, CancellationToken.None);
 
         handler.LastBody.Should().Contain("board:working", "the configured word is what lands");
-        handler.LastBody.Should().Contain("agent-smith:enqueued",
+        handler.LastBody.Should().Contain("agent-taro:enqueued",
             "the word actually on the ticket is what gets removed — removing the configured one "
             + "would leave the historical word behind for ever");
         handler.LastBody.Should().NotContain("keep-me", "a label that is not ours is not touched");
@@ -87,7 +87,7 @@ public sealed class RenamedLabelVocabularyTests
     public async Task GitLab_ARenamedBoard_WritesTheNewWordAndRemovesTheHistoricalOne()
     {
         var handler = new RecordingHandler(
-            Json("""{"labels":["agent-smith:enqueued","keep-me"]}"""),
+            Json("""{"labels":["agent-taro:enqueued","keep-me"]}"""),
             Json("""{"id":1}"""));
         var sut = new GitLabTicketStatusTransitioner(
             new GitLabTicketConnection(
@@ -101,7 +101,7 @@ public sealed class RenamedLabelVocabularyTests
             TicketLifecycleStatus.InProgress, CancellationToken.None);
 
         handler.LastBody.Should().Contain("board:working");
-        handler.LastBody.Should().Contain("agent-smith:enqueued");
+        handler.LastBody.Should().Contain("agent-taro:enqueued");
         handler.LastBody.Should().NotContain("keep-me");
     }
 
@@ -121,7 +121,7 @@ public sealed class RenamedLabelVocabularyTests
 
         await sut.ListByLifecycleStatusAsync(TicketLifecycleStatus.Pending, CancellationToken.None);
 
-        handler.LastBody.Should().Contain("board:waiting").And.NotContain("agent-smith:pending");
+        handler.LastBody.Should().Contain("board:waiting").And.NotContain("agent-taro:pending");
     }
 
     private const string EmptySearch = "{\"issues\":[]}";

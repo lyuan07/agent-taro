@@ -27,7 +27,7 @@ public sealed class LegacyTriggerMigrationTests
         Migration(harness.DocStore, harness).Run().Should().Be(1);
 
         var tracker = Json(harness, ConfigDocTypes.Tracker, "board");
-        tracker.GetProperty("CommentKeyword").GetString().Should().Be("@agent-smith");
+        tracker.GetProperty("CommentKeyword").GetString().Should().Be("@agent-taro");
         tracker.GetProperty("AssigneeName").GetString().Should().Be("Bot");
         var project = Json(harness, ConfigDocTypes.Project, "alpha");
         project.GetProperty("JiraTrigger").ValueKind.Should().Be(JsonValueKind.Null);
@@ -45,7 +45,7 @@ public sealed class LegacyTriggerMigrationTests
         harness.Import(Yaml.Replace("""
                 jira_trigger:
                   project_resolution: { strategy: tag, value: alpha }
-                  comment_keyword: "@agent-smith"
+                  comment_keyword: "@agent-taro"
                   assignee_name: Bot
             """, "    resolution: { tag: alpha }\n"));
 
@@ -108,7 +108,7 @@ public sealed class LegacyTriggerMigrationTests
             repos: [test-repo]
             jira_trigger:
               project_resolution: { strategy: tag, value: alpha }
-              comment_keyword: "@agent-smith"
+              comment_keyword: "@agent-taro"
               assignee_name: Bot
         """;
 }

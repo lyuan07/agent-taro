@@ -30,7 +30,7 @@ namespace AgentSmith.Tests.Integration;
 [Collection(ExternalProcessCollection.Name)]
 public sealed class ConflictedCheckoutStopsThePushTests
 {
-    private const string TicketBranch = "agent-smith/19106";
+    private const string TicketBranch = "agent-taro/19106";
 
     [Fact]
     public async Task AConflictedMerge_PublishesNoRepository_SoPersistWorkBranchTouchesNothing()

@@ -58,7 +58,7 @@ public sealed class GitHubPrCommentWebhookHandlerTests
     {
         _permission = [permission];
         var result = await CreateSut().HandleAsync(
-            IssueComment("/agent-smith fix #99 in my-api"), EmptyHeaders);
+            IssueComment("/agent-taro fix #99 in my-api"), EmptyHeaders);
 
         result.Handled.Should().BeTrue();
         _fixture.LaunchedAs().Should().Be("code #99 pr:org/my-api#42");
@@ -72,7 +72,7 @@ public sealed class GitHubPrCommentWebhookHandlerTests
     public async Task GitHubPrComment_WithoutWritePermission_IsNotHandled(string permission)
     {
         _permission = [permission];
-        var result = await CreateSut().HandleAsync(IssueComment("/agent-smith fix", "COLLABORATOR"), EmptyHeaders);
+        var result = await CreateSut().HandleAsync(IssueComment("/agent-taro fix", "COLLABORATOR"), EmptyHeaders);
 
         result.Handled.Should().BeFalse();
         _fixture.VerifyModelNeverAsked();
@@ -99,7 +99,7 @@ public sealed class GitHubPrCommentWebhookHandlerTests
 
     [Theory]
     [InlineData("Just a regular comment")]
-    [InlineData("/agent-smith help")]
+    [InlineData("/agent-taro help")]
     [InlineData("/approve looks good")]
     public async Task GitHubPrComment_WithoutACommand_IsNotHandled(string body)
     {
@@ -112,7 +112,7 @@ public sealed class GitHubPrCommentWebhookHandlerTests
     [Fact]
     public async Task GitHubPrComment_OnAPlainIssue_IsNotHandled()
     {
-        var result = await CreateSut().HandleAsync(IssueComment("/agent-smith fix", onPr: false), EmptyHeaders);
+        var result = await CreateSut().HandleAsync(IssueComment("/agent-taro fix", onPr: false), EmptyHeaders);
 
         result.Handled.Should().BeFalse();
     }
@@ -120,7 +120,7 @@ public sealed class GitHubPrCommentWebhookHandlerTests
     [Fact]
     public async Task GitHubPrComment_Edited_IsNotHandled()
     {
-        var result = await CreateSut().HandleAsync(IssueComment("/agent-smith fix", action: "edited"), EmptyHeaders);
+        var result = await CreateSut().HandleAsync(IssueComment("/agent-taro fix", action: "edited"), EmptyHeaders);
 
         result.Handled.Should().BeFalse();
     }

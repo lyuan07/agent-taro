@@ -55,7 +55,7 @@ public sealed class MultiRepoHandlerTests
     [Fact]
     public async Task Checkout_ReRun_ChecksOutExistingTicketBranch_EvenWhenProviderEchoesIt()
     {
-        var ticket = new BranchName("agent-smith/19106");
+        var ticket = new BranchName("agent-taro/19106");
         var config = new RepoConnection
         {
             Name = "server", Type = RepoType.GitHub,
@@ -83,7 +83,7 @@ public sealed class MultiRepoHandlerTests
 
         sandbox.Verify(s => s.RunStepAsync(
             It.Is<Step>(st => st.Command == "git"
-                && st.Args!.Contains("checkout") && st.Args!.Contains("agent-smith/19106")),
+                && st.Args!.Contains("checkout") && st.Args!.Contains("agent-taro/19106")),
             It.IsAny<IProgress<StepEvent>?>(), It.IsAny<CancellationToken>()), Times.Once);
     }
 
@@ -103,7 +103,7 @@ public sealed class MultiRepoHandlerTests
     [Fact]
     public async Task BranchCreate_SameName_AppliedInEveryRepoSandbox()
     {
-        var harness = new CheckoutHarness(branch: "agent-smith/ticket-42");
+        var harness = new CheckoutHarness(branch: "agent-taro/ticket-42");
         harness.AddRepo("a", "https://x/a.git");
         harness.AddRepo("b", "https://x/b.git");
 
@@ -112,7 +112,7 @@ public sealed class MultiRepoHandlerTests
         foreach (var name in new[] { "a", "b" })
             harness.GetSandbox(name).Verify(s => s.RunStepAsync(
                 It.Is<Step>(st => st.Command == "git" && st.Args!.Count == 2
-                    && st.Args!.Contains("checkout") && st.Args!.Contains("agent-smith/ticket-42")),
+                    && st.Args!.Contains("checkout") && st.Args!.Contains("agent-taro/ticket-42")),
                 It.IsAny<IProgress<StepEvent>?>(), It.IsAny<CancellationToken>()), Times.Once);
     }
 
@@ -307,7 +307,7 @@ public sealed class MultiRepoHandlerTests
             new CompletedRunTicketSummary(),
             AgentSmith.Tests.Structure.StructureGateFixture.Publisher(),
             AgentSmith.Tests.TestSupport.SeriesSettingsDoubles.Banners(), AgentSmith.Tests.TestSupport.SeriesSettingsDoubles.ChunkStop(), NullLogger<CommitAndPRHandler>.Instance);
-            var repository = new Repository(new BranchName("agent-smith/ticket-42"), "primary");
+            var repository = new Repository(new BranchName("agent-taro/ticket-42"), "primary");
             var ticket = new Ticket(new TicketId("42"), "title", "desc", null, "Open", "GitHub");
             var changes = new List<CodeChange> { new(new FilePath("f.md"), "x", "Created") };
             return handler.ExecuteAsync(

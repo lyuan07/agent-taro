@@ -264,8 +264,11 @@ describe("SettingsStudio", () => {
     await screen.findByTestId("setting-sandbox-maxconcurrent");
 
     const restartHelp = screen.getAllByText(/applies after a server restart/);
-    // The agent registry, the agent version, the two timeouts and (2026-10-25-ff3b) hardening.
-    expect(restartHelp).toHaveLength(5);
+    // The agent registry, two timeouts and (2026-10-25-ff3b) hardening.
+    expect(restartHelp).toHaveLength(4);
+    expect(screen.getByTestId("setting-sandbox-version-policy")).toHaveTextContent(
+      "every project",
+    );
     // 2026-09-22-2d11a: the concurrent-sandbox bound and the sandbox hold window —
     // both resolved through the configuration loader at the moment they are used.
     expect(

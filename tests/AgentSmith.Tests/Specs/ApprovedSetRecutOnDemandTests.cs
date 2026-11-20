@@ -254,7 +254,7 @@ public sealed class ApprovedSetRecutOnDemandTests
 
     private static TicketComment OurCut() => new(
         "agent-smith", Approved.AddHours(1),
-        $"## Agent Smith — {SpecSetComment.CutMarker}\n\nthe specs follow");
+        $"## Agent Taro — {SpecSetComment.CutMarker}\n\nthe specs follow");
 
     private static TicketComment Demand() =>
         new("sample.operator", Demanded, $"{SpecSetComment.RecutDemand}\n\nThe second spec is wrong.");

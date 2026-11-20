@@ -16,7 +16,7 @@ namespace AgentSmith.Application.Services.Lifecycle;
 /// volatile Redis heartbeat.
 ///
 /// 2026-09-25-b4d9: the CANDIDATES come from the record, not from asking the tracker for the
-/// `agent-smith:enqueued` label. The reaper deletes an orphan's lease three minutes after the
+/// `agent-taro:enqueued` label. The reaper deletes an orphan's lease three minutes after the
 /// crash, so a label on somebody else's board was the last surviving evidence of it — and the
 /// pipeline to rebuild the request with was read back out of that same board.
 /// </summary>

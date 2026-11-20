@@ -148,15 +148,15 @@ public sealed class InitCommitHandler(
         // instead of rendering "(no changes)" bullets under a "Pull requests" heading.
         var summary = opened.Any(o => o.Status == OpenStatus.Opened)
             ? $"""
-                ## Agent Smith - Init Complete across {context.Configs.Count} repo(s)
+                ## Agent Taro - Init Complete across {context.Configs.Count} repo(s)
 
                 ### Pull requests
                 {RenderPullRequestList(opened)}
 
-                Bootstrap files (`.agentsmith/context.yaml`, `principles.md`) generated. Review and merge to enable agent-smith pipelines.
+                Bootstrap files (`.agentsmith/context.yaml`, `principles.md`) generated. Review and merge to enable Agent Taro pipelines.
                 """
             : $"""
-                ## Agent Smith - Init Complete across {context.Configs.Count} repo(s)
+                ## Agent Taro - Init Complete across {context.Configs.Count} repo(s)
 
                 No changes — project already bootstrapped and context up to date; no pull request needed.
                 """;

@@ -20,7 +20,7 @@ public sealed class OwnTicketCommentTests
     private static readonly DateTimeOffset T0 = new(2026, 9, 7, 10, 0, 0, TimeSpan.Zero);
 
     private static TicketComment Ours(int minute, string marker = Marker) =>
-        new("agent-smith", T0.AddMinutes(minute), $"## Agent Smith — {marker}\n\nreason");
+        new("agent-taro", T0.AddMinutes(minute), $"## Agent Taro — {marker}\n\nreason");
 
     private static TicketComment Theirs(int minute) =>
         new("operator", T0.AddMinutes(minute), "it lives in the shared module");

@@ -26,7 +26,7 @@ internal sealed class TicketCommentHandlerFixture
     {
         var trigger = new WebhookTriggerConfig
         {
-            CommentKeyword = "@agent-smith", TriggerStatuses = ["New", "open", "opened"],
+            CommentKeyword = "@agent-taro", TriggerStatuses = ["New", "open", "opened"],
             ProjectResolution = new ProjectResolutionConfig { Strategy = ResolutionStrategy.Tag, Value = "x" },
         };
         var project = new ResolvedProject

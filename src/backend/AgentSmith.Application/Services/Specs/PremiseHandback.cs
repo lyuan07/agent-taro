@@ -20,11 +20,11 @@ public static class PremiseHandback
     /// <summary>Marks the notice as this system's own, so a later run does not read it as
     /// somebody answering. It carries no cut marker: that phrase is the anchor the comment
     /// rule measures from.</summary>
-    public const string Heading = "## Agent Smith — a spec rests on something that is no longer so";
+    public const string Heading = "## Agent Taro — a spec rests on something that is no longer so";
 
     /// <summary>What a notice for THIS spec carries, so the next run can tell it was already
     /// told and not say the same thing again.</summary>
-    public static string Marker(string specId) => $"agent-smith:premise-check:{specId}";
+    public static string Marker(string specId) => $"agent-taro:premise-check:{specId}";
 
     /// <summary>The spec row's verdict: the premise, why it fails, what was looked at.</summary>
     public static string Verdict(string specId, PremiseFinding finding)

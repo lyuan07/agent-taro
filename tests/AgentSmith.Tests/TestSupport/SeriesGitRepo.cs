@@ -18,7 +18,7 @@ namespace AgentSmith.Tests.TestSupport;
 /// branch, with one unrelated file committed — what the series layout tests write into.</summary>
 internal sealed class SeriesGitRepo : IAsyncDisposable
 {
-    internal const string Branch = "agent-smith/4";
+    internal const string Branch = "agent-taro/4";
     private readonly InProcessSandbox _sandbox;
     private readonly string _seriesBase;
 

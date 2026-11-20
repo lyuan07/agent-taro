@@ -183,9 +183,9 @@ public sealed class TrackerPollerTests
 
         harness.WithDiscoveredTickets(
             MakeTicket("1", labels: new[] { "tag" }),
-            MakeTicket("2", labels: new[] { "tag", "agent-smith:enqueued" }),
-            MakeTicket("3", labels: new[] { "tag", "agent-smith:in-progress" }),
-            MakeTicket("4", labels: new[] { "tag", "agent-smith:failed" }));
+            MakeTicket("2", labels: new[] { "tag", "agent-taro:enqueued" }),
+            MakeTicket("3", labels: new[] { "tag", "agent-taro:in-progress" }),
+            MakeTicket("4", labels: new[] { "tag", "agent-taro:failed" }));
 
         var result = await harness.Build().PollAsync(CancellationToken.None);
 

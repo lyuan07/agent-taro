@@ -37,7 +37,7 @@ public sealed class JiraCommentWebhookHandler(
 
             var commentBody = ExtractCommentBody(root);
             if (OwnTicketComment.IsOurs(commentBody))
-                return WebhookResult.NotHandled("the comment is agent-smith's own");
+                return WebhookResult.NotHandled("the comment is Agent Taro's own");
             var planAnswers = planAnswerParser.Parse(commentBody);
             var hasAnswers = planAnswers.Count > 0;
 

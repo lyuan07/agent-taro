@@ -116,7 +116,7 @@ public sealed class SeriesSpecPullRequestTests
     private static PipelineContext Pipeline()
     {
         var pipeline = new PipelineContext();
-        pipeline.Set(ContextKeys.Repository, new Repository(new BranchName("agent-smith/42"), "https://x/primary.git"));
+        pipeline.Set(ContextKeys.Repository, new Repository(new BranchName("agent-taro/42"), "https://x/primary.git"));
         return pipeline;
     }
 }

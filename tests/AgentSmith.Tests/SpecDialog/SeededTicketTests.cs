@@ -65,7 +65,7 @@ public sealed class SeededTicketTests
             ]);
 
         composed.Text.Should().Contain("a real question");
-        composed.Text.Should().NotContain("agent-smith:open-questions",
+        composed.Text.Should().NotContain("agent-taro:open-questions",
             "feeding our own comments back shows the model its own echo");
     }
 
@@ -80,7 +80,7 @@ public sealed class SeededTicketTests
     }
 
     private static string OwnComment() =>
-        $"<!-- agent-smith:open-questions -->\nSomething this framework said earlier.";
+        $"<!-- agent-taro:open-questions -->\nSomething this framework said earlier.";
 
     private static SeededTicket Seeded(string text) => new("A title", text, false, "fp");
 

@@ -152,7 +152,7 @@ public sealed class TicketCloseActTests : IDisposable
 
         var answer = Answer(await _f.CloseAsync(note: "done elsewhere", tracker: true));
 
-        _f.H.Tracker.Verify(t => t.CloseTicketAsync(new TicketId("42"), "Agent Smith — closed by Ada: done elsewhere", CancellationToken.None), Times.Once);
+        _f.H.Tracker.Verify(t => t.CloseTicketAsync(new TicketId("42"), "Agent Taro — closed by Ada: done elsewhere", CancellationToken.None), Times.Once);
         answer.Tracker.Should().Be(new TicketTrackerCloseOutcome(true, null));
         (await _f.MarkAsync())!.TrackerClosed.Should().BeTrue();
     }
@@ -165,7 +165,7 @@ public sealed class TicketCloseActTests : IDisposable
         _f.H.Tracker.Setup(t => t.CloseTicketAsync(It.IsAny<TicketId>(), It.IsAny<string>(), It.IsAny<CancellationToken>()))
             .Callback<TicketId, string, CancellationToken>((_, text, _) => resolution = text).ReturnsAsync(true);
 
-        Answer(await _f.CloseAsync(note: "@agent-smith rework is not wanted", tracker: true));
+        Answer(await _f.CloseAsync(note: "@agent-taro rework is not wanted", tracker: true));
 
         OwnTicketComment.IsOurs(resolution).Should().BeTrue("a keyword in the note must never start a rework");
     }

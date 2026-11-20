@@ -58,7 +58,7 @@ public sealed class GitHubPrLabelWebhookHandler(
 
         var repoFullName = repository.GetProperty("full_name").GetString() ?? "";
         if (routeResolver.Resolve(config, repoUrl) is not { } route)
-            return WebhookResult.NotHandled($"no agent-smith project configured for repo {repoFullName}");
+            return WebhookResult.NotHandled($"no Agent Taro project configured for repo {repoFullName}");
 
         var pr = root.GetProperty("pull_request");
         var prNumber = pr.GetProperty("number").GetInt32();

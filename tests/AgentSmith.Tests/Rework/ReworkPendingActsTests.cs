@@ -61,7 +61,7 @@ public sealed class ReworkPendingActsTests
     [Fact]
     public async Task NewestAsync_UntrustedCommand_IsNoAct()
     {
-        Review([], Note("mallory", 20, "/agent-smith"));
+        Review([], Note("mallory", 20, "/agent-taro"));
 
         (await NewestAsync()).Should().BeNull();
     }

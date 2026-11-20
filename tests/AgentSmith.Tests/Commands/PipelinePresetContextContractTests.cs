@@ -183,7 +183,7 @@ public sealed class PipelinePresetContextContractTests
             case CommandNames.TryCheckoutSource:
             case CommandNames.AcquireSource:
                 pipeline.Set(ContextKeys.Repository,
-                    new Repository(new BranchName("agent-smith/1"), "git://x"));
+                    new Repository(new BranchName("agent-taro/1"), "git://x"));
                 break;
             case CommandNames.LoadCodingPrinciples:
                 pipeline.Set(ContextKeys.CodingPrinciples, "principles");

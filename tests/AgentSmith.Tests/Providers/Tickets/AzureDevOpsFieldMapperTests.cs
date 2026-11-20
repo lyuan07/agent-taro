@@ -23,7 +23,7 @@ public sealed class AzureDevOpsFieldMapperTests
             ["System.Description"] = "D",
             ["Microsoft.VSTS.Common.AcceptanceCriteria"] = "AC",
             ["System.State"] = "Active",
-            ["System.Tags"] = "bug; agent-smith:pending"
+            ["System.Tags"] = "bug; agent-taro:pending"
         };
 
         var ticket = Sut.Map(new TicketId("17"), fields);
@@ -33,7 +33,7 @@ public sealed class AzureDevOpsFieldMapperTests
         ticket.AcceptanceCriteria.Should().Be("AC");
         ticket.Status.Should().Be("Active");
         ticket.Source.Should().Be("AzureDevOps");
-        ticket.Labels.Should().BeEquivalentTo(["bug", "agent-smith:pending"]);
+        ticket.Labels.Should().BeEquivalentTo(["bug", "agent-taro:pending"]);
     }
 
     [Fact]

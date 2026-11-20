@@ -106,7 +106,7 @@ public partial class CommitAndPRHandlerTests
 
         _ticketProviderMock.Verify(t => t.FinalizeAsync(
             It.Is<TicketId>(id => id.Value == "123"),
-            It.Is<string>(s => s.Contains("Agent Smith") && s.Contains("pull/42")),
+            It.Is<string>(s => s.Contains("Agent Taro") && s.Contains("pull/42")),
             null,
             It.IsAny<CancellationToken>()), Times.Once);
     }
@@ -252,7 +252,7 @@ public partial class CommitAndPRHandlerTests
         // can emit a single PATCH and avoid the TF26071 rev race.
         _ticketProviderMock.Verify(t => t.FinalizeAsync(
             It.Is<TicketId>(id => id.Value == "123"),
-            It.Is<string>(s => s.Contains("Agent Smith")),
+            It.Is<string>(s => s.Contains("Agent Taro")),
             "In Review",
             It.IsAny<CancellationToken>()), Times.Once);
     }

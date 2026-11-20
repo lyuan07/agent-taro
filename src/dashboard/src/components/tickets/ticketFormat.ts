@@ -65,7 +65,8 @@ export function channelWords(channel: string): string {
 export function causeWords(cause: AttemptCause): string {
   const channel = channelWords(cause.channel);
   const detail = cause.source?.detail ? ` to ${cause.source.detail}` : "";
-  const actor = cause.actor ? ` by ${cause.actor}` : "";
+  const actorName = cause.actor === "agent-taro" || cause.actor === "agent-smith" ? "Agent Taro" : cause.actor;
+  const actor = actorName ? ` by ${actorName}` : "";
   return `${channel}${detail}${actor}`;
 }
 

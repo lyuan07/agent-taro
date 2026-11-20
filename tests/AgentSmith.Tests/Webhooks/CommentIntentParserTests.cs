@@ -20,6 +20,7 @@ public sealed class CommentIntentParserTests
     }
 
     [Theory]
+    [InlineData("/agent-taro fix #123 in my-api", "fix #123 in my-api")]
     [InlineData("/agent-smith fix #123 in my-api", "fix #123 in my-api")]
     [InlineData("/as fix", "fix")]
     [InlineData("/AGENT-SMITH fixe einen Bug", "fixe einen Bug")]
@@ -49,10 +50,10 @@ public sealed class CommentIntentParserTests
     }
 
     [Theory]
-    [InlineData("/agent-smith")]
+    [InlineData("/agent-taro")]
     [InlineData("/agentsmith")]
     [InlineData("/as  ")]
-    [InlineData("first remark\n/agent-smith")]
+    [InlineData("first remark\n/agent-taro")]
     public void CommentIntentParser_BareCommand_MatchesWithEmptyTail(string body)
     {
         var match = _sut.Match(body);
@@ -70,7 +71,7 @@ public sealed class CommentIntentParserTests
 
     [Fact]
     public void Match_Help_IsStructural() =>
-        _sut.Match("/agent-smith help").Type.Should().Be(CommentIntentType.Help);
+        _sut.Match("/agent-taro help").Type.Should().Be(CommentIntentType.Help);
 
     [Theory]
     [InlineData("")]
@@ -83,7 +84,7 @@ public sealed class CommentIntentParserTests
     [Fact]
     public void Match_NeverAsksTheModel()
     {
-        _sut.Match("/agent-smith fix");
+        _sut.Match("/agent-taro fix");
 
         _model.VerifyNoOtherCalls();
     }

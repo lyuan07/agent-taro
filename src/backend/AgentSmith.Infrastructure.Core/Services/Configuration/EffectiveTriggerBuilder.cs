@@ -54,7 +54,7 @@ public sealed class EffectiveTriggerBuilder
         wrapper.CommentKeyword = tracker.CommentKeyword;
         wrapper.PrTriggerLabel = tracker.PrTriggerLabel;
         if (wrapper is not JiraTriggerConfig jira) return;
-        // Unset keeps the class's 'Agent Smith', which every project without a block always had.
+        // Unset keeps the class's 'Agent Taro', which every project without a block always had.
         if (!string.IsNullOrWhiteSpace(tracker.AssigneeName)) jira.AssigneeName = tracker.AssigneeName;
         jira.Secret = tracker.WebhookSecret;
     }

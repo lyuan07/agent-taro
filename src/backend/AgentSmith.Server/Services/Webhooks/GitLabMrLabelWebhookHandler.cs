@@ -60,7 +60,7 @@ public sealed class GitLabMrLabelWebhookHandler(
 
         var repoPath = project.TryGetProperty("path_with_namespace", out var p) ? p.GetString() ?? "" : repoUrl;
         if (routeResolver.Resolve(config, repoUrl) is not { } route)
-            return WebhookResult.NotHandled($"no agent-smith project configured for repo {repoPath}");
+            return WebhookResult.NotHandled($"no Agent Taro project configured for repo {repoPath}");
 
         var mrIid = attrs.GetProperty("iid").GetInt32();
         logger.LogInformation(

@@ -89,7 +89,7 @@ public sealed class YamlSkillLoaderTests : IDisposable
         WriteAnalystSkill(skillsDir, "architect", "System architecture",
             "Focus on clean architecture patterns. Evaluate component boundaries.");
         File.WriteAllText(Path.Combine(skillsDir, "architect", "agentsmith.md"), """
-            # Agent Smith Extensions
+            # Agent Taro Extensions
 
             ## convergence_criteria
             - "Architecture review complete"
@@ -209,7 +209,7 @@ public sealed class YamlSkillLoaderTests : IDisposable
         WriteAnalystSkill(skillsDir, "checker", "Checks things", "Check all the things.");
 
         File.WriteAllText(Path.Combine(skillsDir, "checker", "agentsmith.md"), """
-            # Agent Smith Extensions
+            # Agent Taro Extensions
 
             ## convergence_criteria
             - "All items checked"

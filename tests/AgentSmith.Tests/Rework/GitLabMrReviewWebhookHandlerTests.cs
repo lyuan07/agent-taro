@@ -48,7 +48,7 @@ public sealed class GitLabMrReviewWebhookHandlerTests
     private static string Update(string changes = "{}", string extra = "", string state = "requested_changes") => $$"""
         { "object_kind": "merge_request",
           "project": { "id": 5, "web_url": "https://gitlab.example/o/app" },
-          "object_attributes": { "action": "update", "iid": 4, "url": "{{MrUrl}}", "source_branch": "agent-smith/12",
+          "object_attributes": { "action": "update", "iid": 4, "url": "{{MrUrl}}", "source_branch": "agent-taro/12",
             "source_project_id": 5, "target_project_id": 5, "author_id": 2 {{extra}} },
           "reviewers": [ { "id": 9, "username": "alice", "state": "{{state}}" } ],
           "changes": {{changes}} }

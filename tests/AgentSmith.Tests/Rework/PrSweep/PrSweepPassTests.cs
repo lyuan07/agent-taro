@@ -142,7 +142,7 @@ public sealed class PrSweepPassTests : IDisposable
     public async Task PrSweep_TrustedCommand_StartsPrReview()
     {
         await CycleAsync(Noon, Pr("4", "h1"));
-        _comments = [new PrSweepComment("4", "c1", Noon.AddSeconds(30), "/agent-smith pr-review",
+        _comments = [new PrSweepComment("4", "c1", Noon.AddSeconds(30), "/agent-taro pr-review",
             new PrCommentAuthor("https://github.com/o/r", "o/r", "bob", "bob"))];
         await CycleAsync(Noon.AddMinutes(1), Pr("4", "h1"));
         await CycleAsync(Noon.AddMinutes(2), Pr("4", "h1"));
@@ -240,7 +240,7 @@ public sealed class PrSweepPassTests : IDisposable
     {
         _owners.Setup(o => o.FindAsync(It.IsAny<string>(), "12", It.IsAny<IReadOnlySet<string>?>(), It.IsAny<CancellationToken>()))
             .ReturnsAsync(new ConfiguredRepo("p", new ResolvedProject(), Repo));
-        var pr = Pr("4", "h1") with { HeadBranch = "agent-smith/12", SameRepository = true };
+        var pr = Pr("4", "h1") with { HeadBranch = "agent-taro/12", SameRepository = true };
         await CycleAsync(Noon, pr);
         _comments = [new PrSweepComment("4", "c1", Noon.AddSeconds(30), "looks good", new PrCommentAuthor("https://github.com/o/r", "o/r", "bob", "bob"))];
 

@@ -193,7 +193,7 @@ public class PipelineExecutorTests
     [Fact]
     public async Task ExecuteAsync_PipelineFails_PostsHtmlFormattedFailureComment()
     {
-        // Regression: failure comments were posted as raw markdown (## Agent Smith - Failed),
+        // Regression: failure comments were posted as raw markdown (## Agent Taro - Failed),
         // which AzDO's System.History rendered as plain text. HTML is the lingua franca:
         // AzDO interprets it directly and GitHub/GitLab markdown comments accept inline HTML.
         var h = new PipelineExecutorTestBuilder();
@@ -217,11 +217,11 @@ public class PipelineExecutorTests
         ticketProviderMock.Verify(t => t.FinalizeAsync(
             It.Is<TicketId>(id => id.Value == "42"),
             It.Is<string>(s =>
-                s.Contains("<b>Agent Smith — Failed</b>")
+                s.Contains("<b>Agent Taro — Failed</b>")
                 && s.Contains("<b>Step:</b>")
                 && s.Contains("<b>Error:</b>")
                 && s.Contains("<br/>")
-                && !s.Contains("## Agent Smith")
+                && !s.Contains("## Agent Taro")
                 && !s.Contains("**Step:**")),
             It.IsAny<string>(),
             It.IsAny<CancellationToken>()), Times.Once);

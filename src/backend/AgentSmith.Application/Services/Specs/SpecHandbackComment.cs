@@ -72,25 +72,25 @@ public static class SpecHandbackComment
     public static string ReadingLabel(int index) => $"({(char)('a' + index)})";
 
     private static string Verdict(SpecHandback handback) =>
-        "## Agent Smith — not implementable as specified\n\n"
+        "## Agent Taro — not implementable as specified\n\n"
         + handback.Reason
         + "\n\nThis is a verdict, not a question: a comment will not restart the work. "
         + "Change the ticket and use Retry on the run when it should be attempted again.";
 
     private static string Missing(SpecHandback handback) =>
-        "## Agent Smith — the approved specification is not on the ticket branch\n\n"
+        "## Agent Taro — the approved specification is not on the ticket branch\n\n"
         + handback.Reason
         + "\n\nNothing was derived and nothing ran. Put the specification on the ticket branch "
         + "and move the ticket back to a trigger status; the next run works it from there.";
 
     private static string ScopeUnassigned(SpecHandback handback) =>
-        $"## Agent Smith — {ScopeUnassignedMarker}\n\n"
+        $"## Agent Taro — {ScopeUnassignedMarker}\n\n"
         + handback.Reason
         + "\n\nNothing was derived. Reply with the repository each part belongs to, or split the "
         + "ticket per repository, and move it back to a trigger status; the next run cuts again.";
 
     private static string Contradiction(SpecHandback handback) =>
-        $"## Agent Smith — {ContradictionMarker}\n\n"
+        $"## Agent Taro — {ContradictionMarker}\n\n"
         + handback.Reason;
 
     private static string Refused(SpecHandback handback)
@@ -98,7 +98,7 @@ public static class SpecHandbackComment
         var quote = string.IsNullOrWhiteSpace(handback.Quote)
             ? string.Empty
             : $"> {handback.Quote}\n\n";
-        return "## Agent Smith — refused: the ticket asks for something that must not be done\n\n"
+        return "## Agent Taro — refused: the ticket asks for something that must not be done\n\n"
             + quote + handback.Reason
             + "\n\nNothing was checked out and nothing ran. If this is legitimate, reply with why "
             + "and move the ticket back to a trigger status; the next run reads your reply "
@@ -110,7 +110,7 @@ public static class SpecHandbackComment
         var readings = string.Join("\n", handback.Readings.Select(
             (reading, i) => $"- {ReadingLabel(i)} {reading}"));
         var taken = ReadingLabel(handback.Taken);
-        return $"## Agent Smith — {QuestionMarker}, and the work differs\n\n"
+        return $"## Agent Taro — {QuestionMarker}, and the work differs\n\n"
             + handback.Reason + "\n\n" + readings
             + $"\n\nReply with the reading you mean and move the ticket back to a trigger status. "
             + $"If nobody answers, the next run proceeds on {taken} and says so on this ticket.";

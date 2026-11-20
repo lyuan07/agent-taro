@@ -68,7 +68,7 @@ internal sealed class SeriesRepoBranches
         pipeline.Set<IReadOnlyDictionary<string, string>>(ContextKeys.SandboxRepos,
             _repos.Keys.ToDictionary(k => k, k => k));
         pipeline.Set(ContextKeys.Repository,
-            new AgentSmith.Domain.Entities.Repository(new AgentSmith.Domain.Models.BranchName("agent-smith/4711"), "https://example.invalid/r.git"));
+            new AgentSmith.Domain.Entities.Repository(new AgentSmith.Domain.Models.BranchName("agent-taro/4711"), "https://example.invalid/r.git"));
         return pipeline;
     }
 

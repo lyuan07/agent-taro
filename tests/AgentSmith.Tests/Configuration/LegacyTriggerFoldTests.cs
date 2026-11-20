@@ -72,12 +72,12 @@ public sealed class LegacyTriggerFoldTests
               alpha:
                 tracker: board
                 jira_trigger:
-                  comment_keyword: "@agent-smith"
+                  comment_keyword: "@agent-taro"
                   done_status: Done
                   default_pipeline: code
             """);
 
-        raw.Trackers["board"].CommentKeyword.Should().Be("@agent-smith");
+        raw.Trackers["board"].CommentKeyword.Should().Be("@agent-taro");
         raw.Trackers["board"].DoneStatus.Should().Be("Done");
         raw.Trackers["board"].DefaultPipeline.Should().Be("code");
     }

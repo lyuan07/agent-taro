@@ -59,7 +59,7 @@ public sealed class PlatformTransitionerTests
         handler.Enqueue(JsonResponse("{\"fields\":{\"System.Tags\":\"\",\"System.Rev\":5}}"));
         handler.Enqueue(new HttpResponseMessage(HttpStatusCode.OK));
         // p0133 follow-up: after-PATCH read-back diagnostic fetches tags again.
-        handler.Enqueue(JsonResponse("{\"fields\":{\"System.Tags\":\"agent-smith:enqueued\",\"System.Rev\":6}}"));
+        handler.Enqueue(JsonResponse("{\"fields\":{\"System.Tags\":\"agent-taro:enqueued\",\"System.Rev\":6}}"));
 
         var sut = new AzureDevOpsTicketStatusTransitioner(
             new AzureDevOpsTicketConnection("https://dev.azure.com/org", "proj", "pat"),
@@ -76,13 +76,13 @@ public sealed class PlatformTransitionerTests
     public async Task AzureDevOps_PatchUsesOpReplace_NotOpAdd_SoTagsAreReplacedNotMerged()
     {
         // Regression: AzDO treats op:add on /fields/System.Tags as merge-into-existing-list,
-        // which left the previous lifecycle tag (e.g. agent-smith:enqueued) on the ticket
-        // alongside the new one (agent-smith:in-progress). op:replace is the deterministic fix.
+        // which left the previous lifecycle tag (e.g. agent-taro:enqueued) on the ticket
+        // alongside the new one (agent-taro:in-progress). op:replace is the deterministic fix.
         var handler = new RecordingSequentialHandler();
-        handler.Enqueue(JsonResponse("{\"fields\":{\"System.Tags\":\"agent-smith:enqueued; bug\",\"System.Rev\":5}}"));
+        handler.Enqueue(JsonResponse("{\"fields\":{\"System.Tags\":\"agent-taro:enqueued; bug\",\"System.Rev\":5}}"));
         handler.Enqueue(new HttpResponseMessage(HttpStatusCode.OK));
         // p0133 follow-up: after-PATCH read-back diagnostic fetches tags again.
-        handler.Enqueue(JsonResponse("{\"fields\":{\"System.Tags\":\"agent-smith:in-progress; bug\",\"System.Rev\":6}}"));
+        handler.Enqueue(JsonResponse("{\"fields\":{\"System.Tags\":\"agent-taro:in-progress; bug\",\"System.Rev\":6}}"));
 
         var sut = new AzureDevOpsTicketStatusTransitioner(
             new AzureDevOpsTicketConnection("https://dev.azure.com/org", "proj", "pat"),
@@ -99,8 +99,8 @@ public sealed class PlatformTransitionerTests
         patchBody.Should().NotBeNull();
         patchBody.Should().Contain("\"op\":\"replace\"", "tags must be REPLACED, not merged");
         patchBody.Should().NotContain("\"op\":\"add\"", "op:add on System.Tags merges in AzDO");
-        patchBody.Should().Contain("agent-smith:in-progress");
-        patchBody.Should().NotContain("agent-smith:enqueued",
+        patchBody.Should().Contain("agent-taro:in-progress");
+        patchBody.Should().NotContain("agent-taro:enqueued",
             "the previous lifecycle tag must be filtered out before sending");
         patchBody.Should().Contain("bug", "non-lifecycle tags must be preserved");
     }

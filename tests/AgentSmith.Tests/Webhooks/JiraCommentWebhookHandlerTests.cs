@@ -21,7 +21,7 @@ public sealed class JiraCommentWebhookHandlerTests
         new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
 
     private static string BuildPayload(
-        string commentText = "@agent-smith fix this",
+        string commentText = "@agent-taro fix this",
         string issueKey = "PROJ-456",
         string issueStatus = "Open",
         string[]? labels = null)
@@ -47,7 +47,7 @@ public sealed class JiraCommentWebhookHandlerTests
     }
 
     private static AgentSmithConfig BuildConfig(
-        string? commentKeyword = "@agent-smith",
+        string? commentKeyword = "@agent-taro",
         List<string>? triggerStatuses = null)
     {
         return new AgentSmithConfig
@@ -181,8 +181,8 @@ public sealed class JiraCommentWebhookHandlerTests
     }
 
     [Theory]
-    [InlineData("Agent Smith — working on this issue… @agent-smith")]
-    [InlineData("Agent Smith is working on this issue... @agent-smith")]
+    [InlineData("Agent Taro — working on this issue… @agent-taro")]
+    [InlineData("Agent Taro is working on this issue... @agent-taro")]
     public async Task HandleAsync_OurWorkingStatus_NotHandled(string working)
     {
         var (sut, resolver, spawn) = CreateHandler(BuildConfig());

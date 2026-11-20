@@ -14,7 +14,7 @@ namespace AgentSmith.Tests.Providers.Source;
 /// </summary>
 public sealed class GitLabSourceProviderBranchReadTests
 {
-    private static readonly BranchName Ticket = new("agent-smith/4711");
+    private static readonly BranchName Ticket = new("agent-taro/4711");
 
     [Fact]
     public async Task BranchExists_404IsAbsent_200IsPresent()
@@ -41,7 +41,7 @@ public sealed class GitLabSourceProviderBranchReadTests
         await sut.TryReadFileAsync(".agentsmith/contexts/default/context.yaml", Ticket, CancellationToken.None);
 
         names.Should().Equal("default");
-        queries.Should().HaveCount(2).And.OnlyContain(q => q.Contains("ref=agent-smith%2F4711"));
+        queries.Should().HaveCount(2).And.OnlyContain(q => q.Contains("ref=agent-taro%2F4711"));
     }
 
     private static GitLabSourceProvider Sut(

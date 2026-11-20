@@ -25,20 +25,28 @@ namespace AgentSmith.Application.Services.Prompts;
 /// </summary>
 public static class OwnTicketComment
 {
-    public const string WorkingStatus = "Agent Smith — working on this issue…";
+    public const string WorkingStatus = "Agent Taro — working on this issue…";
     private static readonly string[] Ours =
     [
+        "agent-taro:open-questions",
+        "[agent-taro open questions]",
+        "Agent Taro —",
+        "Agent Taro &#8212;",
+        // 2026-10-08-e8b9b: the completed-run summary heads itself with a hyphen.
+        "Agent Taro - ",
+        "Agent Taro is working on this issue",
+        // Comments written before the Agent Taro product rename remain ours.
         "agent-smith:open-questions",
         "[agent-smith open questions]",
         "Agent Smith —",
         "Agent Smith &#8212;",
-        // 2026-10-08-e8b9b: the completed-run summary heads itself with a hyphen.
         "Agent Smith - ",
         "Agent Smith is working on this issue",
     ];
 
     private static readonly string[] AwaitingAnswer =
     [
+        "agent-taro:open-questions",
         "agent-smith:open-questions",
         "open questions",
         "expectation to ratify",

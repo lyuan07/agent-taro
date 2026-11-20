@@ -9,10 +9,12 @@ namespace AgentSmith.Contracts.Tickets;
 public static class OpenQuestionsCommentMarkers
 {
     /// <summary>HTML-comment leading marker for markdown bodies (GitHub/GitLab/AzDO).</summary>
-    public const string MarkdownLeadingMarker = "<!--agent-smith:open-questions-->";
+    public const string MarkdownLeadingMarker = "<!--agent-taro:open-questions-->";
+    public const string LegacyMarkdownLeadingMarker = "<!--agent-smith:open-questions-->";
 
     /// <summary>Visible leading marker for plain-text bodies (Jira).</summary>
-    public const string PlainTextLeadingMarker = "[agent-smith open questions]";
+    public const string PlainTextLeadingMarker = "[agent-taro open questions]";
+    public const string LegacyPlainTextLeadingMarker = "[agent-smith open questions]";
 
     /// <summary>HTML-comment per-question anchor pattern: <c>&lt;!--Q{id}--&gt;</c>.</summary>
     public static string MarkdownQuestionAnchor(string id) => $"<!--Q{id}-->";
@@ -20,8 +22,10 @@ public static class OpenQuestionsCommentMarkers
     /// <summary>Plain-text per-question anchor pattern: <c>[Q{id}]</c>.</summary>
     public static string PlainTextQuestionAnchor(string id) => $"[Q{id}]";
 
-    /// <summary>Detects whether a comment body identifies as an agent-smith open-questions comment.</summary>
+    /// <summary>Detects current and pre-migration Agent Taro open-question comments.</summary>
     public static bool IsOpenQuestionsComment(string commentBody)
         => commentBody.Contains(MarkdownLeadingMarker, StringComparison.Ordinal)
-        || commentBody.Contains(PlainTextLeadingMarker, StringComparison.Ordinal);
+        || commentBody.Contains(PlainTextLeadingMarker, StringComparison.Ordinal)
+        || commentBody.Contains(LegacyMarkdownLeadingMarker, StringComparison.Ordinal)
+        || commentBody.Contains(LegacyPlainTextLeadingMarker, StringComparison.Ordinal);
 }

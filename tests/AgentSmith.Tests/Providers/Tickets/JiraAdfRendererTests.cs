@@ -9,7 +9,7 @@ public sealed class JiraAdfRendererTests
     // The status/error comment agent-smith authors for the GitHub/ADO providers —
     // HTML bold + line breaks + an HTML-encoded apostrophe and angle brackets.
     private const string HtmlComment =
-        "<b>Agent Smith — Failed</b><br/><b>Step:</b> Creating pull request (16/17)<br/>"
+        "<b>Agent Taro — Failed</b><br/><b>Step:</b> Creating pull request (16/17)<br/>"
         + "<b>Error:</b> the agent&#39;s output &lt;empty&gt;";
 
     [Fact]
@@ -41,7 +41,7 @@ public sealed class JiraAdfRendererTests
         allText.Should().NotContain("<b>").And.NotContain("<br").And.NotContain("&#39;").And.NotContain("&lt;");
 
         // Bold segments became strong-marked text nodes.
-        strongTexts.Should().Contain("Agent Smith — Failed");
+        strongTexts.Should().Contain("Agent Taro — Failed");
         strongTexts.Should().Contain("Step:");
         strongTexts.Should().Contain("Error:");
 

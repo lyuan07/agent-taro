@@ -9,7 +9,7 @@ namespace AgentSmith.Tests.Prompts;
 /// <para>
 /// p0424 drops our own announcements — except the newest one, so an outstanding question
 /// survives into the next run. Live run a1e1 is what that exception costs. The operator
-/// cancelled the run before it, which posted "Agent Smith — Cancelled / Cancelled by
+/// cancelled the run before it, which posted "Agent Taro — Cancelled / Cancelled by
 /// operator." That was the only comment on the ticket, so it was ours, it was newest, and
 /// it became the ENTIRE conversation the derivation was shown. The derivation handed the
 /// ticket back: "The operator cancelled the migration, so it cannot be implemented as an
@@ -28,7 +28,7 @@ public sealed class TicketRunNoticeTests
     public void ACancelledRunsNotice_IsNotWhatTheTicketAsksFor()
     {
         var rendered = TicketConversationPromptSection.Render([
-            Comment("agent-smith", "<b>Agent Smith — Cancelled</b><br/>Cancelled by operator."),
+            Comment("agent-smith", "<b>Agent Taro — Cancelled</b><br/>Cancelled by operator."),
         ]);
 
         rendered.Should().BeEmpty(
@@ -40,7 +40,7 @@ public sealed class TicketRunNoticeTests
     {
         var rendered = TicketConversationPromptSection.Render([
             Comment("agent-smith",
-                "## Agent Smith — not implementable as specified\n\nThe operator cancelled "
+                "## Agent Taro — not implementable as specified\n\nThe operator cancelled "
                 + "the migration, so it cannot be implemented as an active ticket."),
         ]);
 
@@ -53,7 +53,7 @@ public sealed class TicketRunNoticeTests
     {
         var rendered = TicketConversationPromptSection.Render([
             Comment("operator", "Migrate the messaging library."),
-            Comment("agent-smith", "**Agent Smith — open questions**\nQ1: may I raise the pins?"),
+            Comment("agent-smith", "**Agent Taro — open questions**\nQ1: may I raise the pins?"),
         ]);
 
         rendered.Should().Contain("may I raise the pins",
@@ -64,7 +64,7 @@ public sealed class TicketRunNoticeTests
     public void ANoticeTheOperatorRepliedTo_KeepsItsContext()
     {
         var rendered = TicketConversationPromptSection.Render([
-            Comment("agent-smith", "<b>Agent Smith — Failed</b><br/>the build was red"),
+            Comment("agent-smith", "<b>Agent Taro — Failed</b><br/>the build was red"),
             Comment("operator", "That was my fault, the feed was down. Try again."),
         ]);
 

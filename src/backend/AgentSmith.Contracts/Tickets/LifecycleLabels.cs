@@ -3,16 +3,17 @@ using AgentSmith.Contracts.Models;
 namespace AgentSmith.Contracts.Tickets;
 
 /// <summary>
-/// Closed set of labels that agent-smith owns to represent ticket lifecycle status.
-/// The `agent-smith:` prefix is a hint that the label belongs to this framework, but
+/// Closed set of labels that Agent Taro owns to represent ticket lifecycle status.
+/// The `agent-taro:` prefix is a hint that the label belongs to this framework, but
 /// `IsLifecycleLabel` only returns true for labels matching one of the seven known
-/// statuses — operator-defined labels that share the prefix (e.g. `agent-smith:init`
+/// statuses — operator-defined labels that share the prefix (e.g. `agent-taro:init`
 /// in `pipeline_from_label`) are preserved through transitions and pass the
 /// resolution filter unchanged.
 /// </summary>
 public static class LifecycleLabels
 {
-    public const string Prefix = "agent-smith:";
+    public const string Prefix = "agent-taro:";
+    public const string LegacyPrefix = "agent-smith:";
 
     public static string For(TicketLifecycleStatus status) => status switch
     {
@@ -45,9 +46,16 @@ public static class LifecycleLabels
     public static bool TryParse(string label, out TicketLifecycleStatus status)
     {
         status = default;
-        if (label is null || !label.StartsWith(Prefix, StringComparison.Ordinal)) return false;
+        if (label is null) return false;
 
-        var suffix = label[Prefix.Length..];
+        var prefix = label.StartsWith(Prefix, StringComparison.Ordinal)
+            ? Prefix
+            : label.StartsWith(LegacyPrefix, StringComparison.Ordinal)
+                ? LegacyPrefix
+                : null;
+        if (prefix is null) return false;
+
+        var suffix = label[prefix.Length..];
         switch (suffix)
         {
             case "pending": status = TicketLifecycleStatus.Pending; return true;

@@ -23,7 +23,7 @@ public sealed class GitHubSourceProviderHeadTests
 
         var head = await ((IPullRequestHeadReader)CreateSut()).HeadAsync("42", CancellationToken.None);
 
-        head.Should().Be(new PullRequestHead("agent-smith/42", same, "https://github.com/example/sample-app/pull/42"));
+        head.Should().Be(new PullRequestHead("agent-taro/42", same, "https://github.com/example/sample-app/pull/42"));
     }
 
     private static PullRequest Pr(string headRepo)
@@ -31,7 +31,7 @@ public sealed class GitHubSourceProviderHeadTests
         var repository = new Octokit.Repository();
         Set(repository, nameof(Octokit.Repository.FullName), headRepo);
         var head = new GitReference();
-        Set(head, nameof(GitReference.Ref), "agent-smith/42");
+        Set(head, nameof(GitReference.Ref), "agent-taro/42");
         Set(head, nameof(GitReference.Repository), repository);
         var pr = new PullRequest(42);
         Set(pr, nameof(PullRequest.Head), head);

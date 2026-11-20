@@ -43,7 +43,7 @@ internal static class QueuedRunCancel
         // trigger_statuses and the next poll would re-claim it as a fresh run.
         // Terminalize it via the failed_status chain (fail-soft inside).
         await ticketFinalizer.FinalizeAsync(run,
-            "<b>Agent Smith — Cancelled</b><br/>Cancelled by operator while queued.",
+            "<b>Agent Taro — Cancelled</b><br/>Cancelled by operator while queued.",
             cancellationToken);
         return true;
     }

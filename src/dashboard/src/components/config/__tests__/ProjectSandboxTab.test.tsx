@@ -109,7 +109,7 @@ beforeEach(() => {
 const openSandbox = () => fireEvent.click(screen.getByTestId("form-tab-sandbox"));
 
 describe("ProjectForm sandbox tab", () => {
-  it("ProjectForm_TheSandboxTab_RendersTheSixScalarControlsWithTheirInheritedPlaceholders", () => {
+  it("ProjectForm_TheSandboxTab_KeepsSandboxVersionInstallationWide", () => {
     render(<Harness />);
     openSandbox();
 
@@ -126,11 +126,10 @@ describe("ProjectForm sandbox tab", () => {
       "placeholder",
       "ghcr.io/example",
     );
-    expect(screen.getByTestId("form-field-sandbox-agentVersion")).toHaveAttribute(
-      "placeholder",
-      "0.50.0",
+    expect(screen.queryByTestId("form-field-sandbox-agentVersion")).not.toBeInTheDocument();
+    expect(screen.getByTestId("form-sandbox-agent-version-policy")).toHaveTextContent(
+      "installation-wide",
     );
-    // 2026-09-23-2446: the sixth.
     expect(screen.getByTestId("form-field-sandbox-holdSeconds")).toHaveAttribute(
       "placeholder",
       "180",

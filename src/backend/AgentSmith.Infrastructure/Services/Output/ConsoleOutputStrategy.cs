@@ -30,7 +30,7 @@ public sealed class ConsoleOutputStrategy(
 
         Console.WriteLine();
         Console.WriteLine("═══════════════════════════════════════════════════");
-        Console.WriteLine("  Agent Smith Review");
+        Console.WriteLine("  Agent Taro Review");
         Console.WriteLine("═══════════════════════════════════════════════════");
         Console.WriteLine();
         Console.WriteLine(notice + output);

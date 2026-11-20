@@ -29,7 +29,7 @@ public sealed class KeywordCommentRouterTests
             ["p"] = new()
             {
                 Name = "p", Tracker = new TrackerConnection { Type = TrackerType.Jira }, Repos = [new RepoConnection { Name = "p" }],
-                JiraTrigger = new JiraTriggerConfig { CommentKeyword = "@agent-smith", TriggerStatuses = ["To Do"], DoneStatus = "Done", FailedStatus = "Failed" },
+                JiraTrigger = new JiraTriggerConfig { CommentKeyword = "@agent-taro", TriggerStatuses = ["To Do"], DoneStatus = "Done", FailedStatus = "Failed" },
             },
         },
     };
@@ -48,7 +48,7 @@ public sealed class KeywordCommentRouterTests
     private void Attempted() => _attempts.Setup(a => a.LatestAsync("p", "T-1", null, It.IsAny<CancellationToken>()))
         .ReturnsAsync(new PreviousAttempt("run-1", "failed", DateTimeOffset.UtcNow.AddHours(-1), true));
 
-    private Task<WebhookResult> Route(string status, string body = "@agent-smith please fix the name",
+    private Task<WebhookResult> Route(string status, string body = "@agent-taro please fix the name",
         Dictionary<string, string>? answers = null) =>
         Router().RouteAsync(Config(), [new ProjectMatch("p", "code", "jira")],
             new KeywordComment(new IncomingTicketEnvelope { TicketId = "T-1", Platform = "jira" }, status, body, answers,
@@ -103,7 +103,7 @@ public sealed class KeywordCommentRouterTests
         var text = ReworkTexts.TicketRefusal("run run-9 is working on this ticket");
 
         AgentSmith.Application.Services.Prompts.OwnTicketComment.IsOurs(text).Should().BeTrue();
-        text.Should().NotContain("@agent-smith");
+        text.Should().NotContain("@agent-taro");
     }
 
     [Fact]

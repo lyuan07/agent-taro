@@ -58,7 +58,7 @@ public sealed class TicketDetailReaderTests : IDisposable
     {
         await _store.AddAsync(Run(R1), Step(R1));
 
-        (await ReadAsync()).Branch.Should().Be("agent-smith/42");
+        (await ReadAsync()).Branch.Should().Be("agent-taro/42");
     }
 
     [Fact]

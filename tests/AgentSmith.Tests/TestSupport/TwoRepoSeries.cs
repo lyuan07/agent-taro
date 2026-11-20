@@ -19,7 +19,7 @@ namespace AgentSmith.Tests.TestSupport;
 /// </summary>
 internal sealed class TwoRepoSeries : IAsyncDisposable
 {
-    internal const string Branch = "agent-smith/4711";
+    internal const string Branch = "agent-taro/4711";
     internal static readonly RepoConnection Server = new() { Name = "Server", Type = RepoType.Local };
     internal static readonly RepoConnection Client = new() { Name = "Client", Type = RepoType.Local };
 

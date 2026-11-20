@@ -13,7 +13,7 @@ namespace AgentSmith.Server.Services.SpecDialog.Continuation;
 /// 2026-10-28-7a69c: an approved comment in a ticket's conversation, posted on that ticket. Nothing
 /// is recorded under the ticket and nothing starts.
 /// <para>
-/// The comment heads itself as ours ("Agent Smith —"), so a comment webhook never takes it for a
+/// The comment heads itself as ours ("Agent Taro —"), so a comment webhook never takes it for a
 /// person's and a parked run never reads it as an answer. The conversation it came from stays on
 /// the ticket for whoever works it next.
 /// </para>
@@ -22,7 +22,7 @@ public sealed class TicketCommentPost(
     ITicketProviderFactory trackers, ITicketActivityNudge activity, ILogger<TicketCommentPost> logger)
 {
     /// <summary>The head line that marks the comment as the framework's.</summary>
-    public const string Heading = "Agent Smith — from the conversation on this ticket";
+    public const string Heading = "Agent Taro — from the conversation on this ticket";
 
     public async Task<TicketContinuationOutcome> PostAsync(
         ResolvedProject project, string ticketId, TicketCommentOutcome comment, CancellationToken ct)

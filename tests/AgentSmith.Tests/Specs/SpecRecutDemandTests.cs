@@ -62,7 +62,7 @@ public sealed class SpecRecutDemandTests
     {
         var ours = new TicketComment(
             "agent-smith", Cut.AddHours(1),
-            $"{SpecSetComment.RecutDemand}\n\n## Agent Smith — {SpecSetComment.CutMarker}");
+            $"{SpecSetComment.RecutDemand}\n\n## Agent Taro — {SpecSetComment.CutMarker}");
 
         SpecRecutDemand.In([OurCut(), ours], null).Should().BeNull(
             "this system asking itself for a re-cut is not a person demanding one");
@@ -131,7 +131,7 @@ public sealed class SpecRecutDemandTests
     }
 
     private static TicketComment OurCut() => new(
-        "agent-smith", Cut, $"## Agent Smith — {SpecSetComment.CutMarker}\n\nspecs follow");
+        "agent-smith", Cut, $"## Agent Taro — {SpecSetComment.CutMarker}\n\nspecs follow");
 
     private static TicketComment Foreign(string body, int hoursAfterTheCut) =>
         new("sample.operator", Cut.AddHours(hoursAfterTheCut), body);

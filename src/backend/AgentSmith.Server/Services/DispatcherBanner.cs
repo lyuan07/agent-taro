@@ -1,11 +1,7 @@
 namespace AgentSmith.Server.Services;
 
 /// <summary>
-/// Prints the Agent Smith Dispatcher ASCII banner to the console on startup,
-/// followed by the binary's release version (read from /app/version.txt,
-/// release-please's source of truth, copied into the image by the Dockerfile).
-/// Operators read the version off the startup log to confirm a pulled image
-/// actually carries the expected release.
+/// Prints the Agent Taro banner on startup, followed by the binary's release version.
 /// </summary>
 internal static class DispatcherBanner
 {
@@ -14,12 +10,9 @@ internal static class DispatcherBanner
         var original = Console.ForegroundColor;
         Console.ForegroundColor = ConsoleColor.Green;
         Console.WriteLine(@"
-  █████╗  ██████╗ ███████╗███╗   ██╗████████╗    ███████╗███╗   ███╗██╗████████╗██╗  ██╗
- ██╔══██╗██╔════╝ ██╔════╝████╗  ██║╚══██╔══╝    ██╔════╝████╗ ████║██║╚══██╔══╝██║  ██║
- ███████║██║  ███╗█████╗  ██╔██╗ ██║   ██║       ███████╗██╔████╔██║██║   ██║   ███████║
- ██╔══██║██║   ██║██╔══╝  ██║╚██╗██║   ██║       ╚════██║██║╚██╔╝██║██║   ██║   ██╔══██║
- ██║  ██║╚██████╔╝███████╗██║ ╚████║   ██║       ███████║██║ ╚═╝ ██║██║   ██║   ██║  ██║
- ╚═╝  ╚═╝ ╚═════╝ ╚══════╝╚═╝  ╚═══╝  ╚═╝       ╚══════╝╚═╝     ╚═╝╚═╝   ╚═╝   ╚═╝  ╚═╝");
+  ╔════════════════════════════════════════════════════╗
+  ║                    AGENT TARO                      ║
+  ╚════════════════════════════════════════════════════╝");
         Console.ForegroundColor = ConsoleColor.DarkGreen;
         Console.WriteLine($"  Dispatcher · v{ReadVersion()} · Slack / Teams · Redis Streams · Docker / K8s Jobs\n");
         Console.ForegroundColor = original;
@@ -27,10 +20,6 @@ internal static class DispatcherBanner
 
     private static string ReadVersion()
     {
-        // Production: /app/version.txt (copied by Dockerfile).
-        // Local dev: walk up from the binary dir until version.txt is found
-        // (repo root). Unknown returns "<unknown>" so the banner never
-        // throws.
         try
         {
             const string fileName = "version.txt";

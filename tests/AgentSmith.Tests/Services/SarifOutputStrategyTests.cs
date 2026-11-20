@@ -15,7 +15,7 @@ public sealed class SarifOutputStrategyTests
         var json = sarif.ToJsonString();
 
         json.Should().Contain("\"version\":\"2.1.0\"");
-        json.Should().Contain("Agent Smith Security");
+        json.Should().Contain("Agent Taro Security");
         json.Should().Contain("\"results\":[]");
     }
 

@@ -32,8 +32,8 @@ namespace AgentSmith.Tests.Commands;
 /// </summary>
 public sealed class PullRequestTargetTests
 {
-    private const string Rung = "agent-smith/19100";
-    private const string Branch = "agent-smith/19107";
+    private const string Rung = "agent-taro/19100";
+    private const string Branch = "agent-taro/19107";
     private const string PrUrl = "https://github.com/test/repo/pull/42";
 
     [Fact]

@@ -11,8 +11,8 @@ import { attempt, budget } from "./detailFixtures";
 const chain: TicketAttempt[] = [
   attempt({ number: 1, runId: "r-1" }),
   attempt({ number: 2, runId: "r-2", cause: { channel: "ticket_comment", actor: "m.reviewer" } }),
-  attempt({ number: 3, runId: "r-3", cause: { channel: "series", actor: "agent-smith" } }),
-  attempt({ number: 4, runId: "r-4", cause: { channel: "series", actor: "agent-smith" } }),
+  attempt({ number: 3, runId: "r-3", cause: { channel: "series", actor: "agent-taro" } }),
+  attempt({ number: 4, runId: "r-4", cause: { channel: "series", actor: "agent-taro" } }),
 ];
 
 function show(over: Partial<TicketSeriesBudget> = {}, onDefaults = vi.fn()) {

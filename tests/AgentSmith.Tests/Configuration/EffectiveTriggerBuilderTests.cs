@@ -18,7 +18,7 @@ public class EffectiveTriggerBuilderTests
         TriggerStatuses = ["New", "Active"],
         DoneStatus = "Resolved",
         FailedStatus = "Resolved",
-        PipelineFromLabel = new Dictionary<string, string> { ["agent-smith:bug"] = "code" },
+        PipelineFromLabel = new Dictionary<string, string> { ["agent-taro:bug"] = "code" },
     };
 
     [Fact]
@@ -32,7 +32,7 @@ public class EffectiveTriggerBuilderTests
         trigger.TriggerStatuses.Should().BeEquivalentTo("New", "Active");
         trigger.DoneStatus.Should().Be("Resolved");
         trigger.FailedStatus.Should().Be("Resolved");
-        trigger.PipelineFromLabel.Should().ContainKey("agent-smith:bug");
+        trigger.PipelineFromLabel.Should().ContainKey("agent-taro:bug");
     }
 
     // 2026-10-29-6bd3a: the fields a per-project trigger block used to carry come from the tracker.
@@ -40,14 +40,14 @@ public class EffectiveTriggerBuilderTests
     public void Apply_TheTrackersTriggerFields_ReachTheEffectiveTrigger()
     {
         var tracker = AdoTracker();
-        tracker.CommentKeyword = "@agent-smith";
+        tracker.CommentKeyword = "@agent-taro";
         tracker.PrTriggerLabel = "please-review";
         tracker.InProgressStatus = "Active";
         var project = new RawProjectEntry { Tracker = "t", Resolution = new() { ["tag"] = "checkout" } };
 
         _builder.Apply("p", project, tracker);
 
-        project.AzuredevopsTrigger!.CommentKeyword.Should().Be("@agent-smith");
+        project.AzuredevopsTrigger!.CommentKeyword.Should().Be("@agent-taro");
         project.AzuredevopsTrigger.PrTriggerLabel.Should().Be("please-review");
         project.AzuredevopsTrigger.InProgressStatus.Should().Be("Active");
     }
@@ -60,8 +60,8 @@ public class EffectiveTriggerBuilderTests
 
         _builder.Apply("p", project, tracker);
 
-        project.JiraTrigger!.AssigneeName.Should().Be("Agent Smith",
-            "a project that never had a block always started on an issue assigned to Agent Smith");
+        project.JiraTrigger!.AssigneeName.Should().Be("Agent Taro",
+            "a project that never had a block always started on an issue assigned to Agent Taro");
         project.JiraTrigger.Secret.Should().BeNull();
     }
 

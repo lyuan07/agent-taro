@@ -67,14 +67,14 @@ public sealed class JiraDiscoveryJqlBuilderTests
             [new DiscoveryBranch(["To Do"], new DiscoveryCriterion(ResolutionStrategy.Tag, "alpha-tag"))],
             [])
         {
-            TriggerLabels = ["agent-smith:bug", "agent-smith:feature"],
+            TriggerLabels = ["agent-taro:bug", "agent-taro:feature"],
         };
 
         var jql = Builder.BuildJql(query);
 
         jql.Should().Be(
             "((status IN (\"To Do\") AND labels = \"alpha-tag\")) "
-            + "AND labels IN (\"agent-smith:bug\", \"agent-smith:feature\")");
+            + "AND labels IN (\"agent-taro:bug\", \"agent-taro:feature\")");
     }
 
     [Fact]

@@ -25,16 +25,16 @@ describe("TrackerText", () => {
   });
 
   it("TrackerText_HtmlBody_RendersHeadingListAndLinkWithoutTagSource", () => {
-    render(<TrackerText format="html" text={'<h2 id="done">Agent Smith - Completed</h2><ul><li><a href="https://example.com/pr/1">PR 1</a></li></ul>'} />);
+    render(<TrackerText format="html" text={'<h2 id="done">Agent Taro - Completed</h2><ul><li><a href="https://example.com/pr/1">PR 1</a></li></ul>'} />);
 
-    expect(screen.getByRole("heading", { level: 2 }).textContent).toBe("Agent Smith - Completed");
+    expect(screen.getByRole("heading", { level: 2 }).textContent).toBe("Agent Taro - Completed");
     expect(screen.getByRole("list")).toBeTruthy();
     expect(screen.getByRole("link", { name: "PR 1" }).getAttribute("href")).toBe("https://example.com/pr/1");
     expect(body().textContent).not.toContain("<");
   });
 
   it("TrackerText_MarkdownWithInlineHtml_RendersBoldAndALineBreak", () => {
-    render(<TrackerText format="markdown" text={"<b>Agent Smith — Failed</b><br/><b>Error:</b> boom"} />);
+    render(<TrackerText format="markdown" text={"<b>Agent Taro — Failed</b><br/><b>Error:</b> boom"} />);
 
     expect(body().querySelectorAll("b, strong")).toHaveLength(2);
     expect(body().querySelector("br")).not.toBeNull();

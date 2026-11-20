@@ -72,12 +72,12 @@ public sealed class PipelineResolverTests
             DefaultPipeline = "default-pipeline",
             PipelineFromLabel = new()
             {
-                ["agent-smith:pending"] = "trapped-pipeline",
+                ["agent-taro:pending"] = "trapped-pipeline",
                 ["bug"] = "code"
             }
         };
 
-        var pipeline = new PipelineResolver().Resolve(trigger, ["agent-smith:pending"]);
+        var pipeline = new PipelineResolver().Resolve(trigger, ["agent-taro:pending"]);
 
         pipeline.Should().BeNull();
     }
@@ -123,7 +123,7 @@ public sealed class PipelineResolverTests
     [Fact]
     public void Resolve_OperatorAgentSmithPrefixedLabel_PassesThroughFilter()
     {
-        // p0133 follow-up: operator-defined labels that share the agent-smith:
+        // p0133 follow-up: operator-defined labels that share the agent-taro:
         // prefix (init / bug / feature / scan etc.) must survive the lifecycle
         // filter — only the 5 closed-set status labels get stripped.
         var trigger = new WebhookTriggerConfig
@@ -131,12 +131,12 @@ public sealed class PipelineResolverTests
             DefaultPipeline = "code",
             PipelineFromLabel = new()
             {
-                ["agent-smith:init"] = "init-project",
-                ["agent-smith:bug"] = "code"
+                ["agent-taro:init"] = "init-project",
+                ["agent-taro:bug"] = "code"
             }
         };
 
-        var pipeline = new PipelineResolver().Resolve(trigger, ["agent-smith:init"]);
+        var pipeline = new PipelineResolver().Resolve(trigger, ["agent-taro:init"]);
 
         pipeline.Should().Be("init-project");
     }
@@ -144,20 +144,20 @@ public sealed class PipelineResolverTests
     [Fact]
     public void Resolve_LifecycleStatusAndOperatorLabel_OnlyOperatorMatchesAfterFilter()
     {
-        // Mixed input — lifecycle status labels (agent-smith:enqueued etc.) get
+        // Mixed input — lifecycle status labels (agent-taro:enqueued etc.) get
         // filtered out, operator-defined ones pass through.
         var trigger = new WebhookTriggerConfig
         {
             DefaultPipeline = "code",
             PipelineFromLabel = new()
             {
-                ["agent-smith:init"] = "init-project"
+                ["agent-taro:init"] = "init-project"
             }
         };
 
         var pipeline = new PipelineResolver().Resolve(
             trigger,
-            ["agent-smith:enqueued", "agent-smith:init"]);
+            ["agent-taro:enqueued", "agent-taro:init"]);
 
         pipeline.Should().Be("init-project");
     }

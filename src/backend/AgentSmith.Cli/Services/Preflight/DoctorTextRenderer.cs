@@ -13,7 +13,7 @@ internal static class DoctorTextRenderer
     public static string Render(PreflightReport report)
     {
         var builder = new StringBuilder();
-        builder.AppendLine("agent-smith doctor — active preflight checks");
+        builder.AppendLine("Agent Taro doctor — active preflight checks");
         builder.AppendLine();
         foreach (var outcome in report.Outcomes)
             AppendOutcome(builder, outcome);

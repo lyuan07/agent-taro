@@ -97,7 +97,7 @@ public sealed class TriggerModeTests
             modeGate: Gate(Config(Project("p", polls: true))));
         const string comment = """
             { "action": "created", "issue": { "number": 4, "pull_request": { "url": "x" } },
-              "comment": { "body": "/agent-smith review this", "user": { "login": "alice" }, "author_association": "MEMBER" },
+              "comment": { "body": "/agent-taro review this", "user": { "login": "alice" }, "author_association": "MEMBER" },
               "repository": { "full_name": "o/r", "html_url": "https://github.com/o/r" } }
             """;
 

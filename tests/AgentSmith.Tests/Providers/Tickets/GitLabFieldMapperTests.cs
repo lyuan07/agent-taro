@@ -22,7 +22,7 @@ public sealed class GitLabFieldMapperTests
         var element = Parse(
             """
             { "title": "T", "description": "D", "state": "opened",
-              "labels": ["bug", "agent-smith:pending"] }
+              "labels": ["bug", "agent-taro:pending"] }
             """);
 
         var ticket = Sut.Map(new TicketId("42"), element);
@@ -31,7 +31,7 @@ public sealed class GitLabFieldMapperTests
         ticket.Description.Should().Be("D");
         ticket.Status.Should().Be("opened");
         ticket.Source.Should().Be("GitLab");
-        ticket.Labels.Should().BeEquivalentTo(["bug", "agent-smith:pending"]);
+        ticket.Labels.Should().BeEquivalentTo(["bug", "agent-taro:pending"]);
     }
 
     [Fact]

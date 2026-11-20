@@ -52,7 +52,7 @@ public sealed class UnverifiedWorkReverter(
             return false;
         if (!targets.IsSecondary(pipeline, sandboxKey) || !await gitOps.HasStagedChangesAsync(sandbox, cancellationToken))
             return true;
-        return await RunAsync(sandbox, ["commit", "--no-verify", "-q", "-m", "agent-smith: unverified work reverted"],
+        return await RunAsync(sandbox, ["commit", "--no-verify", "-q", "-m", "agent-taro: unverified work reverted"],
             cancellationToken) is not null;
     }
 

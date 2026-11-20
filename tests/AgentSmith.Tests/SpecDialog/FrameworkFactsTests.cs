@@ -26,7 +26,7 @@ public sealed class FrameworkFactsTests
         // Not a convention to apply, but THE string the namer produces for this ticket — so the
         // prompt cannot drift from the code, because it is the code.
         rendered.Should().Contain(TicketBranchNamer.Compose(new TicketId("19400")).Value);
-        rendered.Should().Contain("agent-smith/19400");
+        rendered.Should().Contain("agent-taro/19400");
     }
 
     [Fact]
@@ -35,7 +35,7 @@ public sealed class FrameworkFactsTests
         // The labels became configurable per tracker, so an installation that renamed them had a
         // model reasoning about words nobody there uses.
         var rendered = FrameworkFactsSection.Render(Pipeline(
-            new FrameworkFacts("agent-smith/19400", "wartet", "in arbeit", "spezifiziert")));
+            new FrameworkFacts("agent-taro/19400", "wartet", "in arbeit", "spezifiziert")));
 
         rendered.Should().Contain("wartet").And.Contain("in arbeit").And.Contain("spezifiziert");
     }
@@ -60,7 +60,7 @@ public sealed class FrameworkFactsTests
 
     private static FrameworkFacts Facts() => new(
         TicketBranchNamer.Compose(new TicketId("19400")).Value,
-        "agent-smith:enqueued", "agent-smith:in-progress", "agent-smith:approved-set");
+        "agent-taro:enqueued", "agent-taro:in-progress", "agent-taro:approved-set");
 
     private static PipelineContext Pipeline(FrameworkFacts facts)
     {

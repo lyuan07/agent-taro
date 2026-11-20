@@ -6,10 +6,8 @@ using Microsoft.Extensions.Options;
 namespace AgentSmith.Tests.Sandbox;
 
 /// <summary>
-/// 2026-08-25-0d01: two independently declarable versions that must match ARE the
-/// configuration bug — the field was mandatory, its own error text told the operator to
-/// pick a tag "matching the agent-smith release in use", and nothing enforced that. So the
-/// version is derived, and the override survives as the only way to get a difference.
+/// Agent Taro uses one sandbox version for every project. The installation can pin that
+/// version or derive it from a published server; projects cannot diverge.
 /// </summary>
 public sealed class AgentVersionResolverTests
 {
@@ -34,12 +32,29 @@ public sealed class AgentVersionResolverTests
     }
 
     [Fact]
-    public void AgentVersion_PinnedPerProject_WinsOverTheGlobalPin()
+    public void AgentVersion_PinnedPerProject_IsRejectedEvenWhenAGlobalPinExists()
     {
-        var project = new ResolvedProject { Sandbox = new SandboxConfig { AgentVersion = "0.74.1" } };
+        var project = new ResolvedProject
+        {
+            Name = "future-project",
+            Sandbox = new SandboxConfig { AgentVersion = "0.74.1" }
+        };
 
-        Sut(declared: "0.121.0", serverVersion: "0.135.0").Resolve(project)
-            .Version.Should().Be("0.74.1");
+        var act = () => Sut(declared: "0.121.0", serverVersion: "0.135.0").Resolve(project);
+
+        act.Should().Throw<InvalidOperationException>()
+            .WithMessage("*future-project*one installation-wide sandbox version*");
+    }
+
+    [Fact]
+    public void AgentVersion_NewProjectsWithoutOverrides_UseTheInstallationPin()
+    {
+        var sut = Sut(declared: "0.187.0", serverVersion: null);
+        var projects = new[] { "agent-taro", "test-website", "future-project" }
+            .Select(name => new ResolvedProject { Name = name });
+
+        projects.Select(project => sut.Resolve(project).Version)
+            .Should().OnlyContain(version => version == "0.187.0");
     }
 
     [Fact]
@@ -63,7 +78,7 @@ public sealed class AgentVersionResolverTests
         var act = () => Sut(declared: "", serverVersion: null).Resolve(new ResolvedProject());
 
         act.Should().Throw<InvalidOperationException>()
-            .WithMessage("*sandbox.agent_version*");
+            .WithMessage("*deployment.version*");
     }
 
     private static AgentVersionResolver Sut(string declared, string? serverVersion)

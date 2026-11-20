@@ -10,7 +10,7 @@ namespace AgentSmith.Application.Services.Sandbox;
 /// </summary>
 public sealed class SandboxTreeSpread(SandboxTreeGit git)
 {
-    public const string CommitMessage = "agent-smith tree sync";
+    public const string CommitMessage = "Agent Taro tree sync";
 
     /// <summary>Levels every secondary of <paramref name="plan"/>; throws naming the sandbox that is not.</summary>
     public async Task SpreadAsync(Plan plan, CancellationToken ct)

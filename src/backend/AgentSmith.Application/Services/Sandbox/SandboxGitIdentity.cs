@@ -19,8 +19,8 @@ namespace AgentSmith.Application.Services.Sandbox;
 /// </summary>
 public sealed class SandboxGitIdentity(ILogger<SandboxGitIdentity> logger)
 {
-    public const string Name = "Agent Smith";
-    public const string Email = "agent-smith@noreply.local";
+    public const string Name = "Agent Taro";
+    public const string Email = "agent-taro@noreply.local";
     private const int TimeoutSeconds = 60;
 
     /// <summary>

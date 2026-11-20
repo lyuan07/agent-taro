@@ -51,7 +51,7 @@ public sealed class PrReworkAdmissionTests
 
     private PrRecordNudge Records() => Webhooks.PrRecordNudges.Of(Owner(_attempts.Object, Config()), _nudges.Object);
 
-    private static string Review(string state = "changes_requested", string reviewer = "alice", string headRef = "agent-smith/12",
+    private static string Review(string state = "changes_requested", string reviewer = "alice", string headRef = "agent-taro/12",
         string headRepo = "o/app", string repo = "app", string prAuthor = "bot") => $$"""
         { "action": "submitted",
           "review": { "state": "{{state}}", "user": { "login": "{{reviewer}}" }, "author_association": "MEMBER", "submitted_at": "2026-10-08T12:00:00Z" },
@@ -93,7 +93,7 @@ public sealed class PrReworkAdmissionTests
 
     [Fact]
     public async Task GitHubPrReview_InitBranch_NotHandled() =>
-        (await GitHub().HandleAsync(Review(headRef: "agent-smith/init"), NoHeaders)).Handled.Should().BeFalse();
+        (await GitHub().HandleAsync(Review(headRef: "agent-taro/init"), NoHeaders)).Handled.Should().BeFalse();
 
     [Fact]
     public async Task PrRework_PrefixSiblingRepo_DoesNotMatch()
@@ -105,13 +105,13 @@ public sealed class PrReworkAdmissionTests
 
     [Fact]
     public async Task PrRework_NoRunForTicket_NotHandled() =>
-        (await GitHub().HandleAsync(Review(headRef: "agent-smith/99"), NoHeaders)).Handled.Should().BeFalse();
+        (await GitHub().HandleAsync(Review(headRef: "agent-taro/99"), NoHeaders)).Handled.Should().BeFalse();
 
     // ---- Azure DevOps ----
 
     private static string Vote(int vote, string voter = "v-1") => $$"""
         { "eventType": "git.pullrequest.updated", "publisherId": "tfs",
-          "resource": { "pullRequestId": 9, "status": "active", "sourceRefName": "refs/heads/agent-smith/12",
+          "resource": { "pullRequestId": 9, "status": "active", "sourceRefName": "refs/heads/agent-taro/12",
             "createdBy": { "id": "creator" },
             "repository": { "id": "r-id", "name": "r", "remoteUrl": "https://org@dev.azure.com/org/proj/_git/r" },
             "reviewers": [ { "id": "{{voter}}", "vote": {{vote}} } ] } }

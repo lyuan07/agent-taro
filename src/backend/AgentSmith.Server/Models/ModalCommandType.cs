@@ -1,7 +1,7 @@
 namespace AgentSmith.Server.Models;
 
 /// <summary>
-/// The available command types in the Agent Smith Slack modal.
+/// The available command types in the Agent Taro Slack modal.
 /// </summary>
 public enum ModalCommandType
 {

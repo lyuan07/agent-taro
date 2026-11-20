@@ -30,7 +30,7 @@ public sealed class PrCommentReworkCommandTests
         return trust.Object;
     }
 
-    private static PrCommentCommand Command(string body, string? headRef = "agent-smith/42", bool sameRepository = true) =>
+    private static PrCommentCommand Command(string body, string? headRef = "agent-taro/42", bool sameRepository = true) =>
         new(body, new PrCommentAuthor("https://github.com/org/my-api", "org/my-api", "alice", "alice"),
             "org/my-api#42", "pr:org/my-api#42", "42")
         {
@@ -61,7 +61,7 @@ public sealed class PrCommentReworkCommandTests
         var trust = new Mock<IPrCommentAuthorTrust>();
 
         var result = await _fixture.Admission().AdmitAsync(
-            Command("<!-- agentsmith:handback -->\n/agent-smith"), trust.Object, CancellationToken.None);
+            Command("<!-- agentsmith:handback -->\n/agent-taro"), trust.Object, CancellationToken.None);
 
         result.Handled.Should().BeFalse();
         _fixture.Nudged.Should().BeEmpty();
@@ -71,7 +71,7 @@ public sealed class PrCommentReworkCommandTests
     [Fact]
     public async Task PrCommentCommandAdmission_BareCommandElsewhere_IsNotHandled()
     {
-        var result = await _fixture.Admission().AdmitAsync(Command("/agent-smith", headRef: "feature/x"), Trusted(), CancellationToken.None);
+        var result = await _fixture.Admission().AdmitAsync(Command("/agent-taro", headRef: "feature/x"), Trusted(), CancellationToken.None);
 
         result.Handled.Should().BeFalse();
         _fixture.VerifyModelNeverAsked();
@@ -81,7 +81,7 @@ public sealed class PrCommentReworkCommandTests
     [Fact]
     public async Task PrCommentCommandAdmission_ForkedTicketBranch_IsResolvedByTheModel()
     {
-        await _fixture.Admission().AdmitAsync(Command("/agent-smith review", sameRepository: false), Trusted(), CancellationToken.None);
+        await _fixture.Admission().AdmitAsync(Command("/agent-taro review", sameRepository: false), Trusted(), CancellationToken.None);
 
         _fixture.Nudged.Should().BeEmpty();
         _fixture.Launched.Should().ContainSingle();
@@ -92,7 +92,7 @@ public sealed class PrCommentReworkCommandTests
     {
         _fixture.TicketOwner = null;
 
-        (await _fixture.Admission().AdmitAsync(Command("/agent-smith"), Trusted(), CancellationToken.None)).Handled.Should().BeFalse();
+        (await _fixture.Admission().AdmitAsync(Command("/agent-taro"), Trusted(), CancellationToken.None)).Handled.Should().BeFalse();
         _fixture.Nudged.Should().BeEmpty();
     }
 
@@ -104,12 +104,12 @@ public sealed class PrCommentReworkCommandTests
         (await new GitLabMrCommentWebhookHandler(_fixture.Admission(), Trusted(),
             NullLogger<GitLabMrCommentWebhookHandler>.Instance).HandleAsync(GitLabNote, NoHeaders)).Handled.Should().BeTrue();
         (await GitHub().HandleAsync(GitHubReviewComment, NoHeaders)).Handled.Should().BeTrue();
-        _fixture.HeadRef = "agent-smith/42";
+        _fixture.HeadRef = "agent-taro/42";
         (await GitHub().HandleAsync(GitHubIssueComment, NoHeaders)).Handled.Should().BeTrue();
         (await Sweep().CommandAsync(new SweepTarget(new AgentSmithConfig(), new RepoConnection { Name = "my-api", Type = RepoType.GitHub },
                 new HashSet<string> { "test-project" }),
             new PrSweepComment("42", "1", DateTimeOffset.UnixEpoch, "/as", new PrCommentAuthor("u", "r", "alice", "alice")),
-            new OpenPullRequest("42", PrUrl, null, null, "agent-smith/42", null, [], DateTimeOffset.UnixEpoch, DateTimeOffset.UnixEpoch)
+            new OpenPullRequest("42", PrUrl, null, null, "agent-taro/42", null, [], DateTimeOffset.UnixEpoch, DateTimeOffset.UnixEpoch)
             {
                 SameRepository = true,
             }, CancellationToken.None)).Handled.Should().BeTrue();
@@ -151,8 +151,8 @@ public sealed class PrCommentReworkCommandTests
     private const string AzureComment = """
         { "eventType": "ms.vss-code.git-pullrequest-comment-event",
           "resource": {
-            "comment": { "content": "/agent-smith", "author": { "id": "a-1", "uniqueName": "alice@example.com" } },
-            "pullRequest": { "pullRequestId": 42, "sourceRefName": "refs/heads/agent-smith/42",
+            "comment": { "content": "/agent-taro", "author": { "id": "a-1", "uniqueName": "alice@example.com" } },
+            "pullRequest": { "pullRequestId": 42, "sourceRefName": "refs/heads/agent-taro/42",
               "repository": { "id": "r-1", "name": "my-api", "remoteUrl": "https://org@dev.azure.com/org/MyProject/_git/my-api",
                 "project": { "id": "p-1", "name": "MyProject" } } } } }
         """;
@@ -161,7 +161,7 @@ public sealed class PrCommentReworkCommandTests
         { "object_kind": "note", "user": { "id": 42, "username": "alice" },
           "project": { "id": 7, "path_with_namespace": "org/my-api", "web_url": "https://gitlab.example.com/org/my-api" },
           "object_attributes": { "id": 200, "note": "/agentsmith\nplease also rename the module", "noteable_type": "MergeRequest" },
-          "merge_request": { "iid": 42, "source_branch": "agent-smith/42", "source_project_id": 7, "target_project_id": 7,
+          "merge_request": { "iid": 42, "source_branch": "agent-taro/42", "source_project_id": 7, "target_project_id": 7,
             "url": "https://gitlab.example.com/org/my-api/-/merge_requests/42" } }
         """;
 
@@ -169,13 +169,13 @@ public sealed class PrCommentReworkCommandTests
         { "action": "created",
           "comment": { "id": 101, "body": "/as", "user": { "login": "alice" }, "author_association": "MEMBER" },
           "pull_request": { "number": 42, "html_url": "https://github.com/org/my-api/pull/42",
-            "head": { "ref": "agent-smith/42", "repo": { "full_name": "org/my-api" } } },
+            "head": { "ref": "agent-taro/42", "repo": { "full_name": "org/my-api" } } },
           "repository": { "full_name": "org/my-api", "html_url": "https://github.com/org/my-api" } }
         """;
 
     private const string GitHubIssueComment = """
         { "action": "created",
-          "comment": { "id": 100, "body": "/agent-smith", "user": { "login": "alice" }, "author_association": "MEMBER" },
+          "comment": { "id": 100, "body": "/agent-taro", "user": { "login": "alice" }, "author_association": "MEMBER" },
           "issue": { "number": 42, "pull_request": { "url": "x" } },
           "repository": { "full_name": "org/my-api", "html_url": "https://github.com/org/my-api" } }
         """;

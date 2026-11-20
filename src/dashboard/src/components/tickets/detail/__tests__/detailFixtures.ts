@@ -86,7 +86,7 @@ export function detail(attempts: TicketAttempt[], over: Partial<TicketDetail> = 
   const newest = attempts[attempts.length - 1];
   return {
     summary: ticket({ newestRunId: newest?.runId ?? "r-1", attemptCount: attempts.length, status: newest?.status ?? "success" }),
-    branch: "agent-smith/GH-101", attempts, otherRuns: [],
+    branch: "agent-taro/GH-101", attempts, otherRuns: [],
     ...over,
   };
 }

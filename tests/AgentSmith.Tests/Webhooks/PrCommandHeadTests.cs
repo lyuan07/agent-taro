@@ -29,11 +29,11 @@ public sealed class PrCommandHeadTests
     public async Task CompleteAsync_Command_CarriesTheHostsHead()
     {
         _provider.As<IPullRequestHeadReader>().Setup(r => r.HeadAsync("42", It.IsAny<CancellationToken>()))
-            .ReturnsAsync(new PullRequestHead("agent-smith/42", true, "https://github.com/org/my-api/pull/42"));
+            .ReturnsAsync(new PullRequestHead("agent-taro/42", true, "https://github.com/org/my-api/pull/42"));
 
-        var command = await Head().CompleteAsync(Command("/agent-smith"), CancellationToken.None);
+        var command = await Head().CompleteAsync(Command("/agent-taro"), CancellationToken.None);
 
-        command!.HeadRef.Should().Be("agent-smith/42");
+        command!.HeadRef.Should().Be("agent-taro/42");
         command.SameRepository.Should().BeTrue();
         command.PrUrl.Should().Be("https://github.com/org/my-api/pull/42");
     }
@@ -53,6 +53,6 @@ public sealed class PrCommandHeadTests
         _provider.As<IPullRequestHeadReader>().Setup(r => r.HeadAsync("42", It.IsAny<CancellationToken>()))
             .ThrowsAsync(new HttpRequestException("down"));
 
-        (await Head().CompleteAsync(Command("/agent-smith"), CancellationToken.None)).Should().BeNull();
+        (await Head().CompleteAsync(Command("/agent-taro"), CancellationToken.None)).Should().BeNull();
     }
 }

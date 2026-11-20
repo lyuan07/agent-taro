@@ -91,7 +91,7 @@ public sealed class PrCommentRecordNudgeTests : IDisposable
     [Fact]
     public async Task PrComment_TrustedCommand_StillNudgesPullRequestOrigin()
     {
-        (await GitHub().HandleAsync(GitHubReviewComment.Replace("looks good", "/agent-smith"), NoHeaders)).Handled.Should().BeTrue();
+        (await GitHub().HandleAsync(GitHubReviewComment.Replace("looks good", "/agent-taro"), NoHeaders)).Handled.Should().BeTrue();
 
         _fixture.Nudged.Select(n => n.Origin).Should().Equal(ReworkNudgeOrigin.Refresh, ReworkNudgeOrigin.PullRequest);
         _fixture.Acts().Single().Channel.Should().Be(ReworkChannel.PullRequest);
@@ -106,7 +106,7 @@ public sealed class PrCommentRecordNudgeTests : IDisposable
         await sweep.CommandAsync(new SweepTarget(new AgentSmithConfig(), new RepoConnection { Name = "my-api", Type = RepoType.GitHub },
                 new HashSet<string> { "test-project" }),
             new PrSweepComment("42", "1", DateTimeOffset.UnixEpoch, "looks good", new PrCommentAuthor("u", "r", "alice", "alice")),
-            new OpenPullRequest("42", PrUrl, null, null, "agent-smith/42", null, [], DateTimeOffset.UnixEpoch, DateTimeOffset.UnixEpoch)
+            new OpenPullRequest("42", PrUrl, null, null, "agent-taro/42", null, [], DateTimeOffset.UnixEpoch, DateTimeOffset.UnixEpoch)
             {
                 SameRepository = true,
             }, CancellationToken.None);
@@ -119,7 +119,7 @@ public sealed class PrCommentRecordNudgeTests : IDisposable
         { "eventType": "ms.vss-code.git-pullrequest-comment-event",
           "resource": {
             "comment": { "content": "looks good", "author": { "id": "a-1", "uniqueName": "alice@example.com" } },
-            "pullRequest": { "pullRequestId": 42, "sourceRefName": "refs/heads/agent-smith/42",
+            "pullRequest": { "pullRequestId": 42, "sourceRefName": "refs/heads/agent-taro/42",
               "repository": { "id": "r-1", "name": "my-api", "remoteUrl": "https://org@dev.azure.com/org/MyProject/_git/my-api",
                 "project": { "id": "p-1", "name": "MyProject" } } } } }
         """;
@@ -128,7 +128,7 @@ public sealed class PrCommentRecordNudgeTests : IDisposable
         { "object_kind": "note", "user": { "id": 42, "username": "alice" },
           "project": { "id": 7, "path_with_namespace": "org/my-api", "web_url": "https://gitlab.example.com/org/my-api" },
           "object_attributes": { "id": 200, "note": "looks good", "noteable_type": "MergeRequest" },
-          "merge_request": { "iid": 42, "source_branch": "agent-smith/42", "source_project_id": 7, "target_project_id": 7,
+          "merge_request": { "iid": 42, "source_branch": "agent-taro/42", "source_project_id": 7, "target_project_id": 7,
             "url": "https://gitlab.example.com/org/my-api/-/merge_requests/42" } }
         """;
 
@@ -136,7 +136,7 @@ public sealed class PrCommentRecordNudgeTests : IDisposable
         { "action": "created",
           "comment": { "id": 101, "body": "looks good", "path": "src/a.cs", "line": 3, "user": { "login": "alice" }, "author_association": "MEMBER" },
           "pull_request": { "number": 42, "html_url": "https://github.com/org/my-api/pull/42",
-            "head": { "ref": "agent-smith/42", "repo": { "full_name": "org/my-api" } } },
+            "head": { "ref": "agent-taro/42", "repo": { "full_name": "org/my-api" } } },
           "repository": { "full_name": "org/my-api", "html_url": "https://github.com/org/my-api" } }
         """;
 

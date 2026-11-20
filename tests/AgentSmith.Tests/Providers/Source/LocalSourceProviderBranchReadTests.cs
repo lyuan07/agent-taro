@@ -14,7 +14,7 @@ namespace AgentSmith.Tests.Providers.Source;
 [Collection(ExternalProcessCollection.Name)]
 public sealed class LocalSourceProviderBranchReadTests : IDisposable
 {
-    private const string Ticket = "agent-smith/4711";
+    private const string Ticket = "agent-taro/4711";
     private const string ContextYaml = ".agentsmith/contexts/default/context.yaml";
 
     private readonly string _repoPath = Path.Combine(Path.GetTempPath(), $"agentsmith-6bfaa-{Guid.NewGuid():N}");
@@ -57,7 +57,7 @@ public sealed class LocalSourceProviderBranchReadTests : IDisposable
     {
         var sut = new LocalSourceProvider(_repoPath, "main");
 
-        (await sut.BranchExistsAsync(new BranchName("agent-smith/none"), CancellationToken.None)).Should().BeFalse();
+        (await sut.BranchExistsAsync(new BranchName("agent-taro/none"), CancellationToken.None)).Should().BeFalse();
         (await sut.ListDirectoryAsync(".agentsmith/contexts", new BranchName("main"), CancellationToken.None))
             .Should().BeEmpty();
         (await sut.TryReadFileAsync(ContextYaml, new BranchName("main"), CancellationToken.None)).Should().BeNull();

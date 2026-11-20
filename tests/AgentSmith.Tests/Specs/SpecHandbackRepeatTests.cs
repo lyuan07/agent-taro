@@ -141,7 +141,7 @@ public sealed class SpecHandbackRepeatTests
         pipeline.Set<IReadOnlyDictionary<string, ISandbox>>(
             ContextKeys.Sandboxes, new Dictionary<string, ISandbox> { ["primary"] = sandbox });
         pipeline.Set(ContextKeys.Repository,
-            new Repository(new BranchName("agent-smith/1"), "https://example.test/repo.git"));
+            new Repository(new BranchName("agent-taro/1"), "https://example.test/repo.git"));
         pipeline.Set(ContextKeys.TicketComments, thread);
         return pipeline;
     }

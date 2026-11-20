@@ -27,15 +27,17 @@ public sealed class AgentImageResolverTests
     }
 
     [Fact]
-    public void Resolve_PerProjectVersionOverride_WinsOverGlobal()
+    public void Resolve_PerProjectVersionOverride_IsRejected()
     {
         var project = new ResolvedProject
         {
             Sandbox = new SandboxConfig { AgentVersion = "0.49.0-beta" }
         };
 
-        Sut("holgerleichsenring", "0.48.0").Resolve(project)
-            .Should().Be("holgerleichsenring/agent-smith-sandbox-agent:0.49.0-beta");
+        var act = () => Sut("holgerleichsenring", "0.48.0").Resolve(project);
+
+        act.Should().Throw<InvalidOperationException>()
+            .WithMessage("*one installation-wide sandbox version*");
     }
 
     [Fact]
@@ -44,7 +46,7 @@ public sealed class AgentImageResolverTests
         var act = () => Sut("holgerleichsenring", "", serverVersion: null).Resolve(new ResolvedProject());
 
         act.Should().Throw<InvalidOperationException>()
-            .WithMessage("*sandbox.agent_version*");
+            .WithMessage("*deployment.version*");
     }
 
     [Fact]
