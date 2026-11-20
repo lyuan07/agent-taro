@@ -47,11 +47,14 @@ export function DialogWorking({
   readings,
   activity,
   since,
+  onStop,
 }: {
   readings: SpecDialogReadingPush[];
   activity: SpecDialogActivityPush[];
   /** The moment on this browser's clock to count up from; null while nothing measured one. */
   since: number | null;
+  /** Cancels the paid design turn; shown only while this working row exists. */
+  onStop?: () => void;
 }) {
   const opening = readings.filter(
     (reading) => reading.state === "opening" || reading.state === "reopening",
@@ -79,6 +82,17 @@ export function DialogWorking({
           <span data-testid="dialog-working-pulse" className="font-mono dsh-mono text-mute">
             {since !== null && <DialogElapsed since={since} />}
           </span>
+          {onStop && (
+            <button
+              type="button"
+              data-testid="dialog-stop"
+              onClick={onStop}
+              className="ml-auto rounded border px-2.5 py-1 font-semibold dsh-mono"
+              style={{ borderColor: "var(--bad)", background: "var(--panel)", color: "var(--bad)" }}
+            >
+              Stop
+            </button>
+          )}
         </span>
         {readings.length > 0 && (
           <ul data-testid="dialog-readings" className="flex flex-col gap-0.5 font-mono dsh-mono">

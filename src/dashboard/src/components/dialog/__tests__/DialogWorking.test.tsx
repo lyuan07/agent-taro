@@ -1,5 +1,5 @@
-import { render, screen, within } from "@testing-library/react";
-import { describe, expect, it } from "vitest";
+import { fireEvent, render, screen, within } from "@testing-library/react";
+import { describe, expect, it, vi } from "vitest";
 import type { SpecDialogActivityPush, SpecDialogReadingPush } from "@/types/spec-dialog";
 import { DialogWorking } from "../DialogWorking";
 import { mergedSteps } from "../turnSteps";
@@ -27,6 +27,12 @@ function steps(from: number, to: number): SpecDialogActivityPush[] {
 }
 
 describe("DialogWorking", () => {
+  it("stops the active design turn", () => {
+    const stop = vi.fn();
+    render(<DialogWorking readings={[]} activity={[]} since={null} onStop={stop} />);
+    fireEvent.click(screen.getByTestId("dialog-stop"));
+    expect(stop).toHaveBeenCalledOnce();
+  });
   it("names a repository whose sandbox is reopening, under the opening header", () => {
     render(<DialogWorking readings={[reading("reopening")]} activity={[]} since={null} />);
 

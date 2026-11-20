@@ -42,6 +42,12 @@ export function WorkRailSection() {
         Work
       </div>
       <AppRailItem
+        label="New ticket"
+        href="/tickets/new"
+        icon="＋"
+        active={pathname === "/tickets/new"}
+      />
+      <AppRailItem
         label="Tickets"
         href={ticketBucketHref("all")}
         icon={ICON.all}

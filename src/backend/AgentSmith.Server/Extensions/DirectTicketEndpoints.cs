@@ -1,0 +1,72 @@
+using System.Security.Claims;
+using AgentSmith.Application.Services.Tickets;
+using AgentSmith.Contracts.Commands;
+using AgentSmith.Contracts.Models.Configuration;
+using AgentSmith.Contracts.Providers;
+using AgentSmith.Contracts.Services;
+using AgentSmith.Contracts.Tickets;
+using AgentSmith.Domain.Models;
+using AgentSmith.Server.Security;
+using AgentSmith.Server.Services.ChatLaunch;
+using AgentSmith.Server.Services.SpecDialog;
+
+namespace AgentSmith.Server.Extensions;
+
+/// <summary>Files known work and starts its code run without a design-conversation model call.</summary>
+internal static class DirectTicketEndpoints
+{
+    internal static WebApplication MapDirectTicketEndpoints(this WebApplication app)
+    {
+        app.MapGet("/api/direct-tickets/projects", ProjectsAsync)
+            .Needs(Permissions.DialogWrite, Permissions.RunsControl).InProject(ProjectFrom.AcrossProjects);
+        app.MapPost("/api/direct-tickets/{project}", CreateAndRunAsync)
+            .Needs(Permissions.DialogWrite, Permissions.RunsControl).InProject(ProjectFrom.Route("project"));
+        return app;
+    }
+
+    internal sealed record DirectTicketRequest(string Title, string? Description);
+    internal sealed record DirectTicketProject(string Name, IReadOnlyList<string> Repos);
+    internal sealed record DirectTicketResponse(
+        string Project, string TicketId, string Title, string? TicketUrl,
+        string? RunId, string State, string? Note);
+
+    private static IResult ProjectsAsync(
+        ClaimsPrincipal user, SpecDialogProjectCatalog catalog, CallerProjectScope scopes)
+    {
+        var dialogs = scopes.For(user, Permissions.DialogWrite);
+        var runs = scopes.For(user, Permissions.RunsControl);
+        return Results.Ok(catalog.All()
+            .Where(project => dialogs.Admits(project.Name) && runs.Admits(project.Name))
+            .Select(project => new DirectTicketProject(project.Name, project.Repos))
+            .ToList());
+    }
+
+    internal static async Task<IResult> CreateAndRunAsync(
+        string project, DirectTicketRequest? request,
+        IConfigurationLoader configLoader, ServerContext serverContext,
+        ITicketProviderFactory ticketFactory, TicketKindResolver kinds,
+        ChatTicketRunLauncher launcher, CancellationToken cancellationToken)
+    {
+        var title = request?.Title.Trim() ?? string.Empty;
+        var description = request?.Description?.Trim() ?? string.Empty;
+        if (title.Length == 0)
+            return Results.Text("Give the ticket a title.", "text/plain", statusCode: StatusCodes.Status400BadRequest);
+
+        var decodedProject = TicketQueryEndpoints.Decoded(project);
+        var config = configLoader.LoadConfig(serverContext.ConfigPath);
+        if (!config.Projects.TryGetValue(decodedProject, out var resolved))
+            return Results.Text($"Project '{decodedProject}' is not configured.", "text/plain", statusCode: StatusCodes.Status404NotFound);
+
+        var provider = ticketFactory.Create(resolved.Tracker);
+        var created = await provider.CreateAsync(
+            TicketTitle.Fit(title), description.Length == 0 ? title : description,
+            labels: [], kinds.For(resolved, TicketFilingRole.Chat), cancellationToken);
+
+        var launch = await launcher.LaunchAsync(
+            resolved.Name, created.Id.Value, PipelinePresets.CodeName, cancellationToken);
+        var state = launch.RunId is null ? "created" : launch.WaitReason is null ? "running" : "queued";
+        var note = launch.RunId is null ? launch.Refusal : launch.WaitReason;
+        return Results.Ok(new DirectTicketResponse(
+            resolved.Name, created.Id.Value, title, created.WebUrl, launch.RunId, state, note));
+    }
+}

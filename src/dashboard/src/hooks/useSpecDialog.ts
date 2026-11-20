@@ -5,6 +5,7 @@ import { HubConnectionState } from "@microsoft/signalr";
 import { HUB_URL } from "@/hooks/useJobsHub";
 import { getJobsHubClient } from "@/lib/JobsHubClient";
 import {
+  cancelSpecDialogTurn,
   deleteSpecDialogConversation,
   fetchSpecDialog,
   fetchSpecDialogConversations,
@@ -139,6 +140,8 @@ export interface SpecDialogState {
     ticketId?: string,
     proposalId?: string,
   ) => Promise<void>;
+  /** Immediately stop the design turn currently spending compute for this conversation. */
+  stop: () => Promise<void>;
   /** 2026-10-08-e8b9h: reads the view again and RESEEDS the transcript from it — what a change
    *  the page did not say itself (an upload removed) needs to show. */
   refresh: () => Promise<void>;
@@ -726,11 +729,22 @@ export function useSpecDialog(source: DialogIdSource = HELD_DIALOG_ID): SpecDial
     [view, switchTo],
   );
 
+  const stop = useCallback(async () => {
+    if (!dialogId || !working.current) return;
+    try {
+      await cancelSpecDialogTurn(dialogId);
+      endWait();
+      await load(dialogId);
+    } catch (thrown) {
+      setFailure(asError(thrown));
+    }
+  }, [dialogId, endWait, load]);
+
   working.current = awaiting || computing;
   return {
     dialogId, view, conversations, entries, question, proposal, awaitingProposal, filed, failure, uploadNote, awaiting,
     working: working.current, workingSince,
-    readings, activity, send, refresh, startNew, open, remove, attach, attachSite,
+    readings, activity, send, stop, refresh, startNew, open, remove, attach, attachSite,
   };
 }
 

@@ -38,19 +38,21 @@ public sealed class SpecDialogTurnRunner(
     DashboardReadingChannel reading,
     DashboardActivityChannel activity, SpecDialogTurnMaterial material, SpecDialogThreadStore threads,
     SpecDialogTurnEnding ending, SpecDialogProposalContinuity continuity, SpecDialogTurnRunLink runLink,
-    DesignTurnResourcesFactory turnResources, SpecDialogThreadWriteLink threadWrites, SpecDialogOperatorInbox inbox) : ISpecDialogTurnRunner
+    DesignTurnResourcesFactory turnResources, SpecDialogThreadWriteLink threadWrites, SpecDialogOperatorInbox inbox,
+    SpecDialogTurnCancellation cancellations) : ISpecDialogTurnRunner
 {
     /// <summary>2026-11-10-d854c: a turn that throws or is cancelled, before its pipeline starts or inside it, leaves a
     /// Notice turn with its run id (null when no run started); a thrown turn answers null, a cancelled one rethrows.</summary>
     public async Task<SpecDialogTurnResult?> RunTurnAsync(
         ConversationState state, TurnPoster poster, CancellationToken cancellationToken)
     {
+        using var cancellable = cancellations.Begin(state.JobId, cancellationToken);
         var slot = new SpecDialogReplySlot();
         try
         {
-            return await RunAsync(state, poster, slot, cancellationToken);
+            return await RunAsync(state, poster, slot, cancellable.Token);
         }
-        catch (OperationCanceledException) when (cancellationToken.IsCancellationRequested)
+        catch (OperationCanceledException) when (cancellable.Token.IsCancellationRequested)
         {
             await ending.CancelledAsync(state, slot.RunId);
             throw;

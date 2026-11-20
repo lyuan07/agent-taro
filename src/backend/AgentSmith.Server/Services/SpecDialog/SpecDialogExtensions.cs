@@ -24,7 +24,8 @@ internal static class SpecDialogExtensions
         services.AddSingleton<SpecDialogMessenger>();
         // Singletons: process-lifetime, in-memory coordination state (a running
         // turn is an in-process loop, so the guards live and die with it).
-        services.AddSingleton<SpecDialogTurnGate>().AddSingleton<SpecDialogOperatorInbox>(); // a1fa: beside the gate
+        services.AddSingleton<SpecDialogTurnGate>().AddSingleton<SpecDialogTurnCancellation>()
+            .AddSingleton<SpecDialogOperatorInbox>(); // a1fa: beside the gate
         services.AddSingleton<SpecDialogPendingQuestions>();
         services.AddTransient<SpecDialogQuestionPump>();
         // Scoped: the session manager rides the per-message DI scope's unit of

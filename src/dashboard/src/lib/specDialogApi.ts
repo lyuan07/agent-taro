@@ -24,6 +24,13 @@ export async function fetchSpecDialog(
   return getJson<SpecDialogView>(`/api/spec-dialog/${encodeURIComponent(dialogId)}`, signal);
 }
 
+/** Stop the design turn that is computing for this conversation. */
+export async function cancelSpecDialogTurn(dialogId: string): Promise<void> {
+  const path = `/api/spec-dialog/${encodeURIComponent(dialogId)}/cancel`;
+  const response = await apiFetch(path, { method: "POST" });
+  if (!response.ok && response.status !== 202) throw await refused(response, path);
+}
+
 /**
  * 2026-09-17-042ej: the work this conversation filed, as its runs now stand. A read of its
  * own, because the dialog view is refetched after every reply and run lookups there would be

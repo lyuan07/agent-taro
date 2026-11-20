@@ -437,6 +437,7 @@ export function SpecDialogSurface() {
                         readings={dialog.readings}
                         activity={dialog.activity}
                         since={dialog.workingSince}
+                        onStop={() => void dialog.stop()}
                       />
                     )}
                   </>

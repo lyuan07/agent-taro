@@ -42,6 +42,7 @@ internal static class ServerEndpointExtensions
         app.MapRunControlEndpoints(); // p0506: cancel / answer
         app.MapRetryEndpoints(); // 2026-10-13-9a59n: retry after an infrastructure end
         app.MapSpecDialogEndpoints(); // 2026-09-15-9033: the dashboard's spec-dialog channel
+        app.MapSpecDialogCancelEndpoints(); // Agent Taro: stop a paid design turn immediately
         app.MapSpecDialogViewEndpoints(); // 2026-09-15-cb3e: what is on the dialog page
         app.MapTicketConversationEndpoints(); // 8e51b: which conversation a ticket has
         app.MapSpecDialogDeletionEndpoints(); // 2026-09-18-7a05: a conversation the operator owns, gone
@@ -56,6 +57,7 @@ internal static class ServerEndpointExtensions
         app.MapTicketQueryEndpoints(); // 2026-10-13-9a59a: the ticket page read surface
         app.MapTicketApprovalPreviewEndpoints(); // 2026-10-13-9a59l: what approving would do
         app.MapTicketDeriveSpecsEndpoints(); // 2026-10-26-bdd0e: derive a ticket's specs without an attempt
+        app.MapDirectTicketEndpoints(); // Agent Taro: known work goes straight to a ticket and code run
         app.MapRunDeletionEndpoints(); // p0337: dashboard run cleanup (destructive, UI-API-gated)
         app.MapCriteriaMetEndpoints();
         app.MapDeliveryEndpoints(); // 2026-10-25-0099b: a period of ticket work
