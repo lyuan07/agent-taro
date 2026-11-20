@@ -13,8 +13,8 @@ using Microsoft.Extensions.Logging;
 
 namespace AgentSmith.Infrastructure.Services.Providers.Tickets;
 
-/// <summary>Atomic GitHub Issues lifecycle transitioner: reads the issue with its ETag and
-/// PATCHes the labels array with If-Match, so a 412 means another process wrote in between.</summary>
+/// <summary>GitHub Issues lifecycle transitioner. GitHub rejects conditional headers on
+/// issue PATCH requests, so the server-side claim lock remains the write guard.</summary>
 public sealed class GitHubTicketStatusTransitioner : ITicketStatusTransitioner
 {
     private readonly string _issues;
@@ -54,7 +54,7 @@ public sealed class GitHubTicketStatusTransitioner : ITicketStatusTransitioner
         _logger.LogInformation(
             "GitHub Transition #{Ticket}: {From} → {To}", ticketId.Value, from, to);
 
-        var (issue, etag) = await FetchIssueAsync(ticketId, cancellationToken);
+        var (issue, _) = await FetchIssueAsync(ticketId, cancellationToken);
         if (issue is null)
         {
             _logger.LogWarning("GitHub Transition #{Ticket}: ticket not found", ticketId.Value);
@@ -62,10 +62,10 @@ public sealed class GitHubTicketStatusTransitioner : ITicketStatusTransitioner
         }
 
         // p0262: lifecycle tags are pure markers — set `to` unconditionally, no `from`
-        // precondition. `from` is advisory; the If-Match ETag below still guards write
-        // atomicity, and run-level single-run is the lease's job (p0246b).
+        // precondition. `from` is advisory and run-level single-run is the lease's job
+        // (p0246b). GitHub's issue PATCH endpoint rejects If-Match on unsafe requests.
         var newLabels = BuildLabels(issue.Value, to);
-        var result = await PatchLabelsAsync(ticketId, newLabels, etag, cancellationToken);
+        var result = await PatchLabelsAsync(ticketId, newLabels, cancellationToken);
         _logger.LogInformation(
             "GitHub Transition #{Ticket}: {Outcome}", ticketId.Value, result.Outcome);
         return result;
@@ -84,7 +84,7 @@ public sealed class GitHubTicketStatusTransitioner : ITicketStatusTransitioner
     }
 
     private async Task<TransitionResult> PatchLabelsAsync(
-        TicketId ticketId, string[] labels, string? etag, CancellationToken ct)
+        TicketId ticketId, string[] labels, CancellationToken ct)
     {
         var url = $"{_issues}/{ticketId.Value}";
         var body = JsonSerializer.Serialize(new { labels });
@@ -92,9 +92,6 @@ public sealed class GitHubTicketStatusTransitioner : ITicketStatusTransitioner
         {
             Content = new StringContent(body, Encoding.UTF8, "application/json")
         };
-        if (!string.IsNullOrEmpty(etag))
-            req.Headers.TryAddWithoutValidation("If-Match", etag);
-
         var resp = await _http.SendAsync(req, ct);
         if (resp.StatusCode == HttpStatusCode.PreconditionFailed)
             return TransitionResult.PreconditionFailed("ETag mismatch");

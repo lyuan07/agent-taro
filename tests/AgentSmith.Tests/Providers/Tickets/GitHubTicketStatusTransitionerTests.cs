@@ -27,6 +27,8 @@ public sealed class GitHubTicketStatusTransitionerTests
             CancellationToken.None);
 
         result.IsSuccess.Should().BeTrue();
+        handler.LastPatchHadConditionalHeader.Should().BeFalse(
+            because: "GitHub rejects conditional headers on issue PATCH requests");
     }
 
     [Fact]
@@ -141,6 +143,7 @@ public sealed class GitHubTicketStatusTransitionerTests
     {
         private readonly Queue<HttpResponseMessage> _responses = new();
         public string? LastPatchBody { get; private set; }
+        public bool LastPatchHadConditionalHeader { get; private set; }
 
         public void Enqueue(HttpResponseMessage response) => _responses.Enqueue(response);
 
@@ -148,7 +151,10 @@ public sealed class GitHubTicketStatusTransitionerTests
             HttpRequestMessage request, CancellationToken cancellationToken)
         {
             if (request.Method == HttpMethod.Patch && request.Content is not null)
+            {
                 LastPatchBody = await request.Content.ReadAsStringAsync(cancellationToken);
+                LastPatchHadConditionalHeader = request.Headers.IfMatch.Count > 0;
+            }
             return _responses.Dequeue();
         }
     }

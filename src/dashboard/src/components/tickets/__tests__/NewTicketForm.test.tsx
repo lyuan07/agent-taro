@@ -5,16 +5,19 @@ import { NewTicketForm } from "../NewTicketForm";
 const push = vi.fn();
 const fetchProjects = vi.fn();
 const createTicket = vi.fn();
+const retryTicket = vi.fn();
 
 vi.mock("next/navigation", () => ({ useRouter: () => ({ push }) }));
 vi.mock("@/lib/directTicketsApi", () => ({
   fetchDirectTicketProjects: (...args: unknown[]) => fetchProjects(...args),
   createAndRunTicket: (...args: unknown[]) => createTicket(...args),
+  startDirectTicketRun: (...args: unknown[]) => retryTicket(...args),
 }));
 
 beforeEach(() => {
   push.mockReset();
   createTicket.mockReset();
+  retryTicket.mockReset();
   fetchProjects.mockReset().mockResolvedValue([
     { name: "agent-taro", repos: ["agent-taro"] },
     { name: "test-website", repos: ["test-website"] },
@@ -38,6 +41,31 @@ describe("NewTicketForm", () => {
     await waitFor(() => expect(createTicket).toHaveBeenCalledWith(
       "test-website", "Make it pink", "Use a blush background.",
     ));
-    expect(push).toHaveBeenCalledWith("/tickets/test-website/42");
+    expect(push).toHaveBeenCalledWith("/jobs/r-42");
+  });
+
+  it("keeps a created ticket visible and retries when its run could not start", async () => {
+    createTicket.mockResolvedValue({
+      project: "test-website", ticketId: "1", title: "Make it pink",
+      ticketUrl: "https://github.test/issues/1", runId: null, state: "created", note: "HTTP 400",
+    });
+    retryTicket.mockResolvedValue({
+      project: "test-website", ticketId: "1", title: "", ticketUrl: null,
+      runId: "r-1", state: "running", note: null,
+    });
+    render(<NewTicketForm />);
+
+    await screen.findByRole("button", { name: /test-website/i });
+    fireEvent.click(screen.getByRole("button", { name: /test-website/i }));
+    fireEvent.change(screen.getByLabelText("Ticket title"), { target: { value: "Make it pink" } });
+    fireEvent.click(screen.getByRole("button", { name: "Create ticket & run" }));
+
+    expect(await screen.findByText("Ticket #1 was created, but its coding run did not start.")).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "Open GitHub issue" })).toHaveAttribute("href", "https://github.test/issues/1");
+    expect(push).not.toHaveBeenCalled();
+
+    fireEvent.click(screen.getByRole("button", { name: "Try starting this ticket again" }));
+    await waitFor(() => expect(retryTicket).toHaveBeenCalledWith("test-website", "1"));
+    expect(push).toHaveBeenCalledWith("/jobs/r-1");
   });
 });

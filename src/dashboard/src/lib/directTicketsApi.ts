@@ -32,3 +32,16 @@ export function createAndRunTicket(
     signal,
   );
 }
+
+export function startDirectTicketRun(
+  project: string,
+  ticketId: string,
+  signal?: AbortSignal,
+): Promise<DirectTicketResult> {
+  return sendJson<DirectTicketResult>(
+    "POST",
+    `/api/direct-tickets/${encodeURIComponent(project)}/${encodeURIComponent(ticketId)}/run`,
+    {},
+    signal,
+  );
+}

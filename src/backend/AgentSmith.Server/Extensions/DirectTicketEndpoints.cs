@@ -21,6 +21,8 @@ internal static class DirectTicketEndpoints
             .Needs(Permissions.DialogWrite, Permissions.RunsControl).InProject(ProjectFrom.AcrossProjects);
         app.MapPost("/api/direct-tickets/{project}", CreateAndRunAsync)
             .Needs(Permissions.DialogWrite, Permissions.RunsControl).InProject(ProjectFrom.Route("project"));
+        app.MapPost("/api/direct-tickets/{project}/{ticketId}/run", RunExistingAsync)
+            .Needs(Permissions.RunsControl).InProject(ProjectFrom.Route("project"));
         return app;
     }
 
@@ -68,5 +70,27 @@ internal static class DirectTicketEndpoints
         var note = launch.RunId is null ? launch.Refusal : launch.WaitReason;
         return Results.Ok(new DirectTicketResponse(
             resolved.Name, created.Id.Value, title, created.WebUrl, launch.RunId, state, note));
+    }
+
+    internal static async Task<IResult> RunExistingAsync(
+        string project, string ticketId,
+        IConfigurationLoader configLoader, ServerContext serverContext,
+        ChatTicketRunLauncher launcher, CancellationToken cancellationToken)
+    {
+        var decodedProject = TicketQueryEndpoints.Decoded(project);
+        var decodedTicketId = TicketQueryEndpoints.Decoded(ticketId).TrimStart('#');
+        if (decodedTicketId.Length == 0)
+            return Results.Text("Give the ticket an id.", "text/plain", statusCode: StatusCodes.Status400BadRequest);
+
+        var config = configLoader.LoadConfig(serverContext.ConfigPath);
+        if (!config.Projects.TryGetValue(decodedProject, out var resolved))
+            return Results.Text($"Project '{decodedProject}' is not configured.", "text/plain", statusCode: StatusCodes.Status404NotFound);
+
+        var launch = await launcher.LaunchAsync(
+            resolved.Name, decodedTicketId, PipelinePresets.CodeName, cancellationToken);
+        var state = launch.RunId is null ? "created" : launch.WaitReason is null ? "running" : "queued";
+        var note = launch.RunId is null ? launch.Refusal : launch.WaitReason;
+        return Results.Ok(new DirectTicketResponse(
+            resolved.Name, decodedTicketId, string.Empty, null, launch.RunId, state, note));
     }
 }
