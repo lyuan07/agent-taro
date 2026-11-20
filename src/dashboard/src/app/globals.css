@@ -68,6 +68,10 @@
   }
   .mock-dialog .main,
   .mock-tickets .main {
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
     padding: 16px 12px 40px;
   }
 }
