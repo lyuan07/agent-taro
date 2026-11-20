@@ -196,7 +196,7 @@ export function NewTicketForm() {
   }
 
   return (
-    <form onSubmit={submit} className="mx-auto w-full min-w-0 max-w-3xl rounded-xl border border-stone-200 bg-white p-4 shadow-sm sm:p-6" data-testid="new-ticket-form">
+    <form onSubmit={submit} className="mx-auto box-border w-full min-w-0 max-w-3xl rounded-xl border border-stone-200 bg-white p-4 shadow-sm sm:p-6" data-testid="new-ticket-form">
       <section className="mb-5" aria-labelledby="project-heading">
         <div className="flex items-center justify-between gap-3">
           <div>
