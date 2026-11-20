@@ -23,7 +23,7 @@ export const CONVERSATION_FILTERS: ConversationFilter[] = [
 
 const AVATAR_CLASS: Record<string, string> = { person: "op", agent: "agent", system: "sys", reviewer: "rv" };
 
-const ROLE_NAMES: Record<string, string> = { person: "person", agent: "Agent Smith", system: "system", reviewer: "reviewer" };
+const ROLE_NAMES: Record<string, string> = { person: "person", agent: "Agent Taro", system: "system", reviewer: "reviewer" };
 
 export function avatarOf(entry: TicketConversationEntry): { className: string; text: string } {
   const className = AVATAR_CLASS[entry.role] ?? "sys";

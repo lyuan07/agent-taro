@@ -25,8 +25,8 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  title: "agent-smith",
-  description: "AI orchestration framework — self-hosted",
+  title: "Agent Taro",
+  description: "Private Leverage Lab execution engine",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

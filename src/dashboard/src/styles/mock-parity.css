@@ -1743,6 +1743,88 @@
   --primary-deep: var(--color-primary-deep);
 }
 
+/* Agent Taro intake: navigation is a compact control row, Scope is the project picker on
+   the left, and the conversation owns the remaining width. */
+[data-testid="dialog-layout"] {
+  grid-template-columns: minmax(240px, 300px) minmax(0, 1fr) !important;
+}
+[data-testid="dialog-controls"] {
+  grid-column: 1 / -1 !important;
+  order: 0;
+  overflow: visible !important;
+  border: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+[data-testid="dialog-controls"] > .d-head,
+[data-testid="dialog-controls"] [data-testid="dialog-conversations"] {
+  display: none !important;
+}
+[data-testid="dialog-controls"] > .d-body {
+  flex-direction: row !important;
+  align-items: center;
+  gap: 8px !important;
+  padding: 0 !important;
+}
+[data-testid="dialog-controls"] [data-testid="dialog-new"] {
+  display: none;
+  order: 2;
+  width: auto !important;
+}
+[data-testid="dialog-controls"]:has([aria-current="true"]) [data-testid="dialog-new"] {
+  display: inline-flex;
+}
+[data-testid="dialog-see-all"] {
+  display: inline-flex;
+  order: 1;
+  align-items: center;
+  padding: 7px 12px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: var(--panel);
+  box-shadow: var(--shadow);
+  font-size: 13px;
+  font-weight: 600;
+}
+[data-testid="dialog-pane"] {
+  order: 1;
+}
+[data-testid="dialog-controls"] + section {
+  order: 2;
+}
+.agent-taro-project-choice {
+  position: relative;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  cursor: pointer;
+  transition: border-color 120ms ease, background-color 120ms ease, box-shadow 120ms ease;
+}
+.agent-taro-project-choice::after {
+  display: inline-flex;
+  margin-top: 12px;
+  padding: 6px 10px;
+  border-radius: 8px;
+  background: var(--accent);
+  color: white;
+  content: "Choose this project →";
+  font-size: 12px;
+  font-weight: 700;
+}
+.agent-taro-project-choice:hover {
+  border-color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 5%, transparent);
+}
+.agent-taro-project-choice:focus-visible {
+  outline: 3px solid color-mix(in srgb, var(--accent) 30%, transparent);
+  outline-offset: 2px;
+}
+@container (max-width: 767px) {
+  [data-testid="dialog-layout"] {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+}
+
 /* a card's head bar and body. The studio's card head (.ec-top) carries no
    divider because a fields block draws the line under it; the bodies here are
    prose, so the line belongs to the head. */

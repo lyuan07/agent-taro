@@ -133,7 +133,13 @@ export function AppRail() {
     >
       <div className="brand">
         <div className="logo">a</div>
-        <div className="bn">agent-smith</div>
+        <Link
+          href="/spec-dialog"
+          className="bn text-inherit no-underline"
+          title="Work it out"
+        >
+          Agent Taro
+        </Link>
         <span
           data-testid="app-rail-connection"
           className={cn(

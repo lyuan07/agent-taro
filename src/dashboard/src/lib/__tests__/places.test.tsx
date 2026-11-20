@@ -119,10 +119,14 @@ describe("Places", () => {
       </EventStoreProvider>,
     );
     const rail = screen.getByTestId("app-rail");
-    const link = rail.querySelector('a[href="/spec-dialog"]');
+    const link = screen.getByTestId("app-rail-item-Work it out");
 
     expect(link).toHaveTextContent(placeForPath("/spec-dialog")!);
     expect(rail.textContent?.split("Work it out")).toHaveLength(2);
+    expect(screen.getByRole("link", { name: "Agent Taro" })).toHaveAttribute(
+      "href",
+      "/spec-dialog",
+    );
     view.unmount();
   });
 

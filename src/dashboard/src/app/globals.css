@@ -48,6 +48,30 @@
   overflow-y: auto;
 }
 
+/* Agent Taro's intake screen must remain usable on a phone. The app rail is desktop
+   navigation; hiding it below 700px leaves one full-width content column. */
+@media (max-width: 700px) {
+  body > div.grid {
+    grid-template-columns: minmax(0, 1fr) !important;
+    grid-template-rows: auto minmax(0, 1fr) !important;
+  }
+  [data-testid="app-header"] {
+    grid-column: 1 !important;
+  }
+  [data-testid="app-rail"] {
+    display: none !important;
+  }
+  .shell-main {
+    grid-column: 1 !important;
+    grid-row: 2 !important;
+    width: 100%;
+    min-width: 0;
+  }
+  .mock-dialog .main {
+    padding: 16px 12px 40px;
+  }
+}
+
 @layer base {
   html {
     background: var(--color-canvas);

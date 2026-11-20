@@ -30,7 +30,7 @@ export const TICKET_SECTIONS: Readonly<Record<TicketBucket, TicketSectionSpec>> 
   },
   "waiting-on-review": {
     title: "Waiting on review",
-    sub: "agent-smith is done; a person owns the next move",
+    sub: "Agent Taro is done; a person owns the next move",
     empty: "No pull request waits on a review.",
     count: (c) => c.waitingOnReview,
   },

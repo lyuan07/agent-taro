@@ -204,7 +204,7 @@ export function DialogMessage({
         {who === "user" ? "OP" : "AS"}
       </div>
       <div className="min-w-0">
-        <span className="sr-only">{who === "user" ? "You:" : "agent-smith:"}</span>
+        <span className="sr-only">{who === "user" ? "You:" : "Agent Taro:"}</span>
         {children}
       </div>
     </div>

@@ -22,13 +22,18 @@ export function DialogScopePanel({
   session,
   projects,
   starting,
+  onProjectSelected,
 }: {
   session: SpecDialogSession | null;
   projects: SpecDialogProject[];
   /** 2026-09-27-481bd: what the NEXT conversation is already settled on — the project it will be
    *  grounded in, and the ticket it starts from. Absent while nothing has been chosen. */
   starting?: { ticketId: string; title: string; kind?: string | null } | null;
+  /** When several projects are available, the Scope cards are the primary picker. */
+  onProjectSelected?: (project: string) => void;
 }) {
+  const selectable = session === null && projects.length > 1 && onProjectSelected !== undefined;
+
   return (
     <div data-testid="dialog-scope">
       {/* The Scope tab above names this pane; a heading repeating it was the same noise the
@@ -51,7 +56,7 @@ export function DialogScopePanel({
           <p className="ec-sub mb-2">
             {projects.length === 1
               ? "The conversation you are about to start will be grounded in:"
-              : "No conversation is open on this page yet. A new one can be grounded in:"}
+              : "Choose a project to start a new conversation:"}
           </p>
           {starting && (
             <div data-testid="dialog-scope-starting" className="mb-3">
@@ -68,7 +73,14 @@ export function DialogScopePanel({
               No project is configured, so there is nothing to design against yet.
             </p>
           ) : (
-            projects.map((project) => <Grounding key={project.name} project={project} />)
+            projects.map((project) => (
+              <Grounding
+                key={project.name}
+                project={project}
+                selectable={selectable}
+                onSelect={onProjectSelected}
+              />
+            ))
           )}
         </>
       )}
@@ -101,9 +113,33 @@ function BoundTicket({ ticket }: { ticket: SpecDialogSessionTicket }) {
   );
 }
 
-function Grounding({ project }: { project: SpecDialogProject }) {
+function Grounding({
+  project,
+  selectable = false,
+  onSelect,
+}: {
+  project: SpecDialogProject;
+  selectable?: boolean;
+  onSelect?: (project: string) => void;
+}) {
   return (
-    <div data-testid={`dialog-scope-project-${project.name}`} className="mb-3">
+    <div
+      data-testid={`dialog-scope-project-${project.name}`}
+      className={selectable ? "agent-taro-project-choice mb-3" : "mb-3"}
+      role={selectable ? "button" : undefined}
+      tabIndex={selectable ? 0 : undefined}
+      aria-label={selectable ? `Start a conversation about ${project.name}` : undefined}
+      onClick={selectable ? () => onSelect?.(project.name) : undefined}
+      onKeyDown={
+        selectable
+          ? (event) => {
+              if (event.key !== "Enter" && event.key !== " ") return;
+              event.preventDefault();
+              onSelect?.(project.name);
+            }
+          : undefined
+      }
+    >
       <div className="ec-name given">{project.name}</div>
       <div className="fl mt-2">Repositories</div>
       {project.repos.length === 0 ? (

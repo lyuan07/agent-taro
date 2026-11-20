@@ -1,3 +1,9 @@
+# Agent Taro
+
+Agent Taro is Leverage Lab's private ticket-to-code product, derived from Agent Smith v0.187.0 under the MIT License. Its product UI and operating workflow may diverge while internal Agent Smith identifiers remain compatible. See [UPSTREAM.md](UPSTREAM.md) for the exact source pin and update policy.
+
+The material below is the upstream Agent Smith documentation retained for technical reference.
+
 <div align="center">
 
 <a href="https://agent-smith.org"><img src="docs/assets/readme-banner.svg" alt="Agent Smith: a ticket becomes a spec, the spec is reviewed, built in sandboxes, passes the gate and arrives as a pull request" width="100%"></a>

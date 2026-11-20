@@ -335,7 +335,10 @@ export function SpecDialogSurface() {
               did not choose and cannot shorten without lying, so it keeps its width; the exchange
               is prose and reflows. The mid and phone breakpoints, where the panel is already full
               width, are unchanged. */}
-          <div className="grid grid-cols-1 items-start gap-4 @3xl:grid-cols-[minmax(0,1fr)_300px] @6xl:grid-cols-[300px_minmax(0,1fr)_360px]">
+          <div
+            data-testid="dialog-layout"
+            className="grid grid-cols-1 items-start gap-4 @3xl:grid-cols-[minmax(0,1fr)_300px] @6xl:grid-cols-[300px_minmax(0,1fr)_360px]"
+          >
             <DialogConversations
               dialogId={dialog.dialogId}
               sessionHere={session?.sessionId ?? null}
@@ -467,6 +470,7 @@ export function SpecDialogSurface() {
               panelRef={panel}
               dialogId={dialog.dialogId}
               onRefresh={dialog.refresh}
+              onProjectSelected={setPicked}
             />
           </div>
         </div>

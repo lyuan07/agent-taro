@@ -51,6 +51,7 @@ export function DialogPane({
   panelRef,
   dialogId = null,
   onRefresh,
+  onProjectSelected,
 }: {
   session: SpecDialogSession | null;
   projects: SpecDialogProject[];
@@ -70,6 +71,8 @@ export function DialogPane({
   /** 2026-10-08-e8b9h: the dialog an upload is removed from, and the read that shows it gone. */
   dialogId?: string | null;
   onRefresh?: () => Promise<void>;
+  /** Lets the unbound Scope cards choose the project for a new conversation. */
+  onProjectSelected?: (project: string) => void;
 }) {
   const shownProposal = focus?.tab === "proposal" && focus.proposal ? focus.proposal : proposal;
   const offered: DialogPaneTab[] = [
@@ -124,7 +127,12 @@ export function DialogPane({
             sessionId={session?.sessionId} onRatified={onRefresh} filed={filed !== null} />
         )}
         {tab === "scope" && (
-          <DialogScopePanel session={session} projects={projects} starting={starting} />
+          <DialogScopePanel
+            session={session}
+            projects={projects}
+            starting={starting}
+            onProjectSelected={onProjectSelected}
+          />
         )}
         {tab === "approved" && work?.approved && (
           <DialogApprovedPanel approved={work.approved} />
