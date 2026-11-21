@@ -93,7 +93,7 @@ public sealed class GitLabTicketProvider : ITicketProvider, ITicketStatusHistory
 
     public Task<IReadOnlyList<Ticket>> ListByLifecycleStatusAsync(
         TicketLifecycleStatus status, CancellationToken cancellationToken)
-        => _lister.SearchAsync([_labels.For(status)], $"lifecycle={status}", cancellationToken);
+        => LifecycleTicketBatch.ReadAsync(_labels.ReadNamesFor(status), label => _lister.SearchAsync([label], $"lifecycle={status}", cancellationToken));
 
     public async Task<IReadOnlyList<AttachmentRef>> GetAttachmentRefsAsync(TicketId ticketId, CancellationToken cancellationToken)
     {

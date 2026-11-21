@@ -15,15 +15,19 @@ public static class LifecycleLabels
     public const string Prefix = "agent-taro:";
     public const string LegacyPrefix = "agent-smith:";
 
-    public static string For(TicketLifecycleStatus status) => status switch
+    public static string For(TicketLifecycleStatus status) => WithPrefix(Prefix, status);
+
+    public static string LegacyFor(TicketLifecycleStatus status) => WithPrefix(LegacyPrefix, status);
+
+    private static string WithPrefix(string prefix, TicketLifecycleStatus status) => status switch
     {
-        TicketLifecycleStatus.Pending => Prefix + "pending",
-        TicketLifecycleStatus.Enqueued => Prefix + "enqueued",
-        TicketLifecycleStatus.InProgress => Prefix + "in-progress",
-        TicketLifecycleStatus.Done => Prefix + "done",
-        TicketLifecycleStatus.Failed => Prefix + "failed",
-        TicketLifecycleStatus.Waiting => Prefix + "waiting",
-        TicketLifecycleStatus.Shortfall => Prefix + "shortfall",
+        TicketLifecycleStatus.Pending => prefix + "pending",
+        TicketLifecycleStatus.Enqueued => prefix + "enqueued",
+        TicketLifecycleStatus.InProgress => prefix + "in-progress",
+        TicketLifecycleStatus.Done => prefix + "done",
+        TicketLifecycleStatus.Failed => prefix + "failed",
+        TicketLifecycleStatus.Waiting => prefix + "waiting",
+        TicketLifecycleStatus.Shortfall => prefix + "shortfall",
         _ => throw new ArgumentOutOfRangeException(nameof(status), status, null)
     };
 

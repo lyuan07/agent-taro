@@ -59,6 +59,12 @@ public sealed class TicketLabelVocabulary
     public string For(TicketLifecycleStatus status) =>
         _lifecycle.TryGetValue(status, out var name) ? name : LifecycleLabels.For(status);
 
+    /// <summary>Every label a catch-up query must read: the legacy Agent Smith name,
+    /// today's Agent Taro name, and the board's configured name when it differs.</summary>
+    public IReadOnlyList<string> ReadNamesFor(TicketLifecycleStatus status) =>
+        [.. new[] { LifecycleLabels.LegacyFor(status), LifecycleLabels.For(status), For(status) }
+            .Distinct(StringComparer.OrdinalIgnoreCase)];
+
     /// <summary>True for a label this framework owns as a lifecycle word — under this board's
     /// name or under any this framework has ever written.</summary>
     public bool IsLifecycleLabel(string label) => TryParse(label, out _);

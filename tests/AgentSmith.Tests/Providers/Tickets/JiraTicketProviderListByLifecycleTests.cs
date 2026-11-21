@@ -30,6 +30,7 @@ public sealed class JiraTicketProviderListByLifecycleTests
         using var doc = JsonDocument.Parse(handler.LastRequestBody!);
         var jql = doc.RootElement.GetProperty("jql").GetString();
         jql.Should().Contain("project = \"PROJ\"");
+        jql.Should().Contain("labels = \"agent-smith:pending\"");
         jql.Should().Contain("labels = \"agent-taro:pending\"");
     }
 
@@ -47,7 +48,7 @@ public sealed class JiraTicketProviderListByLifecycleTests
         using var doc = JsonDocument.Parse(handler.LastRequestBody!);
         var jql = doc.RootElement.GetProperty("jql").GetString();
         jql.Should().NotContain("project =");
-        jql.Should().Be("labels = \"agent-taro:pending\"");
+        jql.Should().Be("(labels = \"agent-smith:pending\" OR labels = \"agent-taro:pending\")");
     }
 
     [Fact]

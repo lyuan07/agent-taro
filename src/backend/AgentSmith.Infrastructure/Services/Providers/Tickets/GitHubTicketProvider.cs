@@ -154,8 +154,10 @@ public sealed class GitHubTicketProvider : ITicketProvider, ITicketStatusHistory
 
     public Task<IReadOnlyList<Ticket>> ListByLifecycleStatusAsync(
         TicketLifecycleStatus status, CancellationToken cancellationToken)
-        => _lister.ListByLabelsAsync(
-            [_labels.For(status)], ItemStateFilter.All, $"lifecycle={status}", cancellationToken);
+        => LifecycleTicketBatch.ReadAsync(
+            _labels.ReadNamesFor(status),
+            label => _lister.ListByLabelsAsync(
+                [label], ItemStateFilter.All, $"lifecycle={status}", cancellationToken));
 
     public async Task<bool> TransitionToAsync(TicketId ticketId, string statusName, CancellationToken cancellationToken)
     {

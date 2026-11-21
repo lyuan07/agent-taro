@@ -22,6 +22,8 @@ public sealed class GitLabTicketProviderListByLifecycleTests
 
         await sut.ListByLifecycleStatusAsync(TicketLifecycleStatus.Pending, CancellationToken.None);
 
+        handler.RequestUrls.Should().Contain(url => url.Contains("labels=agent-smith%3Apending"));
+        handler.RequestUrls.Should().Contain(url => url.Contains("labels=agent-taro%3Apending"));
         handler.LastRequest.Should().NotBeNull();
         var url = handler.LastRequest!.RequestUri!.ToString();
         url.Should().Contain("/api/v4/projects/group%2Fproj/issues");
@@ -110,6 +112,7 @@ public sealed class GitLabTicketProviderListByLifecycleTests
     private sealed class RecordingHandler : HttpMessageHandler
     {
         public HttpRequestMessage? LastRequest { get; private set; }
+        public List<string> RequestUrls { get; } = [];
         public Func<HttpRequestMessage, HttpResponseMessage> Responder { get; set; }
             = _ => new HttpResponseMessage(HttpStatusCode.OK);
 
@@ -117,6 +120,7 @@ public sealed class GitLabTicketProviderListByLifecycleTests
             HttpRequestMessage request, CancellationToken cancellationToken)
         {
             LastRequest = request;
+            RequestUrls.Add(request.RequestUri!.ToString());
             return Task.FromResult(Responder(request));
         }
     }

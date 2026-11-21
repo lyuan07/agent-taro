@@ -85,7 +85,7 @@ public sealed class TrackerPoller(
         foreach (var t in claimable)
         {
             var lifecycle = string.Join(",", (t.Labels ?? Array.Empty<string>())
-                .Where(l => l.StartsWith(LifecycleLabels.Prefix, StringComparison.Ordinal)));
+                .Where(LifecycleLabels.IsLifecycleLabel));
             logger.LogInformation(
                 "poll-claimable: tracker={Tracker} ticket={Ticket} state={State} lifecycle=[{Lifecycle}] source={Source}",
                 tracker.Name, t.Id.Value, t.Status,

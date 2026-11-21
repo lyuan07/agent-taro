@@ -121,7 +121,9 @@ public sealed class RenamedLabelVocabularyTests
 
         await sut.ListByLifecycleStatusAsync(TicketLifecycleStatus.Pending, CancellationToken.None);
 
-        handler.LastBody.Should().Contain("board:waiting").And.NotContain("agent-taro:pending");
+        handler.LastBody.Should().Contain("board:waiting")
+            .And.Contain("agent-taro:pending")
+            .And.Contain("agent-smith:pending");
     }
 
     private const string EmptySearch = "{\"issues\":[]}";

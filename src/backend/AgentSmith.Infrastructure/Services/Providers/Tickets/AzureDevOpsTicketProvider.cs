@@ -102,7 +102,8 @@ public sealed class AzureDevOpsTicketProvider : ITicketProvider, ITicketStatusHi
     public Task<IReadOnlyList<Ticket>> ListByLifecycleStatusAsync(
         TicketLifecycleStatus status, CancellationToken cancellationToken) =>
         _lister.ListAsync(
-            $"[System.Tags] CONTAINS '{_labels.For(status)}'", $"lifecycle={status}", cancellationToken);
+            $"({string.Join(" OR ", _labels.ReadNamesFor(status).Select(label => $"[System.Tags] CONTAINS '{label}'"))})",
+            $"lifecycle={status}", cancellationToken);
 
     public Task<IReadOnlyList<AttachmentRef>> GetAttachmentRefsAsync(
         TicketId ticketId, CancellationToken cancellationToken)

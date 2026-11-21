@@ -17,6 +17,7 @@ public sealed class LifecycleLabelsTests
     public void For_AllStatuses_ReturnsExpectedLabel(TicketLifecycleStatus status, string expected)
     {
         LifecycleLabels.For(status).Should().Be(expected);
+        LifecycleLabels.LegacyFor(status).Should().Be(expected.Replace("agent-taro:", "agent-smith:"));
     }
 
     [Theory]

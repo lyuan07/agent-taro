@@ -93,7 +93,7 @@ public sealed class  JiraTicketProvider : ITicketProvider, ITicketStatusHistory,
     public Task<IReadOnlyList<Ticket>> ListByLifecycleStatusAsync(
         TicketLifecycleStatus status, CancellationToken cancellationToken)
         => _searcher.SearchAsync(
-            $"labels = \"{_labels.For(status)}\"",
+            $"({string.Join(" OR ", _labels.ReadNamesFor(status).Select(label => $"labels = \"{label}\""))})",
             $"lifecycle={status}", cancellationToken);
 
     // Open-state discovery for the poller; routing and trigger_statuses gate downstream in TrackerPoller.
