@@ -90,6 +90,7 @@ GET	/api/tickets	runs.read	across
 GET	/api/tickets/graph	runs.read	across
 GET	/api/tickets/{project}/{ticketId}	runs.read	route:project
 GET	/api/tickets/{project}/{ticketId}/approval-preview	dialog.write	route:project
+GET	/api/tickets/{project}/{ticketId}/change-review	runs.read	route:project
 GET	/api/tickets/{project}/{ticketId}/conversation	runs.read	route:project
 GET	/api/tickets/{project}/{ticketId}/defaults	runs.read	route:project
 GET	/api/tickets/{project}/{ticketId}/requires	runs.read	route:project
@@ -129,6 +130,9 @@ POST	/api/spec-dialog/references	dialog.write	dialog
 POST	/api/spec-dialog/{dialogId}/cancel	dialog.write	dialog
 POST	/api/teams/messages	anonymous	-
 POST	/api/tickets/{project}/{ticketId}/close	runs.control	route:project
+POST	/api/tickets/{project}/{ticketId}/change-review/approve	runs.control	route:project
+POST	/api/tickets/{project}/{ticketId}/change-review/feedback	runs.control	route:project
+POST	/api/tickets/{project}/{ticketId}/change-review/restore	runs.control	route:project
 POST	/api/tickets/{project}/{ticketId}/defaults/verdicts	runs.control	route:project
 POST	/api/tickets/{project}/{ticketId}/derive-specs	runs.control	route:project
 POST	/api/tickets/{project}/{ticketId}/landed-by-hand	runs.control	route:project

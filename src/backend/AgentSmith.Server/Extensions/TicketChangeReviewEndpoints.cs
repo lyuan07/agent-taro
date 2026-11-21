@@ -12,6 +12,8 @@ internal static class TicketChangeReviewEndpoints
             .Needs(Permissions.RunsRead).InProject(ProjectFrom.Route("project"));
         app.MapPost("/api/tickets/{project}/{ticketId}/change-review/feedback", FeedbackAsync)
             .Needs(Permissions.RunsControl).InProject(ProjectFrom.Route("project"));
+        app.MapPost("/api/tickets/{project}/{ticketId}/change-review/restore", RestoreAsync)
+            .Needs(Permissions.RunsControl).InProject(ProjectFrom.Route("project"));
         app.MapPost("/api/tickets/{project}/{ticketId}/change-review/approve", ApproveAsync)
             .Needs(Permissions.RunsControl).InProject(ProjectFrom.Route("project"));
         return app;
@@ -39,6 +41,16 @@ internal static class TicketChangeReviewEndpoints
     {
         var action = await review.ApproveAsync(TicketQueryEndpoints.Decoded(project),
             TicketQueryEndpoints.Decoded(ticketId), cancellationToken);
+        return Result(action);
+    }
+
+    private static async Task<IResult> RestoreAsync(
+        string project, string ticketId, TicketReviewRestoreRequest request,
+        TicketChangeReview review, CancellationToken cancellationToken)
+    {
+        var action = await review.RestoreAsync(TicketQueryEndpoints.Decoded(project),
+            TicketQueryEndpoints.Decoded(ticketId), request.Repo ?? string.Empty,
+            request.CommitSha ?? string.Empty, cancellationToken);
         return Result(action);
     }
 

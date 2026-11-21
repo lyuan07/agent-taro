@@ -30,16 +30,17 @@ public sealed class TicketChangeReview(
         if (detail is null) return null;
         var open = OpenPullRequests(detail);
         var latest = detail.Attempts.LastOrDefault();
+        var history = await ReadHistoryAsync(project, detail, open, cancellationToken);
         var preview = project.Review.Preview;
         if (!project.Review.ManualApproval)
-            return View(detail, latest, [], false, "Manual approval is not enabled for this project.", null, null, project);
+            return View(detail, latest, [], false, "Manual approval is not enabled for this project.", null, null, project, history);
         if (open.Count == 0)
-            return View(detail, latest, open, false, "There is no open pull request to review.", null, null, project);
+            return View(detail, latest, open, false, "There is no open pull request to review.", null, null, project, history);
         if (preview is null)
-            return View(detail, latest, open, false, "This project has no browser preview configuration.", null, null, project);
+            return View(detail, latest, open, false, "This project has no browser preview configuration.", null, null, project, history);
         var repo = FindRepo(project, preview.Repo);
         if (repo is null)
-            return View(detail, latest, open, false, $"Preview repository '{preview.Repo}' is not configured.", null, null, project);
+            return View(detail, latest, open, false, $"Preview repository '{preview.Repo}' is not configured.", null, null, project, history);
 
         var provider = sources.Create(repo);
         var branch = new BranchName(detail.Branch);
@@ -48,11 +49,11 @@ public sealed class TicketChangeReview(
         var afterHtml = await provider.TryReadFileAsync(preview.HtmlPath, branch, cancellationToken);
         var afterCss = await provider.TryReadFileAsync(preview.CssPath, branch, cancellationToken);
         if (beforeHtml is null || beforeCss is null || afterHtml is null || afterCss is null)
-            return View(detail, latest, open, false, "The configured preview files could not be read from both branches.", null, null, project);
+            return View(detail, latest, open, false, "The configured preview files could not be read from both branches.", null, null, project, history);
 
         return View(detail, latest, open, true, null,
             StaticReviewDocument.Compose(beforeHtml, beforeCss, preview.CssPath),
-            StaticReviewDocument.Compose(afterHtml, afterCss, preview.CssPath), project);
+            StaticReviewDocument.Compose(afterHtml, afterCss, preview.CssPath), project, history);
     }
 
     public async Task<TicketReviewActionView?> RequestRevisionAsync(
@@ -80,7 +81,29 @@ public sealed class TicketChangeReview(
                 projectName, ticketId, ReworkNudgeOrigin.PullRequest, pullRequest.Url), cancellationToken);
         }
 
-        return new(true, "Revision requested. Agent Taro will create a new attempt and update the proposed preview.");
+        return new(true, "Revision queued.");
+    }
+
+    public async Task<TicketReviewActionView?> RestoreAsync(
+        string projectName, string ticketId, string repoName, string commitSha,
+        CancellationToken cancellationToken)
+    {
+        if (!TryProject(projectName, out var project)) return null;
+        if (!project.Review.ManualApproval)
+            return Failed("Manual approval is not enabled for this project.");
+        var detail = await details.ReadAsync(projectName, ticketId, cancellationToken);
+        if (detail is null) return null;
+        var pullRequest = OpenPullRequests(detail).FirstOrDefault(pr =>
+            string.Equals(pr.Repo, repoName, StringComparison.OrdinalIgnoreCase));
+        if (pullRequest is null) return Failed($"There is no open pull request for '{repoName}'.");
+        var repo = FindRepo(project, repoName);
+        if (repo is null || sources.Create(repo) is not IReviewBranchHistoryProvider history)
+            return Failed($"Repository '{repoName}' does not support version restore.");
+
+        var result = await history.RestoreVersionAsync(pullRequest.Url, commitSha.Trim(), cancellationToken);
+        if (!result.Written) return Failed(result.Error ?? "The version could not be restored.");
+        await refresh.RefreshAsync(project, ticketId, null, cancellationToken);
+        return new(true, "Version restored. Review the preview before approving.");
     }
 
     public async Task<TicketReviewActionView?> ApproveAsync(
@@ -165,10 +188,100 @@ public sealed class TicketChangeReview(
 
     private static TicketChangeReviewView View(
         TicketDetailView detail, TicketAttemptView? latest, IReadOnlyList<TicketPullRequestView> open,
-        bool available, string? reason, string? before, string? after, ResolvedProject project) =>
+        bool available, string? reason, string? before, string? after, ResolvedProject project,
+        ReviewHistory history) =>
         new(available, reason, detail.Branch, latest?.Number ?? 0, latest?.RunId, before, after, open,
-            project.Review.ManualApproval && latest?.Status == RunStatuses.Success && open.Count > 0,
-            project.Review.Publish is not null);
+            project.Review.ManualApproval && latest?.Status == RunStatuses.Success && open.Count > 0
+                && history.BuildState == "ready",
+            project.Review.Publish is not null, history.BuildState, history.BuildMessage,
+            detail.Summary.Title, history.Requests, history.Versions);
+
+    private async Task<ReviewHistory> ReadHistoryAsync(
+        ResolvedProject project, TicketDetailView detail, IReadOnlyList<TicketPullRequestView> open,
+        CancellationToken cancellationToken)
+    {
+        var requests = new List<TicketReviewRequestView>();
+        var versions = new List<TicketReviewVersionView>();
+        foreach (var pullRequest in open)
+        {
+            var repo = FindRepo(project, pullRequest.Repo);
+            if (repo is null) continue;
+            var provider = sources.Create(repo);
+            if (provider is IPrReviewThreadReader comments)
+            {
+                var notes = (await comments.ListAsync(pullRequest.Url, cancellationToken))
+                    .SelectMany(thread => thread.Notes).OrderBy(note => note.At).ToList();
+                requests.AddRange(Requests(notes, detail.Attempts));
+            }
+            if (provider is IReviewBranchHistoryProvider branchHistory)
+            {
+                versions.AddRange((await branchHistory.ListVersionsAsync(pullRequest.Url, cancellationToken))
+                    .Select(version => new TicketReviewVersionView(
+                        pullRequest.Repo, version.Sha, version.Message, version.At, version.Author, version.Current)));
+            }
+        }
+
+        var newest = requests.OrderBy(request => request.At).LastOrDefault();
+        var state = newest?.State ?? (detail.Attempts.LastOrDefault()?.Status is RunStatuses.Queued or RunStatuses.Running
+            ? "building" : "ready");
+        return new ReviewHistory(state, newest?.Message, requests.OrderBy(request => request.At).ToList(),
+            versions.OrderBy(version => version.At).ToList());
+    }
+
+    private static IReadOnlyList<TicketReviewRequestView> Requests(
+        IReadOnlyList<PrReviewNote> notes, IReadOnlyList<TicketAttemptView> attempts)
+    {
+        var people = notes.Where(note => !note.IsOurs && Command(note.Body) is not null).ToList();
+        var ours = notes.Where(note => note.IsOurs).ToList();
+        var result = new List<TicketReviewRequestView>();
+        for (var index = 0; index < people.Count; index++)
+        {
+            var note = people[index];
+            var nextAt = index + 1 < people.Count ? people[index + 1].At : DateTimeOffset.MaxValue;
+            var response = ours.FirstOrDefault(item => item.At >= note.At && item.At < nextAt);
+            var attempt = attempts.FirstOrDefault(item => item.Cause?.At >= note.At.AddSeconds(-2)
+                && item.Cause.At < nextAt);
+            var (state, message) = RequestState(response, attempt);
+            result.Add(new TicketReviewRequestView(note.HostId, Command(note.Body)!, note.Author?.AuthorLogin,
+                note.At, state, message));
+        }
+        return result;
+    }
+
+    private static (string State, string? Message) RequestState(PrReviewNote? response, TicketAttemptView? attempt)
+    {
+        if (response?.Body.Contains("did not start a rework", StringComparison.OrdinalIgnoreCase) == true)
+            return ("failed", CleanResponse(response.Body));
+        return attempt?.Status switch
+        {
+            RunStatuses.Queued or RunStatuses.Running or RunStatuses.WaitingForInput => ("building", null),
+            RunStatuses.Success or RunStatuses.Shortfall => ("ready", null),
+            RunStatuses.Failed => ("failed", attempt.Summary ?? "The change could not be built."),
+            _ when response?.Body.Contains("started as run", StringComparison.OrdinalIgnoreCase) == true => ("building", null),
+            _ => ("queued", null),
+        };
+    }
+
+    private static string? Command(string body)
+    {
+        if (!body.TrimStart().StartsWith("/agent-taro", StringComparison.OrdinalIgnoreCase)) return null;
+        var split = body.Split('\n', 2);
+        return split.Length == 2 ? split[1].Trim() : string.Empty;
+    }
+
+    private static string CleanResponse(string body) => body
+        .Replace(ReworkTexts.PrMarker, string.Empty, StringComparison.Ordinal)
+        .Replace("Agent Taro — ", string.Empty, StringComparison.Ordinal)
+        .Trim();
+
+    private sealed record ReviewHistory(
+        string BuildState,
+        string? BuildMessage,
+        IReadOnlyList<TicketReviewRequestView> Requests,
+        IReadOnlyList<TicketReviewVersionView> Versions)
+    {
+        public static ReviewHistory Empty { get; } = new("ready", null, [], []);
+    }
 
     private static bool SafeRelativePath(string path) =>
         !string.IsNullOrWhiteSpace(path)

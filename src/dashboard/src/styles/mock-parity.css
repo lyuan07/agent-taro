@@ -435,12 +435,27 @@
 .mock-tickets .change-review-result { margin:10px 0 0; font-size:12px; }
 .mock-tickets .change-review-result.ok { color:var(--ok); }
 .mock-tickets .change-review-result.bad { color:var(--bad); }
+.mock-tickets .change-review-build { display:flex; gap:8px; align-items:center; margin-top:12px; padding:10px 12px; border-radius:var(--r-s); font-size:12px; background:var(--panel-2); border:1px solid var(--line); }
+.mock-tickets .change-review-build.queued, .mock-tickets .change-review-build.building { border-color:var(--accent); }
+.mock-tickets .change-review-build.failed { color:var(--bad); border-color:color-mix(in srgb,var(--bad) 45%,var(--line)); }
+.mock-tickets .change-review-history { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; margin-top:14px; }
+.mock-tickets .change-review-history > div { border:1px solid var(--line-2); border-radius:var(--r-s); padding:11px; min-width:0; }
+.mock-tickets .change-review-history h3 { margin:0 0 8px; font-size:12px; }
+.mock-tickets .change-review-history ol { display:flex; flex-direction:column; gap:8px; margin:0; padding:0; list-style:none; }
+.mock-tickets .change-review-history li { display:flex; gap:8px; align-items:flex-start; justify-content:space-between; font-size:12px; }
+.mock-tickets .change-review-history p { flex:1; margin:0; white-space:pre-wrap; }
+.mock-tickets .change-review-history small { display:block; color:var(--bad); }
+.mock-tickets .change-review-state { flex:0 0 auto; padding:2px 6px; border-radius:999px; background:var(--panel-2); color:var(--ink-3); font-size:10px; text-transform:capitalize; }
+.mock-tickets .change-review-state.ready { color:var(--ok); }
+.mock-tickets .change-review-state.failed { color:var(--bad); }
+.mock-tickets .change-review-state.queued, .mock-tickets .change-review-state.building { color:var(--accent); }
 @media (max-width:800px) {
   .mock-tickets .change-review-previews { grid-template-columns:1fr; }
   .mock-tickets .change-review-actions { grid-template-columns:1fr; }
   .mock-tickets .change-review-buttons { justify-content:flex-start; }
   .mock-tickets .change-review-head { flex-direction:column; }
   .mock-tickets .change-review-prs { align-items:flex-start; }
+  .mock-tickets .change-review-history { grid-template-columns:1fr; }
 }
 
 /* ===== flow graph on card-terminal-panel ===== */

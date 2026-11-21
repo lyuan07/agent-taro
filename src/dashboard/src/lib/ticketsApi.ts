@@ -69,6 +69,15 @@ export function postTicketReviewFeedback(
   });
 }
 
+export function restoreTicketReviewVersion(
+  project: string, ticketId: string, repo: string, commitSha: string,
+): Promise<TicketReviewAction> {
+  const path = `/api${ticketPath(project, ticketId)}/change-review/restore`;
+  return reviewAction(path, {
+    method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ repo, commitSha }),
+  });
+}
+
 export function approveTicketChange(project: string, ticketId: string): Promise<TicketReviewAction> {
   const path = `/api${ticketPath(project, ticketId)}/change-review/approve`;
   return reviewAction(path, { method: "POST" });

@@ -5,6 +5,7 @@ import type { TicketChangeReview as Review, TicketDetail } from "@/types/tickets
 const api = vi.hoisted(() => ({
   read: vi.fn(),
   feedback: vi.fn(),
+  restore: vi.fn(),
   approve: vi.fn(),
 }));
 
@@ -12,6 +13,7 @@ vi.mock("@/hooks/useLacksPermission", () => ({ useLacksPermission: () => false }
 vi.mock("@/lib/ticketsApi", () => ({
   fetchTicketChangeReview: api.read,
   postTicketReviewFeedback: api.feedback,
+  restoreTicketReviewVersion: api.restore,
   approveTicketChange: api.approve,
 }));
 
@@ -40,11 +42,26 @@ const review: Review = {
   }],
   approvable: true,
   publishOnApproval: true,
+  buildState: "ready",
+  buildMessage: null,
+  initialRequest: "Make the website pink.",
+  requests: [],
+  versions: [
+    {
+      repo: "test-website", commitSha: "abcdef1234567890", message: "Initial version",
+      at: "2026-11-20T09:00:00Z", author: "agent-taro", current: false,
+    },
+    {
+      repo: "test-website", commitSha: "1234567890abcdef", message: "Make the website pink",
+      at: "2026-11-20T10:00:00Z", author: "agent-taro", current: true,
+    },
+  ],
 };
 
 beforeEach(() => {
   api.read.mockReset().mockResolvedValue(review);
   api.feedback.mockReset().mockResolvedValue({ success: true, message: "Revision requested.", merged: false, published: false });
+  api.restore.mockReset().mockResolvedValue({ success: true, message: "Version restored.", merged: false, published: false });
   api.approve.mockReset().mockResolvedValue({ success: true, message: "Published.", merged: true, published: true });
 });
 
@@ -54,6 +71,8 @@ describe("TicketChangeReview", () => {
 
     const panel = await screen.findByTestId("ticket-change-review");
     expect(panel).toHaveTextContent("Before and after");
+    expect(panel).not.toHaveTextContent("Attempt 1");
+    expect(panel).toHaveTextContent("Make the website pink.");
     const frames = within(panel).getAllByTitle(/site|change/);
     expect(frames).toHaveLength(2);
     expect(frames[0]).toHaveAttribute("sandbox", "");
@@ -69,7 +88,29 @@ describe("TicketChangeReview", () => {
     fireEvent.click(screen.getByRole("button", { name: "Create revised preview" }));
 
     await waitFor(() => expect(api.feedback).toHaveBeenCalledWith("test-website", "5", "Make the pink softer."));
-    expect(await screen.findByRole("status")).toHaveTextContent("Revision requested.");
+    expect((await screen.findAllByRole("status")).some((status) => status.textContent?.includes("Revision queued"))).toBe(true);
+  });
+
+  it("shows a live build state without an attempt number", async () => {
+    api.read.mockResolvedValue({ ...review, buildState: "building", approvable: false });
+    render(<TicketChangeReview detail={detail} />);
+
+    expect(await screen.findByText("Building attempt")).toBeInTheDocument();
+    expect(screen.queryByText(/Building attempt \d/)).not.toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Approve, merge & publish" })).toBeDisabled();
+  });
+
+  it("restores an earlier version without rewriting history", async () => {
+    const confirm = vi.spyOn(window, "confirm").mockReturnValue(true);
+    render(<TicketChangeReview detail={detail} />);
+
+    fireEvent.click(await screen.findByRole("button", { name: "Restore this version" }));
+
+    await waitFor(() => expect(api.restore).toHaveBeenCalledWith(
+      "test-website", "5", "test-website", "abcdef1234567890",
+    ));
+    expect(confirm).toHaveBeenCalledWith("Restore this version on the ticket branch? The history will be preserved.");
+    confirm.mockRestore();
   });
 
   it("asks for confirmation before approving and publishing", async () => {

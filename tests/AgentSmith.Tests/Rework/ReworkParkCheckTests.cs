@@ -25,11 +25,13 @@ public sealed class ReworkParkCheckTests
         },
     };
 
-    private static ReworkParkCheck Check(string status, bool unmoved = false, bool closed = false)
+    private static ReworkParkCheck Check(string status, bool unmoved = false, bool closed = false,
+        IReadOnlyList<string>? labels = null)
     {
         var provider = new Mock<ITicketProvider>();
         provider.Setup(p => p.GetTicketAsync(It.IsAny<TicketId>(), It.IsAny<CancellationToken>()))
-            .ReturnsAsync(new Ticket(new TicketId("T-1"), "t", "d", null, status, "jira", isClosed: closed));
+            .ReturnsAsync(new Ticket(new TicketId("T-1"), "t", "d", null, status, "jira",
+                labels: labels, isClosed: closed));
         var factory = new Mock<ITicketProviderFactory>();
         factory.Setup(f => f.Create(It.IsAny<TrackerConnection>())).Returns(provider.Object);
         var store = new Mock<IUnmovedTicketStore>();
@@ -70,6 +72,24 @@ public sealed class ReworkParkCheckTests
     public async Task Check_TriggerStatus_ReworkableWithoutMove() =>
         (await Check("open").CheckAsync(Project("open"), "T-1", CancellationToken.None))
             .Should().Be(new ReworkPark(true, null));
+
+    [Fact]
+    public async Task Check_WaitingLifecycleLabel_ReworkableOnGitHubOpenIssue()
+    {
+        var project = new ResolvedProject
+        {
+            Name = "p",
+            Tracker = new TrackerConnection
+            {
+                Name = "github", Type = TrackerType.GitHub,
+                LabelNames = new Dictionary<string, string> { ["waiting"] = "agent-taro:waiting-review" },
+            },
+        };
+
+        (await Check("open", labels: ["agent-taro:waiting-review"]).CheckAsync(
+                project, "T-1", CancellationToken.None))
+            .Should().Be(new ReworkPark(true, null));
+    }
 
     [Fact]
     public async Task Check_VerdictParkStatus_NotParked() =>

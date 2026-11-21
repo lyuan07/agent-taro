@@ -303,6 +303,29 @@ export interface TicketChangeReview {
   pullRequests: TicketPullRequest[];
   approvable: boolean;
   publishOnApproval: boolean;
+  buildState: "queued" | "building" | "ready" | "failed";
+  buildMessage: string | null;
+  initialRequest: string | null;
+  requests: TicketReviewRequest[];
+  versions: TicketReviewVersion[];
+}
+
+export interface TicketReviewRequest {
+  id: string;
+  text: string;
+  author: string | null;
+  at: string;
+  state: "queued" | "building" | "ready" | "failed";
+  message: string | null;
+}
+
+export interface TicketReviewVersion {
+  repo: string;
+  commitSha: string;
+  message: string;
+  at: string;
+  author: string | null;
+  current: boolean;
 }
 
 export interface TicketReviewAction {

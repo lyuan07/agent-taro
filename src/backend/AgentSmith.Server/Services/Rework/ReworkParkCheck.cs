@@ -1,8 +1,10 @@
 using AgentSmith.Application.Services.Tickets;
 using AgentSmith.Application.Services.Triggers;
+using AgentSmith.Contracts.Models;
 using AgentSmith.Contracts.Models.Configuration;
 using AgentSmith.Contracts.Providers;
 using AgentSmith.Contracts.Services;
+using AgentSmith.Contracts.Tickets;
 using AgentSmith.Domain.Models;
 using AgentSmith.Server.Contracts;
 
@@ -36,9 +38,13 @@ public sealed class ReworkParkCheck(
         var trigger = TriggerSelectionHelper.ByTrackerType(project, project.Tracker.Type);
         var statuses = trigger?.TriggerStatuses ?? [];
         var parks = TicketParkStatuses.Of(project);
+        var lifecycle = TicketLabelVocabulary.For(project.Tracker);
+        var waitingForReview = ticket.Labels?.Any(label =>
+            lifecycle.TryParse(label, out var state) && state == TicketLifecycleStatus.Waiting) == true;
         var claimable = trigger is not null && (statuses.Count == 0 || statuses.Contains(status, StringComparer.OrdinalIgnoreCase));
         var parked = claimable
             || parks.IsRunEnd(status)
+            || waitingForReview
             || handback && parks.IsHandbackPark(status)
             || await unmovedTickets.FindStandingAsync(project.Name, ticketId, project.Tracker.Name, cancellationToken) is not null;
         return new ReworkPark(parked, parked && !claimable && statuses.Count > 0 ? statuses[0] : null);

@@ -17,7 +17,7 @@ namespace AgentSmith.Infrastructure.Services.Providers.Source;
 /// the actual git clone happens sandbox-side via Step{Kind=Run, Command=git, ...}.
 /// Default-branch resolution stays here (it is metadata, not git plumbing).
 /// </summary>
-public sealed class GitHubSourceProvider : ISourceProvider, IPrCommentProvider, IPrReviewThreadReader, IPrReviewActReader, IPrReviewStateReader, IChangedPullRequestLister, IOpenPullRequestSource, IPullRequestHeadReader, IPullRequestCloser
+public sealed class GitHubSourceProvider : ISourceProvider, IPrCommentProvider, IPrReviewThreadReader, IPrReviewActReader, IPrReviewStateReader, IChangedPullRequestLister, IOpenPullRequestSource, IPullRequestHeadReader, IPullRequestCloser, IReviewBranchHistoryProvider
 {
     private readonly GitHubRepoAddress _address;
     private readonly string _owner;
@@ -309,6 +309,16 @@ public sealed class GitHubSourceProvider : ISourceProvider, IPrCommentProvider, 
 
     public Task<PrReviewState> ReadAsync(string prUrl, CancellationToken cancellationToken) =>
         new GitHubPrReviewStateReader(CreateGitHubClient(), _address).ReadAsync(prUrl, cancellationToken);
+
+    public Task<IReadOnlyList<ReviewBranchVersion>> ListVersionsAsync(
+        string pullRequestUrl, CancellationToken cancellationToken) =>
+        new GitHubReviewBranchHistory(_address, _clientFactory, _token, _logger)
+            .ListAsync(pullRequestUrl, cancellationToken);
+
+    public Task<BranchWriteResult> RestoreVersionAsync(
+        string pullRequestUrl, string commitSha, CancellationToken cancellationToken) =>
+        new GitHubReviewBranchHistory(_address, _clientFactory, _token, _logger)
+            .RestoreAsync(pullRequestUrl, commitSha, cancellationToken);
 
     public Task CloseAsync(string prUrl, CancellationToken cancellationToken) => new GitHubPullRequestClose(_owner, _repo, CreateGitHubClient()).CloseAsync(prUrl, cancellationToken);
 
