@@ -417,6 +417,32 @@
 .mock-tickets .banner .bs b { color:var(--ink-2); font-weight:600; }
 @media (max-width:640px) { .mock-tickets .banner { grid-template-columns:auto minmax(0,1fr); } .mock-tickets .banner .btn { grid-column:2; justify-self:start; } }
 
+.mock-tickets .change-review { background:var(--panel); border:1px solid var(--line); border-radius:var(--r); padding:16px; margin-bottom:14px; }
+.mock-tickets .change-review-head { display:flex; gap:18px; align-items:flex-start; justify-content:space-between; margin-bottom:14px; }
+.mock-tickets .change-review-head .k { font-size:10px; letter-spacing:.12em; text-transform:uppercase; color:var(--ink-3); font-weight:600; }
+.mock-tickets .change-review-head h2 { margin:3px 0 4px; font-size:16px; }
+.mock-tickets .change-review-head p, .mock-tickets .change-review-note { margin:0; color:var(--ink-3); font-size:12px; }
+.mock-tickets .change-review-prs { display:flex; flex-direction:column; align-items:flex-end; gap:4px; font-size:12px; }
+.mock-tickets .change-review-prs a { color:var(--ink-2); }
+.mock-tickets .change-review-previews { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
+.mock-tickets .change-review-previews figure { margin:0; min-width:0; border:1px solid var(--line); border-radius:var(--r-s); overflow:hidden; background:#fff; }
+.mock-tickets .change-review-previews figcaption { padding:8px 10px; border-bottom:1px solid var(--line); color:var(--ink-2); background:var(--panel-2); font-size:11.5px; font-weight:600; }
+.mock-tickets .change-review-previews iframe { display:block; width:100%; height:390px; border:0; background:#fff; }
+.mock-tickets .change-review-actions { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:12px; align-items:end; margin-top:14px; padding-top:14px; border-top:1px solid var(--line-2); }
+.mock-tickets .change-review-actions label { display:flex; flex-direction:column; gap:6px; font-size:12px; font-weight:600; }
+.mock-tickets .change-review-actions textarea { min-height:76px; resize:vertical; font:inherit; font-size:13px; line-height:1.45; padding:9px 10px; color:var(--ink); background:var(--bg); border:1px solid var(--line); border-radius:var(--r-s); }
+.mock-tickets .change-review-buttons { display:flex; gap:8px; flex-wrap:wrap; justify-content:flex-end; }
+.mock-tickets .change-review-result { margin:10px 0 0; font-size:12px; }
+.mock-tickets .change-review-result.ok { color:var(--ok); }
+.mock-tickets .change-review-result.bad { color:var(--bad); }
+@media (max-width:800px) {
+  .mock-tickets .change-review-previews { grid-template-columns:1fr; }
+  .mock-tickets .change-review-actions { grid-template-columns:1fr; }
+  .mock-tickets .change-review-buttons { justify-content:flex-start; }
+  .mock-tickets .change-review-head { flex-direction:column; }
+  .mock-tickets .change-review-prs { align-items:flex-start; }
+}
+
 /* ===== flow graph on card-terminal-panel ===== */
 .mock-tickets .graph { border-radius:var(--r) var(--r) 0 0; overflow:hidden; background:var(--t-bg); border:1px solid var(--t-bg); }
 .mock-tickets .g-top { display:flex; align-items:center; gap:4px; padding:10px 14px 0; border-bottom:1px solid var(--t-line-2); flex-wrap:wrap; }

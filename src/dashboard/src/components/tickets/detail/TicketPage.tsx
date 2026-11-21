@@ -8,6 +8,7 @@ import { isNeverRun } from "../ticketFormat";
 import { TicketHeader } from "./TicketHeader";
 import { TicketNeverRun } from "./TicketNeverRun";
 import { TicketStateBlock } from "./TicketStateBlock";
+import { TicketChangeReview } from "./TicketChangeReview";
 import { TicketTabs } from "./TicketTabs";
 import { TicketWaitsFor } from "./TicketWaitsFor";
 import { SpecDerivations } from "./SpecDerivations";
@@ -42,6 +43,7 @@ export function TicketPage() {
           <>
             <TicketHeader detail={detail.data} />
             <TicketStateBlock detail={detail.data} />
+            <TicketChangeReview detail={detail.data} />
             <SeriesRunway budget={budget} attempts={detail.data.attempts} onDefaults={() => select("defaults")} />
             <TicketWaitsFor project={detail.project} />
             <SpecDerivations />

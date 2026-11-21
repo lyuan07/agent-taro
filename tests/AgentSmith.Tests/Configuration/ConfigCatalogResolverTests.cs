@@ -57,6 +57,49 @@ public sealed class ConfigCatalogResolverTests : IDisposable
     }
 
     [Fact]
+    public void LoadConfig_ProjectReview_BindsManualPreviewAndPublishSettings()
+    {
+        Write("""
+            agents:
+              a: { type: Claude }
+            secrets: { t: x }
+            repos:
+              site: { type: GitHub, url: https://github.com/x/site, auth: t }
+            trackers:
+              tracker: { type: GitHub, url: https://github.com/x/site, auth: t }
+            projects:
+              demo:
+                agent: a
+                tracker: tracker
+                repos: [site]
+                review:
+                  manual_approval: true
+                  preview:
+                    repo: site
+                    html_path: site/index.html
+                    css_path: site/styles.css
+                  publish:
+                    repo: site
+                    branch: gh-pages
+                    source_directory: site
+                    files: [index.html, styles.css]
+            """);
+
+        var review = Load().Projects["demo"].Review;
+
+        review.ManualApproval.Should().BeTrue();
+        review.Preview.Should().BeEquivalentTo(new StaticSitePreviewConfig
+        {
+            Repo = "site", HtmlPath = "site/index.html", CssPath = "site/styles.css",
+        });
+        review.Publish.Should().BeEquivalentTo(new StaticSitePublishConfig
+        {
+            Repo = "site", Branch = "gh-pages", SourceDirectory = "site",
+            Files = ["index.html", "styles.css"],
+        });
+    }
+
+    [Fact]
     public void LoadConfig_ProjectReferencesUnknownAgent_ThrowsConfigurationException()
     {
         Write("""

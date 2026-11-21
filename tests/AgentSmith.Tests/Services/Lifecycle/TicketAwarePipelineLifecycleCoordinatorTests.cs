@@ -1,4 +1,5 @@
 using AgentSmith.Application.Services.Lifecycle;
+using AgentSmith.Application.Models;
 using AgentSmith.Contracts.Commands;
 using AgentSmith.Contracts.Models;
 using AgentSmith.Contracts.Models.Configuration;
@@ -149,6 +150,35 @@ public sealed class TicketAwarePipelineLifecycleCoordinatorTests
             new ResolvedProject(), TicketContext("PROJ-1"), CancellationToken.None);
 
         await scope.DisposeAsync();
+
+        transitioner.Verify(t => t.TransitionAsync(
+            It.IsAny<TicketId>(), TicketLifecycleStatus.InProgress, TicketLifecycleStatus.Done,
+            It.IsAny<CancellationToken>()), Times.Once);
+    }
+
+    [Fact]
+    public async Task ManualApprovalWithAnOpenedPullRequest_LeavesTheTicketWaiting()
+    {
+        var (factory, transitioner) = MockServerSide();
+        var context = TicketContext("PROJ-1");
+        context.Set<IReadOnlyList<OpenedPullRequest>>(ContextKeys.OpenedPullRequests,
+            [new("repo", "https://example.test/pull/1", OpenStatus.Opened)]);
+        var project = new ResolvedProject { Review = new ProjectReviewConfig { ManualApproval = true } };
+
+        await (await Sut(factory).BeginAsync(project, context, CancellationToken.None)).DisposeAsync();
+
+        transitioner.Verify(t => t.TransitionAsync(
+            It.IsAny<TicketId>(), TicketLifecycleStatus.InProgress, TicketLifecycleStatus.Waiting,
+            It.IsAny<CancellationToken>()), Times.Once);
+    }
+
+    [Fact]
+    public async Task ManualApprovalWithoutAnOpenedPullRequest_StillEndsDone()
+    {
+        var (factory, transitioner) = MockServerSide();
+        var project = new ResolvedProject { Review = new ProjectReviewConfig { ManualApproval = true } };
+
+        await (await Sut(factory).BeginAsync(project, TicketContext("PROJ-1"), CancellationToken.None)).DisposeAsync();
 
         transitioner.Verify(t => t.TransitionAsync(
             It.IsAny<TicketId>(), TicketLifecycleStatus.InProgress, TicketLifecycleStatus.Done,

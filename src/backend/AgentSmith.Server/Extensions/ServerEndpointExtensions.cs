@@ -56,6 +56,7 @@ internal static class ServerEndpointExtensions
         app.MapPullRequestQueryEndpoints(); // p0347: the Pull Requests page read surface
         app.MapTicketQueryEndpoints(); // 2026-10-13-9a59a: the ticket page read surface
         app.MapTicketApprovalPreviewEndpoints(); // 2026-10-13-9a59l: what approving would do
+        app.MapTicketChangeReviewEndpoints(); // Agent Taro: before/after review, revision feedback and approval
         app.MapTicketDeriveSpecsEndpoints(); // 2026-10-26-bdd0e: derive a ticket's specs without an attempt
         app.MapDirectTicketEndpoints(); // Agent Taro: known work goes straight to a ticket and code run
         app.MapRunDeletionEndpoints(); // p0337: dashboard run cleanup (destructive, UI-API-gated)

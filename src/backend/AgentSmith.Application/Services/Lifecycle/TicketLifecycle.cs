@@ -34,6 +34,25 @@ namespace AgentSmith.Application.Services.Lifecycle;
 /// </remarks>
 public sealed class TicketLifecycle(ISpecApprovalStore? approvals = null, TimeProvider? time = null)
 {
+    public async Task ReadyForReviewAsync(
+        ITicketProviderFactory ticketFactory,
+        TrackerConnection ticketConfig,
+        TicketId ticketId,
+        string summary,
+        ILogger logger,
+        CancellationToken cancellationToken)
+    {
+        try
+        {
+            await ticketFactory.Create(ticketConfig).UpdateStatusAsync(ticketId, summary, cancellationToken);
+            logger.LogInformation("Ticket {Ticket} is waiting for human review", ticketId);
+        }
+        catch (Exception ex)
+        {
+            logger.LogWarning(ex, "Failed to report that ticket {Ticket} is ready for review", ticketId);
+        }
+    }
+
     public async Task FinalizeAsync(
         ITicketProviderFactory ticketFactory,
         TrackerConnection ticketConfig,

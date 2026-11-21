@@ -19,4 +19,5 @@ public sealed record CommitAndPRContext(
     PipelineContext Pipeline) : ICommandContext
 {
     public RepoConnection RepoConnection => Configs[0];
+    public ProjectReviewConfig Review { get; init; } = new();
 }

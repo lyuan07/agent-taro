@@ -62,7 +62,10 @@ public sealed class CommitAndPRContextBuilder : IContextBuilder
             ? c
             : Array.Empty<CodeChange>();
         var ticket = pipeline.Get<Ticket>(ContextKeys.Ticket);
-        return new CommitAndPRContext(repo, changes, ticket, repos, project.Tracker, pipeline);
+        return new CommitAndPRContext(repo, changes, ticket, repos, project.Tracker, pipeline)
+        {
+            Review = project.Review,
+        };
     }
 }
 

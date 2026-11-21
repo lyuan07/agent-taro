@@ -399,9 +399,12 @@ public sealed class CommitAndPRHandler(
         var summary = completedSummary.Build(
             context.Pipeline, context.Configs.Count, opened, context.Changes, shortfall);
         context.Pipeline.TryGet<string>(ContextKeys.DoneStatus, out var doneStatus);
-        return ticketLifecycle.FinalizeAsync(
-            ticketFactory, context.TrackerConnection, context.Ticket.Id,
-            doneStatus, summary, logger, ct);
+        return context.Review.ManualApproval
+            ? ticketLifecycle.ReadyForReviewAsync(
+                ticketFactory, context.TrackerConnection, context.Ticket.Id, summary, logger, ct)
+            : ticketLifecycle.FinalizeAsync(
+                ticketFactory, context.TrackerConnection, context.Ticket.Id,
+                doneStatus, summary, logger, ct);
     }
 
     // p0235: a clear, factual run outcome — this message becomes the step's

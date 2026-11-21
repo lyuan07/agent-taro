@@ -1,4 +1,5 @@
 using AgentSmith.Contracts.Commands;
+using AgentSmith.Application.Models;
 using AgentSmith.Contracts.Models;
 using AgentSmith.Contracts.Models.Configuration;
 using AgentSmith.Contracts.Services;
@@ -38,7 +39,8 @@ public sealed class TicketAwarePipelineLifecycleCoordinator(
             // p0252: no Redis heartbeat here — run liveness is the DB ActiveRun lease
             // (attached + heartbeat-pumped by ExecutePipelineUseCase). The scope now
             // only carries the terminal lifecycle transition.
-            return new TicketLifecycleScope(transitioner, ticketId, context, logger);
+            return new TicketLifecycleScope(
+                transitioner, ticketId, context, projectConfig.Review.ManualApproval, logger);
         }
         catch (Exception ex)
         {
@@ -58,6 +60,7 @@ public sealed class TicketAwarePipelineLifecycleCoordinator(
         ITicketStatusTransitioner transitioner,
         TicketId ticketId,
         PipelineContext context,
+        bool manualApproval,
         ILogger logger) : IAsyncPipelineLifecycle
     {
         private bool _failed;
@@ -96,6 +99,11 @@ public sealed class TicketAwarePipelineLifecycleCoordinator(
             if (RunPark.IsWaitingForOperator(context)) return TicketLifecycleStatus.Waiting;
             // 2026-10-13-8762u: an attempt that stopped at a series boundary is not finished — never Done, never parked.
             if (context.TryGet<SpecSequenceProgress>(ContextKeys.SpecSequenceProgress, out var p) && p?.StoppedAtChunk == true) return TicketLifecycleStatus.Waiting;
+            if (manualApproval
+                && RunShortfall.DeliveredOn(context) is null
+                && context.TryGet<IReadOnlyList<OpenedPullRequest>>(ContextKeys.OpenedPullRequests, out var opened)
+                && opened?.Any(pr => pr.Status == OpenStatus.Opened) == true)
+                return TicketLifecycleStatus.Waiting;
             return RunShortfall.DeliveredOn(context) is null
                 ? TicketLifecycleStatus.Done
                 : TicketLifecycleStatus.Shortfall;

@@ -292,6 +292,26 @@ export interface TicketDetail {
   derivations?: TicketDerivation[] | null;
 }
 
+export interface TicketChangeReview {
+  available: boolean;
+  reason: string | null;
+  branch: string;
+  attempt: number;
+  runId: string | null;
+  beforeHtml: string | null;
+  afterHtml: string | null;
+  pullRequests: TicketPullRequest[];
+  approvable: boolean;
+  publishOnApproval: boolean;
+}
+
+export interface TicketReviewAction {
+  success: boolean;
+  message: string;
+  merged: boolean;
+  published: boolean;
+}
+
 export interface TicketSpecStep {
   id: string;
   action: string;

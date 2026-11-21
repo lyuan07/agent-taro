@@ -11,12 +11,14 @@ import type {
   RunCompute,
   RunPasses,
   TicketApprovalPreview,
+  TicketChangeReview,
   TicketConversation,
   TicketDefaults,
   TicketDetail,
   TicketListView,
   TicketReviews,
   TicketSeries,
+  TicketReviewAction,
   TicketServerBucket,
   TicketText,
 } from "@/types/tickets";
@@ -44,6 +46,32 @@ export async function fetchTickets(query: TicketListQuery = {}, signal?: AbortSi
 
 export function fetchTicketDetail(project: string, ticketId: string, signal?: AbortSignal): Promise<TicketDetail> {
   return getJson<TicketDetail>(`/api${ticketPath(project, ticketId)}`, signal);
+}
+
+export function fetchTicketChangeReview(
+  project: string, ticketId: string, signal?: AbortSignal,
+): Promise<TicketChangeReview> {
+  return getJson<TicketChangeReview>(`/api${ticketPath(project, ticketId)}/change-review`, signal);
+}
+
+async function reviewAction(path: string, init: RequestInit): Promise<TicketReviewAction> {
+  const res = await apiFetch(path, init);
+  if (res.ok || res.status === 409) return (await res.json()) as TicketReviewAction;
+  throw await refused(res, path);
+}
+
+export function postTicketReviewFeedback(
+  project: string, ticketId: string, feedback: string,
+): Promise<TicketReviewAction> {
+  const path = `/api${ticketPath(project, ticketId)}/change-review/feedback`;
+  return reviewAction(path, {
+    method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ feedback }),
+  });
+}
+
+export function approveTicketChange(project: string, ticketId: string): Promise<TicketReviewAction> {
+  const path = `/api${ticketPath(project, ticketId)}/change-review/approve`;
+  return reviewAction(path, { method: "POST" });
 }
 
 /** Without a run id the ticket's latest cut with specs; with one, that attempt's cut and gate. */

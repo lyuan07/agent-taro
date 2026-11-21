@@ -59,4 +59,5 @@ public sealed class RawProjectEntry
 
     public PollingConfig Polling { get; set; } = new();
     public SandboxConfig? Sandbox { get; set; }
+    public ProjectReviewConfig Review { get; set; } = new();
 }

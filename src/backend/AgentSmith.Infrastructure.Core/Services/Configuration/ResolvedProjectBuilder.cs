@@ -103,5 +103,6 @@ public sealed class ResolvedProjectBuilder(
             AzuredevopsTrigger = raw.AzuredevopsTrigger,
             Polling = raw.Polling,
             Sandbox = raw.Sandbox,
+            Review = raw.Review,
         };
 }
