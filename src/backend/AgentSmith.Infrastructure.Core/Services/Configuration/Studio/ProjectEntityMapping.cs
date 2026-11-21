@@ -26,7 +26,8 @@ internal static class ProjectEntityMapping
             project.DefaultPipeline,
             ToTemplates(project),
             ToSandbox(project),
-            [.. project.DesignSources]);
+            [.. project.DesignSources],
+            project.Review);
     }
 
     /// <summary>

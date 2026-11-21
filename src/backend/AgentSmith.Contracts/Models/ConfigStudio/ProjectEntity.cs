@@ -1,3 +1,5 @@
+using AgentSmith.Contracts.Models.Configuration;
+
 namespace AgentSmith.Contracts.Models.ConfigStudio;
 
 /// <summary>
@@ -36,7 +38,9 @@ public sealed record ProjectEntity(
     ProjectSandbox? Sandbox = null,
     // 2026-10-01-7f7aa: names from the design-sources catalog. Nullable for the same reason
     // Templates is — absent leaves the stored list alone.
-    IReadOnlyList<string>? DesignSources = null)
+    IReadOnlyList<string>? DesignSources = null,
+    // Agent Taro: null preserves the stored review gate; a present block replaces it.
+    ProjectReviewConfig? Review = null)
 {
     public ProjectEntity() : this(string.Empty, string.Empty, string.Empty, [], null, []) { }
 }
