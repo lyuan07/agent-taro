@@ -113,14 +113,14 @@ describe("TicketChangeReview", () => {
     confirm.mockRestore();
   });
 
-  it("asks for confirmation before approving and publishing", async () => {
-    const confirm = vi.spyOn(window, "confirm").mockReturnValue(true);
+  it("approves and publishes immediately without another confirmation", async () => {
+    const confirm = vi.spyOn(window, "confirm");
     render(<TicketChangeReview detail={detail} />);
 
     fireEvent.click(await screen.findByRole("button", { name: "Approve, merge & publish" }));
 
-    expect(confirm).toHaveBeenCalledWith("Approve this change and merge the pull request and publish the site?");
     await waitFor(() => expect(api.approve).toHaveBeenCalledWith("test-website", "5"));
+    expect(confirm).not.toHaveBeenCalled();
     confirm.mockRestore();
   });
 });

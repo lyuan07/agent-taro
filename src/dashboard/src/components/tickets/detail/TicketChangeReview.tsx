@@ -85,8 +85,6 @@ export function TicketChangeReview({ detail }: { detail: TicketDetail }) {
   };
 
   const approve = async () => {
-    const action = review.publishOnApproval ? "merge the pull request and publish the site" : "merge the pull request";
-    if (!window.confirm(`Approve this change and ${action}?`)) return;
     setBusy("approve");
     setNotice(null);
     try {
