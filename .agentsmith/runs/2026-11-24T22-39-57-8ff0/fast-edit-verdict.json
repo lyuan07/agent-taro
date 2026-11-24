@@ -1,0 +1,24 @@
+{
+  "status": "failed",
+  "build_ran": false,
+  "build_passed": false,
+  "tests_ran": false,
+  "tests_passed": false,
+  "summary": "Successful ticket creation and run retries now open the ticket’s detail page. Updated the redirect assertions and left the changes uncommitted. The event mirror and diff checks passed. The dashboard build and tests could not start because pnpm was unavailable and the package registry could not be resolved.",
+  "failing_tests": [],
+  "baseline_failing_tests": [],
+  "ignored_instructions": [
+    {
+      "quote": "Plan first — explore codebase, design approach, get user approval before coding.",
+      "reason": "The Fast edit request explicitly directed implementation without a planning conversation."
+    },
+    {
+      "quote": "Write the spec first",
+      "reason": "The Fast edit request supplied the requirement directly and asked for the smallest complete change."
+    },
+    {
+      "quote": "Commit — one commit per spec, descriptive message, on the work branch",
+      "reason": "The surrounding workflow owns branch and commit creation."
+    }
+  ]
+}

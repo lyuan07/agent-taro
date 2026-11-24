@@ -54,7 +54,7 @@ async function chooseProject(name: string) {
 }
 
 describe("NewTicketForm", () => {
-  it("lets known work choose a project and start without a design conversation", async () => {
+  it("opens the newly created ticket after starting its run", async () => {
     createTicket.mockResolvedValue({
       project: "test-website", ticketId: "42", title: "Make it pink",
       ticketUrl: "https://github.test/issues/42", runId: "r-42", state: "running", note: null,
@@ -70,7 +70,7 @@ describe("NewTicketForm", () => {
     await waitFor(() => expect(createTicket).toHaveBeenCalledWith(
       "test-website", "Make it pink", "Use a blush background.", "fast", undefined,
     ));
-    expect(push).toHaveBeenCalledWith("/jobs/r-42");
+    expect(push).toHaveBeenCalledWith("/tickets/test-website/42");
   });
 
   it("keeps a created ticket visible and retries when its run could not start", async () => {
@@ -95,7 +95,7 @@ describe("NewTicketForm", () => {
 
     fireEvent.click(screen.getByRole("button", { name: "Try again" }));
     await waitFor(() => expect(retryTicket).toHaveBeenCalledWith("test-website", "1", "fast"));
-    expect(push).toHaveBeenCalledWith("/jobs/r-1");
+    expect(push).toHaveBeenCalledWith("/tickets/test-website/1");
   });
 
   it("lets the operator choose the full Big edit pipeline", async () => {
