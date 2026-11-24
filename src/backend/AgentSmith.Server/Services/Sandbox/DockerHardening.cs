@@ -36,11 +36,14 @@ public sealed class DockerHardening(DockerSandboxOptions options)
             yield return $"{options.CodexAuthVolume}:/run/agentsmith/codex-auth:ro";
     }
 
-    public void HardenToolchain(HostConfig host, SandboxSecurityContext profile)
+    public void HardenToolchain(HostConfig host, SandboxSecurityContext profile, bool runsFastEditCodex)
     {
         if (!profile.Confined) return;
         host.SecurityOpt = [NoNewPrivileges];
-        if (!profile.RunAsRoot) host.CapDrop = ["ALL"];
+        if (profile.RunAsRoot) return;
+        host.CapDrop = ["ALL"];
+        if (runsFastEditCodex && options.FastEditSeccompProfile is { } seccomp)
+            host.SecurityOpt.Add($"seccomp={seccomp}");
     }
 
     public void HardenLoader(HostConfig host, SandboxSecurityContext profile)

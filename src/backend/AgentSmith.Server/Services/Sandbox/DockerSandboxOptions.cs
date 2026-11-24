@@ -28,6 +28,8 @@ public sealed class DockerSandboxOptions
     /// outside the workspace; the Fast edit job copies only that file into its ephemeral home.</summary>
     public string? CodexAuthVolume { get; set; }
 
+    public string? FastEditSeccompProfile { get; set; }
+
     /// <summary>2026-10-25-c5a7g: the proxy sandbox traffic goes through (SANDBOX_EGRESS_PROXY), or null.</summary>
     public SandboxEgressProxy? EgressProxy { get; set; }
 }

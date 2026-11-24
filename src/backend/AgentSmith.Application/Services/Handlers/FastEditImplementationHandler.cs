@@ -32,7 +32,7 @@ public sealed class FastEditImplementationHandler(
     private static CommandResult Record(
         PipelineContext pipeline, FastEditJobOutcome outcome, TimeSpan elapsed)
     {
-        if (outcome.Step.ExitCode != 0)
+        if (outcome.Step.TimedOut || outcome.Step.ExitCode != 0)
             return CommandResult.Fail(
                 $"Codex implementation job failed (exit {outcome.Step.ExitCode}): {outcome.Step.ErrorMessage ?? "no diagnostic"}");
         var verification = MasterVerificationParser.TryParse(outcome.FinalAnswer);
@@ -42,6 +42,9 @@ public sealed class FastEditImplementationHandler(
         pipeline.Set(ContextKeys.MasterSkillName, "fast-edit-codex-job");
         pipeline.Set(ContextKeys.MasterTurnsUsed, 1);
         pipeline.Set(ContextKeys.MasterVerification, verification);
+        if (verification.Status is not (VerificationStatus.Green or VerificationStatus.NoTests))
+            return CommandResult.Fail($"Codex implementation verification failed: {verification.Summary ?? "no diagnostic"}");
+
         pipeline.Set(ContextKeys.CodeChanges, (IReadOnlyList<CodeChange>)[]);
         return CommandResult.Ok(
             $"Codex implementation job produced a reviewable workspace in {elapsed.TotalSeconds:F1}s ({verification.Status}).");

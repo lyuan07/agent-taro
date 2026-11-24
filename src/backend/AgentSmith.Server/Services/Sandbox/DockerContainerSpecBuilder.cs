@@ -103,7 +103,7 @@ public sealed class DockerContainerSpecBuilder(SandboxOwnerIdentity owner, Docke
             Memory = r.MemoryLimitToBytes(),
             MemoryReservation = r.MemoryRequestToBytes()
         };
-        hardening.HardenToolchain(host, Profile(spec));
+        hardening.HardenToolchain(host, Profile(spec), spec.RunsFastEditCodex);
         return host;
     }
 }

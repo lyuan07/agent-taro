@@ -1,4 +1,5 @@
 using AgentSmith.Application.Services.Sandbox;
+using AgentSmith.Contracts.Commands;
 using AgentSmith.Contracts.Models.Configuration;
 using AgentSmith.Contracts.Sandbox;
 using AgentSmith.Domain.Models;
@@ -65,6 +66,7 @@ public sealed class SandboxSpecBuilder(
                 _global.HardeningEnabled, projectConfig.Sandbox?.RunAsRoot == true),
             // 2026-08-31-46d7: the pull credential is a global supply-chain setting, so it
             // rides straight from the global block onto the spec with no project layer.
-            ImagePullSecrets: _global.ImagePullSecrets);
+            ImagePullSecrets: _global.ImagePullSecrets,
+            RunsFastEditCodex: pipelineName == PipelinePresets.FastEditName);
     }
 }

@@ -19,9 +19,17 @@ public sealed class DockerSandboxOptionsReader(Func<string, string?> environment
         // p0407: warm package caches are what every run wants; the switch exists for
         // the operator who wants a provably cold restore or is short on disk.
         PackageCacheEnabled = !bool.TryParse(environment("SANDBOX_PACKAGE_CACHE"), out var cache) || cache,
+        FastEditSeccompProfile = ReadSeccompProfile(environment("SANDBOX_FAST_EDIT_SECCOMP_PROFILE")),
         CodexAuthVolume = NamedVolume(environment("SANDBOX_CODEX_AUTH_VOLUME")),
         EgressProxy = SandboxEgressProxy.From(environment("SANDBOX_EGRESS_PROXY"))
     };
+
+    private static string? ReadSeccompProfile(string? path)
+    {
+        if (NullIfBlank(path) is not { } configuredPath) return null;
+        using var document = System.Text.Json.JsonDocument.Parse(File.ReadAllText(configuredPath));
+        return System.Text.Json.JsonSerializer.Serialize(document.RootElement);
+    }
 
     private static string? NullIfBlank(string? value) =>
         string.IsNullOrWhiteSpace(value) ? null : value.Trim();
