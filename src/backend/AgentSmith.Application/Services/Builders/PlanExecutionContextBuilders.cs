@@ -31,6 +31,15 @@ public sealed class ApprovalContextBuilder : IContextBuilder
     }
 }
 
+public sealed class FastEditImplementationContextBuilder : IContextBuilder
+{
+    public ICommandContext Build(PipelineCommand command, ResolvedProject project, PipelineContext pipeline) =>
+        new FastEditImplementationContext(
+            pipeline.Get<Ticket>(ContextKeys.Ticket),
+            pipeline.Get<Repository>(ContextKeys.Repository),
+            pipeline);
+}
+
 public sealed class WriteRunResultContextBuilder : IContextBuilder
 {
     public ICommandContext Build(PipelineCommand command, ResolvedProject project, PipelineContext pipeline)

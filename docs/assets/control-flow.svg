@@ -302,7 +302,7 @@
   <rect x="745" y="1360" width="11" height="18" rx="3" class="cf-surface"/>
   <line x1="40" y1="1402" x2="880" y2="1402" class="cf-rule"/>
   <text x="40" y="1420" class="cf-mono" font-size="12" font-weight="600" text-anchor="start">fast-edit</text>
-  <text x="40" y="1436" class="cf-mute" font-size="9.5" font-weight="400" text-anchor="start">coding-agent-master · 18 steps · 3 with a model</text>
+  <text x="40" y="1436" class="cf-mute" font-size="9.5" font-weight="400" text-anchor="start"> · 17 steps · 3 with a model</text>
   <rect x="430" y="1408" width="11" height="18" rx="3" class="cf-surface"/>
   <rect x="445" y="1408" width="11" height="18" rx="3" class="cf-surface"/>
   <rect x="460" y="1408" width="11" height="18" rx="3" class="cf-surface"/>
@@ -317,10 +317,9 @@
   <rect x="595" y="1408" width="11" height="18" rx="3" class="cf-surface"/>
   <rect x="610" y="1408" width="11" height="18" rx="3" class="cf-gate"/>
   <rect x="625" y="1408" width="11" height="18" rx="3" class="cf-model"/>
-  <rect x="640" y="1408" width="11" height="18" rx="3" class="cf-gate"/>
-  <rect x="655" y="1408" width="11" height="18" rx="3" class="cf-surface"/>
-  <rect x="670" y="1408" width="11" height="18" rx="3" class="cf-model"/>
-  <rect x="685" y="1408" width="11" height="18" rx="3" class="cf-surface"/>
+  <rect x="640" y="1408" width="11" height="18" rx="3" class="cf-surface"/>
+  <rect x="655" y="1408" width="11" height="18" rx="3" class="cf-model"/>
+  <rect x="670" y="1408" width="11" height="18" rx="3" class="cf-surface"/>
   <line x1="40" y1="1450" x2="880" y2="1450" class="cf-rule"/>
   <text x="40" y="1468" class="cf-mono" font-size="12" font-weight="600" text-anchor="start">init-project</text>
   <text x="40" y="1484" class="cf-mute" font-size="9.5" font-weight="400" text-anchor="start">project-discovery · 13 steps · 2 with a model</text>

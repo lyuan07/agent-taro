@@ -1,3 +1,4 @@
+using System.Diagnostics;
 using AgentSmith.Sandbox.Wire;
 using AgentSmith.Sandbox.Agent.Services;
 using FluentAssertions;
@@ -103,7 +104,7 @@ public class ProcessRunnerTests
         var info = new System.Diagnostics.ProcessStartInfo();
         info.Environment["PATH"] = "/usr/bin:/bin";
 
-        ProcessRunner.ApplyPythonPath(info, "/shared/python/bin", stepEnv: null);
+        ProcessRunner.ApplyPayloadPath(info, ["/shared/python/bin"], stepEnv: null);
 
         info.Environment["PATH"].Should().Be("/shared/python/bin:/usr/bin:/bin");
     }
@@ -114,9 +115,20 @@ public class ProcessRunnerTests
         var info = new System.Diagnostics.ProcessStartInfo();
         info.Environment["PATH"] = "/usr/bin";
 
-        ProcessRunner.ApplyPythonPath(info, pythonBinDir: null, stepEnv: null);
+        ProcessRunner.ApplyPayloadPath(info, [null], stepEnv: null);
 
         info.Environment["PATH"].Should().Be("/usr/bin");
+    }
+
+    [Fact]
+    public void ApplyCodexPath_PayloadPresent_PrependsItsBin()
+    {
+        var info = new ProcessStartInfo();
+        info.Environment["PATH"] = "/usr/bin";
+
+        ProcessRunner.ApplyPayloadPath(info, ["/shared/codex/bin"], null);
+
+        info.Environment["PATH"].Should().Be("/shared/codex/bin:/usr/bin");
     }
 
     [Fact]
@@ -126,7 +138,7 @@ public class ProcessRunnerTests
         var stepEnv = new Dictionary<string, string> { ["PATH"] = "/custom" };
         info.Environment["PATH"] = "/custom";
 
-        ProcessRunner.ApplyPythonPath(info, "/shared/python/bin", stepEnv);
+        ProcessRunner.ApplyPayloadPath(info, ["/shared/python/bin"], stepEnv);
 
         info.Environment["PATH"].Should().Be("/custom", "an explicit step PATH is never overridden");
     }

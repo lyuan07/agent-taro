@@ -108,8 +108,8 @@ public static class PipelineHandlersExtensions
             .AddTransient<Tools.TicketActToolsFactory>().AddTransient<SpecDialog.SeriesVerification>().AddSingleton<Tools.DesignWorkToolGate>().AddTransient<Sandbox.WorkCloneOpener>(); // fcd7b, 4778
         services.AddSingleton<Polling.PipelineResolver>();
         services.AddSingleton<ScannerObservationFactory>();
-        services.AddTransient<ICommandHandler<ApprovalContext>, ApprovalHandler>();
-        services.AddTransient<ICommandHandler<AgenticMasterContext>, AgenticMasterHandler>().AddMasterPasses(); // 9a59f
+        services.AddTransient<ICommandHandler<ApprovalContext>, ApprovalHandler>().AddTransient<ICommandHandler<AgenticMasterContext>, AgenticMasterHandler>().AddMasterPasses() // 9a59f
+            .AddTransient<ICommandHandler<FastEditImplementationContext>, FastEditImplementationHandler>().AddTransient<FastEditAttachmentMaterializer>().AddTransient<FastEditPrompt>().AddTransient<FastEditCodexJob>();
         services.AddTransient<ITicketDocumentMaterializer, TicketDocumentMaterializer>();
         services.AddTransient<GitBranchPusher>(); // p0422
         services.AddTransient<SandboxGitOperations>();

@@ -19,6 +19,12 @@ internal sealed class PayloadTreeCopier(ILogger logger)
     /// <summary>Directory name of the python payload next to the injected agent binary.</summary>
     public const string PythonDirName = "python";
 
+    /// <summary>Where the carrier stages the pinned Codex CLI payload.</summary>
+    public const string CarrierCodexPath = "/codex";
+
+    /// <summary>Directory name of the Codex payload beside the injected agent.</summary>
+    public const string CodexDirName = "codex";
+
     public void CopyIfPresent(string sourceRoot, string targetRoot)
     {
         if (!Directory.Exists(sourceRoot))

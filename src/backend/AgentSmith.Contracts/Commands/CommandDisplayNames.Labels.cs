@@ -40,6 +40,7 @@ public static partial class CommandDisplayNames
         [CommandNames.Approval] = "Await approval",
         [CommandNames.AgenticExecute] = "Execute plan",
         [CommandNames.AgenticMaster] = "Run master skill",
+        [CommandNames.FastEditImplementation] = "Implement Fast edit",
         [CommandNames.LoadCachedCodeMap] = "Load cached code map",
         [CommandNames.GroundSpecDialog] = "Ground the design conversation",
         [CommandNames.CollectSpecDialogReply] = "Collect design reply",

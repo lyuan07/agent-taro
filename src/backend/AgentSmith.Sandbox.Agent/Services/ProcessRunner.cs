@@ -52,7 +52,7 @@ internal sealed class ProcessRunner : IProcessRunner
 
     // p0357: the injected relocatable CPython lives next to the agent binary
     // (/shared/python, see PayloadTreeCopier). Resolved once per process.
-    private static readonly string? PythonBinDir = ResolvePythonBinDir();
+    private static readonly string?[] PayloadBinDirs = [ResolvePayloadBinDir(PayloadTreeCopier.CodexDirName), ResolvePayloadBinDir(PayloadTreeCopier.PythonDirName)];
 
     private static ProcessStartInfo BuildStartInfo(Step step)
     {
@@ -73,29 +73,30 @@ internal sealed class ProcessRunner : IProcessRunner
         {
             info.Environment[key] = value;
         }
-        ApplyPythonPath(info, PythonBinDir, step.Env);
+        ApplyPayloadPath(info, PayloadBinDirs, step.Env);
         AgentProcessEnvironment.Scrub(info, step.Env); // 2026-10-02-35b2
         return info;
     }
 
     // p0357: prepend the payload's bin/ so `python3` resolves in every toolchain
     // image. A step that sets PATH explicitly wins — never override step env.
-    internal static void ApplyPythonPath(
-        ProcessStartInfo info, string? pythonBinDir, IReadOnlyDictionary<string, string>? stepEnv)
+    internal static void ApplyPayloadPath(
+        ProcessStartInfo info, IEnumerable<string?> binDirs, IReadOnlyDictionary<string, string>? stepEnv)
     {
-        if (pythonBinDir is null) return;
         if (stepEnv?.ContainsKey("PATH") == true) return;
+        var prefix = string.Join(':', binDirs.OfType<string>());
+        if (prefix.Length == 0) return;
         var existing = info.Environment.TryGetValue("PATH", out var path) ? path : null;
         info.Environment["PATH"] = string.IsNullOrEmpty(existing)
-            ? pythonBinDir
-            : $"{pythonBinDir}:{existing}";
+            ? prefix
+            : $"{prefix}:{existing}";
     }
 
-    private static string? ResolvePythonBinDir()
+    private static string? ResolvePayloadBinDir(string payload)
     {
         var agentDir = Path.GetDirectoryName(Environment.ProcessPath);
         if (string.IsNullOrEmpty(agentDir)) return null;
-        var bin = Path.Combine(agentDir, PayloadTreeCopier.PythonDirName, "bin");
+        var bin = Path.Combine(agentDir, payload, "bin");
         return Directory.Exists(bin) ? bin : null;
     }
 

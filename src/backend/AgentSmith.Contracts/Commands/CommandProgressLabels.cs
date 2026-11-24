@@ -49,6 +49,7 @@ public static partial class CommandNames
         [Approval] = "Awaiting approval",
         [AgenticExecute] = "Executing plan",
         [AgenticMaster] = "Running master skill",
+        [FastEditImplementation] = "Implementing and testing Fast edit",
         [LoadCachedCodeMap] = "Loading cached code map",
         [GroundSpecDialog] = "Grounding the design conversation",
         [CollectSpecDialogReply] = "Collecting design reply",

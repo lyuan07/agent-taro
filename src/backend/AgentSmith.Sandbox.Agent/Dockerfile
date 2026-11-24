@@ -81,6 +81,19 @@ RUN set -eux; \
     rm /tmp/python.tar.gz; \
     /python/bin/python3 --version
 
+# 2026-11-24-b0a3: Fast edit runs one Codex process in the toolchain workspace.
+# Keep the CLI and its Node runtime in the carrier payload so project images stay
+# unchanged. The package version is pinned and npm resolves the matching Linux
+# native package independently for each build platform.
+FROM node:22-bookworm-slim AS codex-fetch
+ARG CODEX_CLI_VERSION=0.171.0
+RUN npm install --global --omit=dev "@openai/codex@${CODEX_CLI_VERSION}" \
+    && mkdir -p /codex/bin /codex/lib \
+    && cp /usr/local/bin/node /codex/bin/node \
+    && cp -R /usr/local/lib/node_modules/@openai/codex /codex/lib/codex \
+    && ln -s ../lib/codex/bin/codex.js /codex/bin/codex \
+    && /codex/bin/codex --version
+
 # Stage 2: minimal carrier — Microsoft's official runtime-deps image, which is
 # the documented minimal base for self-contained .NET binaries (provides
 # glibc + libgcc + libstdc++ + libz + libssl + ICU stubs). Distroless variants
@@ -106,6 +119,9 @@ ENV AGENTSMITH_RELEASE_VERSION=$AGENTSMITH_RELEASE_VERSION
 # p0357: the relocatable CPython payload — --inject copies it to /shared/python and
 # the agent's ProcessRunner prepends its bin/ to every step's PATH.
 COPY --from=python-fetch /python /python
+# The injector copies this beside /shared/agent; Fast edit invokes the absolute
+# path so it cannot accidentally run a toolchain image's unrelated binary.
+COPY --from=codex-fetch /codex /codex
 # 2026-10-16-8648: the launcher and the musl agent tree — --inject places the launcher at the
 # target path, this binary beside it as agent-gnu, and /musl as musl/.
 COPY --from=launcher --chmod=755 /launcher /launcher

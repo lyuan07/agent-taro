@@ -65,7 +65,7 @@ public class PipelinePresetsTests
     }
 
     [Fact]
-    public void FastEdit_SkipsSpecificationCeremony_ButKeepsSandboxImplementationAndDraftPr()
+    public void FastEdit_UsesOneCodexJob_AndKeepsTheDraftPrLifecycle()
     {
         var fast = PipelinePresets.FastEdit;
 
@@ -74,8 +74,7 @@ public class PipelinePresetsTests
             CommandNames.CheckoutSource,
             CommandNames.RunPreflight,
             CommandNames.MaterializeReferenceSets,
-            CommandNames.AgenticMaster,
-            CommandNames.MasterOpenQuestions,
+            CommandNames.FastEditImplementation,
             CommandNames.WriteRunResult,
             CommandNames.CommitAndPR);
         fast.Should().NotContain(CommandNames.ScopeRepos)
@@ -84,9 +83,11 @@ public class PipelinePresetsTests
             .And.NotContain(CommandNames.ReviewSpecs)
             .And.NotContain(CommandNames.SpecGate)
             .And.NotContain(CommandNames.SpecSequence)
-            .And.NotContain(CommandNames.ReviewSpecDiff);
+            .And.NotContain(CommandNames.ReviewSpecDiff)
+            .And.NotContain(CommandNames.AgenticMaster)
+            .And.NotContain(CommandNames.MasterOpenQuestions);
         PipelinePresets.ExpectsCodeChanges(PipelinePresets.FastEditName).Should().BeTrue();
-        PipelinePresets.ParksOpenQuestions(PipelinePresets.FastEditName).Should().BeTrue();
+        PipelinePresets.ParksOpenQuestions(PipelinePresets.FastEditName).Should().BeFalse();
         PipelinePresets.MasterFor(PipelinePresets.FastEditName).Should().Be(PipelinePresets.CodingMaster);
         PipelinePresets.CatalogPipelineName(PipelinePresets.FastEditName).Should().Be(PipelinePresets.CodeName);
     }

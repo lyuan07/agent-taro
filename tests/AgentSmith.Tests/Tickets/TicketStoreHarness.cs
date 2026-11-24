@@ -22,6 +22,7 @@ using AgentSmith.Tests.TestSupport;
 using Microsoft.Data.Sqlite;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.DependencyInjection.Extensions;
 using Moq;
 
 namespace AgentSmith.Tests.Tickets;
@@ -73,6 +74,9 @@ internal sealed class TicketStoreHarness : IDisposable
         services.AddSingleton<ITicketRequirementStore, TicketRequirementRepository>() // 2026-10-14-dbcen: never-run rows and the graph
             .AddSingleton<AgentSmith.Application.Services.Claim.UnmetTicketRequirements>();
         services.AddTicketReaders();
+        services.RemoveAll<AgentSmith.Server.Services.Tickets.Review.TicketChangeReview>();
+        services.RemoveAll<AgentSmith.Server.Services.Tickets.Review.TicketReviewRevisionActions>();
+        services.RemoveAll<AgentSmith.Server.Services.Tickets.Review.TicketReviewApproval>();
         services.AddTicketDefaults(); // 2026-10-13-8762p
         configure?.Invoke(services);
         _provider = services.BuildServiceProvider(new ServiceProviderOptions { ValidateOnBuild = true, ValidateScopes = true });

@@ -194,6 +194,19 @@ public sealed class DockerContainerSpecBuilderTests
     }
 
     [Fact]
+    public void BuildToolchain_WithCodexAuthVolume_MountsItReadOnlyOutsideTheWorkspace()
+    {
+        var options = new DockerSandboxOptions { CodexAuthVolume = "codex-auth" };
+        var builder = new DockerContainerSpecBuilder(Owner, new DockerHardening(options));
+
+        var spec = builder.BuildToolchain(
+            "tc-1", Vols("s", "w"), "job", "redis",
+            new SandboxSpec("img", ResourceLimits.Default, "ai"));
+
+        spec.HostConfig.Binds.Should().Contain("codex-auth:/run/agentsmith/codex-auth:ro");
+    }
+
+    [Fact]
     public void BuildToolchain_NullRunId_OmitsRunIdLabel_KeepsJobIdLabel()
     {
         var spec = _builder.BuildToolchain(

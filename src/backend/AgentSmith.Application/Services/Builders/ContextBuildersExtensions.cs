@@ -40,6 +40,7 @@ public static class ContextBuildersExtensions
         AddBuilder<CheckSpecPremisesContextBuilder>(services, CommandNames.CheckSpecPremises); // 0e79c
         AddBuilder<EmptyPlanCheckContextBuilder>(services, CommandNames.EmptyPlanCheck);
         AddBuilder<ApprovalContextBuilder>(services, CommandNames.Approval);
+        AddBuilder<FastEditImplementationContextBuilder>(services, CommandNames.FastEditImplementation);
         services.AddSingleton(sp => new KeyedContextBuilder(
             CommandNames.AgenticMaster, new AgenticMasterContextBuilder(sp.GetRequiredService<IMasterCatalog>())));
         AddBuilder<LoadCachedCodeMapContextBuilder>(services, CommandNames.LoadCachedCodeMap);

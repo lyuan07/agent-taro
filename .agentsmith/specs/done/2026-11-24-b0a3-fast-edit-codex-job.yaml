@@ -1,0 +1,44 @@
+# yaml-language-server: $schema=../../spec.schema.json
+spec: 2026-11-24-b0a3
+goal: "Fast edit uses one Codex implementation job inside the isolated checkout, while the existing ticket, verification, review, revision and approval lifecycle stays intact."
+
+applies_to: "default (Fast edit pipeline and isolated implementation execution)"
+
+facts:
+  - claim: "Fast edit currently enters AgenticMaster, whose external-worker provider launches one CLI process for each model call."
+    evidence: "src/backend/AgentSmith.Contracts/Commands/PipelinePresets.FastEdit.cs; src/backend/AgentSmith.Infrastructure/Services/Workers/AgentCliWorkerProcessRunner.cs"
+  - claim: "The surrounding pipeline owns checkout, result recording, pull-request creation and review cross-linking outside the master step."
+    evidence: "src/backend/AgentSmith.Contracts/Commands/PipelinePresets.FastEdit.cs"
+
+scope:
+  in: "One Fast edit implementation command; ticket, conversation and attachment context; exactly one Codex CLI process in one isolated repository checkout; captured verification and result evidence; deterministic and synthetic color-change validation."
+  out: "Big edit, the external-worker provider, specification derivation/review, merge, deployment and automatic human approval."
+
+steps:
+  - id: contract
+    action: "Give Fast edit its own implementation-job command, context and result contract."
+  - id: job
+    action: "Run one Codex process in the isolated checkout with the complete requirement record and require it to read, edit and test there."
+  - id: lifecycle
+    action: "Feed the job result into the existing verification, run-result and draft-PR lifecycle without changing Big edit."
+  - id: evidence
+    action: "Prove attachments, revisions, verification, review branches and human approval remain on their existing paths; measure a synthetic color change from start to reviewable change and to PR."
+
+evidence:
+  benchmark: "lyuan07/test-website draft PR #12"
+  reviewable_seconds: 27.5
+  draft_pr_seconds: 110.7
+  verification: "Codex 6/6 tests; independent 6/6 tests; diff check clean"
+
+tests:
+  - "Fast edit resolves the implementation-job command and contains no AgenticMaster or MasterOpenQuestions step."
+  - "The implementation job launches one process in the isolated repository checkout with ticket, conversation and attachment context."
+  - "A successful job records verification evidence for the existing result and draft-PR handlers."
+  - "The Big edit command sequence is byte-for-byte unchanged."
+  - "A synthetic color change produces a tested diff and separate reviewable-change and PR timings."
+
+done:
+  - "Fast edit performs one Codex implementation job and no mandatory planning, progress, verdict-repair or clarification model conversations."
+  - "Attachments, ticket revisions, verification, review branches and human approval are preserved."
+  - "Big edit is unchanged."
+  - "Verified changes are pushed for human rollout approval; nothing is merged or deployed."
