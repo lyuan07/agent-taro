@@ -30,7 +30,11 @@ public sealed class DockerContainerSpecBuilder(SandboxOwnerIdentity owner, Docke
     public CreateContainerParameters BuildLoader(
         string containerName, string sharedVolume, string agentImage, SandboxSecurityContext profile)
     {
-        var host = new HostConfig { AutoRemove = false, Binds = [$"{sharedVolume}:{SharedMount}"] };
+        var host = new HostConfig
+        {
+            AutoRemove = false,
+            Binds = [.. hardening.LoaderBinds(sharedVolume, SharedMount)]
+        };
         hardening.HardenLoader(host, profile);
         return new() { Name = containerName, Image = agentImage, Cmd = ["--inject", $"{SharedMount}/agent"], HostConfig = host };
     }

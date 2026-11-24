@@ -43,6 +43,7 @@ internal sealed class BinaryInjector(
         // the agent binary. Absent payload (older carrier) is a silent no-op.
         if (!string.IsNullOrEmpty(directory))
         {
+            new CodexAuthInjector().CopyIfPresent(directory);
             new PayloadTreeCopier(logger).CopyIfPresent(
                 PayloadTreeCopier.CarrierPythonPath,
                 Path.Combine(directory, PayloadTreeCopier.PythonDirName));

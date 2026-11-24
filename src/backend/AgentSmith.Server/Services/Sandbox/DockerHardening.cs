@@ -32,6 +32,11 @@ public sealed class DockerHardening(DockerSandboxOptions options)
         var suffix = volumes.Home is null ? string.Empty : NoCopy;
         yield return $"{volumes.Work}:{workMount}{suffix}";
         if (volumes.Home is not null) yield return $"{volumes.Home}:{SandboxSecurityContext.Home}{NoCopy}";
+    }
+
+    public IEnumerable<string> LoaderBinds(string sharedVolume, string sharedMount)
+    {
+        yield return $"{sharedVolume}:{sharedMount}";
         if (!string.IsNullOrWhiteSpace(options.CodexAuthVolume))
             yield return $"{options.CodexAuthVolume}:/run/agentsmith/codex-auth:ro";
     }

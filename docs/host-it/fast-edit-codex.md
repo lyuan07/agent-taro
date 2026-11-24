@@ -18,14 +18,16 @@ need to install Codex.
 Codex authentication must be mounted outside `/work`:
 
 - Docker: create a named volume whose root contains `auth.json`, then set
-  `SANDBOX_CODEX_AUTH_VOLUME` to that volume name on the Server.
+  `SANDBOX_CODEX_AUTH_VOLUME` to that volume name on the Server. The privileged
+  loader reads that volume and stages a read-only copy in the job-private shared
+  volume; the persistent credential is never mounted into the toolchain container.
 - Kubernetes: mount an operator-created Secret key at
   `/run/agentsmith/codex-auth/auth.json` through the project's existing
   `sandbox.secrets.files` configuration.
 
-The source credential is read-only. At job start, only `auth.json` is copied into the
-sandbox's ephemeral home. It is never placed in the repository, a Step environment value,
-or a Redis payload.
+The source credential is read-only and may retain Codex's mode `0600`. At job start,
+only `auth.json` is copied into the sandbox's ephemeral home. It is never placed in the
+repository, a Step environment value, or a Redis payload.
 
 ## Approval and canary
 

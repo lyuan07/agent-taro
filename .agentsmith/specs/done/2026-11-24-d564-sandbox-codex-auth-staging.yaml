@@ -1,0 +1,40 @@
+# yaml-language-server: $schema=../../spec.schema.json
+spec: 2026-11-24-d564
+goal: "A hardened Fast edit sandbox can authenticate Codex without making the persistent credential writable or mounting it into the toolchain container."
+
+applies_to: "default (Docker sandbox credential staging and Fast edit Codex launch)"
+
+facts:
+  - claim: "The Docker auth volume is mounted directly into a toolchain that normally runs as uid 1000, while a Codex login writes auth.json as root with mode 0600."
+    evidence: "src/backend/AgentSmith.Server/Services/Sandbox/DockerHardening.cs; src/backend/AgentSmith.Contracts/Sandbox/SandboxSecurityContext.cs; live failure on test-website ticket 15"
+  - claim: "The privileged one-shot loader already copies carrier payloads into a job-private shared volume before the hardened toolchain starts."
+    evidence: "src/backend/AgentSmith.Server/Services/Sandbox/DockerContainerSpecBuilder.cs; src/backend/AgentSmith.Sandbox.Agent/Services/BinaryInjector.cs"
+
+scope:
+  in: "Docker Codex-auth staging through the loader, readable job-private copy, fail-fast launch behavior, tests and rollout documentation."
+  out: "Codex login, Kubernetes secret projection, API-key authentication, ticket retry and unrelated sandbox credentials."
+
+steps:
+  - id: contract
+    action: "Mount the persistent Codex-auth volume only into the privileged loader and reserve a job-private shared credential path."
+  - id: staging
+    action: "Copy auth.json into the sandbox shared volume with read-only permissions suitable for the hardened uid."
+  - id: launch
+    action: "Prefer the staged Docker credential, retain the Kubernetes source path and stop before Codex when credential copying fails."
+  - id: proof
+    action: "Test the container mounts, source-mode preservation, staged readability and launch command; update the rollout guide."
+
+tests:
+  - "A Docker loader with SANDBOX_CODEX_AUTH_VOLUME mounts the auth volume read-only, while the toolchain does not mount that persistent volume."
+  - "A mode-0600 source auth.json is copied byte-for-byte to the private shared volume and becomes readable by a non-owner process without changing the source mode."
+  - "The Fast edit launch command supports the staged Docker path and the Kubernetes path and exits on a failed copy."
+
+done:
+  - "Fast edit reaches Codex authentication in a hardened Docker sandbox with a root-created auth volume."
+  - "The persistent credential remains read-only and is not mounted into the toolchain container."
+  - "The affected backend and sandbox-agent tests pass."
+
+evidence:
+  build: "AgentSmith.sln built with .NET 10.0.404, zero errors."
+  focused_tests: "32 passed: Codex auth injector, binary injector, Docker container spec, options reader and Fast edit launch."
+  docker_smoke: "A real carrier loader preserved source mode 0600, staged mode 0444 and a uid 1000 Alpine process read the synthetic credential."

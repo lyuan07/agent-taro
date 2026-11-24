@@ -1,0 +1,16 @@
+# yaml-language-server: $schema=../decision.schema.json
+spec: 2026-11-24-d564
+
+decisions:
+  - category: Security boundary
+    chose: "Mount the persistent Docker auth volume only in the privileged one-shot loader, which stages a mode-0444 copy in the sandbox's private shared volume."
+    over: "Relaxing the persistent auth.json mode or mounting the persistent credential directly into the uid-1000 toolchain."
+    reason: "The loader already owns payload staging; its private destination disappears with the job, remains read-only in the toolchain and lets the root-owned source retain mode 0600."
+  - category: Portability
+    chose: "Fast edit prefers the staged Docker credential and retains the existing Kubernetes Secret path as a fallback."
+    over: "Changing the Kubernetes projection or forcing both backends through a new configuration surface."
+    reason: "Kubernetes projects a readable secret file already; only Docker's named-volume ownership caused the incident."
+  - category: Failure behavior
+    chose: "Run the credential copy under set -eu so a copy or chmod failure stops before Codex starts."
+    over: "Continuing into Codex and reporting downstream 401 responses."
+    reason: "The credential boundary is the actionable failure and must not be obscured by transport retries."
