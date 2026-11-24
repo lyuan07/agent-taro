@@ -91,6 +91,7 @@ integrations:
 
 state:
   done:
+    2026-11-24-d564: "SANDBOX CODEX AUTH STAGING (Docker loader, private shared volume, Fast edit launch). A root-mode persistent auth.json is staged read-only per job for uid 1000; the toolchain never mounts the source; copy failures stop before Codex. -> .agentsmith/specs/done/2026-11-24-d564-sandbox-codex-auth-staging.yaml"
     2026-11-24-b0a3: "FAST EDIT ONE CODEX JOB (FastEditImplementation, sandbox carrier, auth mount). One single-repo Codex process reads, edits and tests with ticket revisions and attachments; existing verification, draft PR, review history, restore and human approval continue; Big edit is unchanged. Canary: 27.5s reviewable, 110.7s draft PR. -> .agentsmith/specs/done/2026-11-24-b0a3-fast-edit-codex-job.yaml"
     2026-11-15-55c4: "SKILLS PIN DRAFT FILES (skills catalog pin v5.32.0, skill-text tests). The design partner writes its draft with write_file, edit_file and delete_file, offers filing with offer_filing, and its reply is the analysis again under the 3.0.1 bar. -> .agentsmith/specs/done/2026-11-15-55c4-skills-pin-draft-files.yaml"
     2026-11-15-67f1: "DRAFT TICKET SOURCE TEXT (GraphTicket, BugTicketDraft, SeriesContract Source, DraftFiles, DraftFileWrite). A draft's ticket, bug and contract files are the text the master wrote, so edit_file with its own quote applies; review keys leave the text out. -> .agentsmith/specs/done/2026-11-15-67f1-draft-ticket-source-text.yaml"

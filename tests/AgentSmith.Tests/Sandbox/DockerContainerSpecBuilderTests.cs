@@ -194,16 +194,27 @@ public sealed class DockerContainerSpecBuilderTests
     }
 
     [Fact]
-    public void BuildToolchain_WithCodexAuthVolume_MountsItReadOnlyOutsideTheWorkspace()
+    public void BuildLoader_WithCodexAuthVolume_MountsItReadOnlyForStaging()
     {
         var options = new DockerSandboxOptions { CodexAuthVolume = "codex-auth" };
         var builder = new DockerContainerSpecBuilder(Owner, new DockerHardening(options));
 
-        var spec = builder.BuildToolchain(
-            "tc-1", Vols("s", "w"), "job", "redis",
+        var spec = builder.BuildLoader("loader-1", "shared", "agent:1", SandboxSecurityContext.Hardened);
+
+        spec.HostConfig.Binds.Should().Contain("shared:/shared");
+        spec.HostConfig.Binds.Should().Contain("codex-auth:/run/agentsmith/codex-auth:ro");
+    }
+
+    [Fact]
+    public void BuildToolchain_WithCodexAuthVolume_DoesNotMountPersistentCredential()
+    {
+        var options = new DockerSandboxOptions { CodexAuthVolume = "codex-auth" };
+        var builder = new DockerContainerSpecBuilder(Owner, new DockerHardening(options));
+
+        var spec = builder.BuildToolchain("tc-1", Vols("s", "w"), "job", "redis",
             new SandboxSpec("img", ResourceLimits.Default, "ai"));
 
-        spec.HostConfig.Binds.Should().Contain("codex-auth:/run/agentsmith/codex-auth:ro");
+        spec.HostConfig.Binds.Should().NotContain(b => b.Contains("codex-auth"));
     }
 
     [Fact]

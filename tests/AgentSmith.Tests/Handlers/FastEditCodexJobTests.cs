@@ -37,6 +37,9 @@ public sealed class FastEditCodexJobTests
         runs[0].WorkingDirectory.Should().Be("/work");
         runs[0].Args.Should().Contain("/shared/codex/bin/codex");
         runs[0].Args![1].Should().Contain("\"$1\" --sandbox workspace-write --ask-for-approval never exec");
+        runs[0].Args[1].Should().Contain("/shared/codex-auth/auth.json");
+        runs[0].Args[1].Should().Contain("/run/agentsmith/codex-auth/auth.json");
+        runs[0].Args[1].Should().StartWith("set -eu;");
         runs[0].Args[1].Should().Contain("--ephemeral");
         files.Files[".agentsmith/runs/r1/fast-edit-prompt.md"].Should().Be("change blue to green");
     }

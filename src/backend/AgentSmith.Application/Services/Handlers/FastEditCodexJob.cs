@@ -13,9 +13,11 @@ public sealed class FastEditCodexJob(
     ILogger<FastEditCodexJob> logger)
 {
     private const string Codex = "/shared/codex/bin/codex";
-    private const string Shell = "if [ -f /run/agentsmith/codex-auth/auth.json ]; then "
-        + "mkdir -p \"$HOME/.codex\" && cp /run/agentsmith/codex-auth/auth.json \"$HOME/.codex/auth.json\" "
-        + "&& chmod 600 \"$HOME/.codex/auth.json\"; fi; "
+    private const string Shell = "set -eu; auth=; "
+        + "if [ -f /shared/codex-auth/auth.json ]; then auth=/shared/codex-auth/auth.json; "
+        + "elif [ -f /run/agentsmith/codex-auth/auth.json ]; then auth=/run/agentsmith/codex-auth/auth.json; fi; "
+        + "if [ -n \"$auth\" ]; then mkdir -p \"$HOME/.codex\"; "
+        + "cp \"$auth\" \"$HOME/.codex/auth.json\"; chmod 600 \"$HOME/.codex/auth.json\"; fi; "
         + "exec \"$1\" --sandbox workspace-write --ask-for-approval never exec --ephemeral "
         + "--output-schema \"$2\" --output-last-message \"$3\" - < \"$4\"";
 
