@@ -15,9 +15,22 @@ public sealed class FastEditPrompt
         return $"""
             You are the only implementation job for this Fast edit. Work directly in the current isolated
             repository checkout. Read the repository's instructions and relevant source before editing.
-            Make the smallest complete change, run the relevant build and tests yourself, and leave the
-            reviewable changes uncommitted. Do not create a branch, commit, pull request, or deployment;
+            Make the smallest complete change and leave the reviewable changes uncommitted.
+            Do not create a branch, commit, pull request, or deployment;
             the surrounding workflow owns those actions. Do not start a planning or progress conversation.
+
+            Fast edit verification:
+            - Run only the narrowest meaningful checks for the changed behavior. Select explicit test
+              files, cases, or filters. For a dashboard change, use
+              `pnpm --dir src/dashboard exec vitest run <relevant-test-files>`.
+            - Do not run an unfiltered suite, a repository-wide build or type check, or a baseline suite.
+              Repository-wide checks belong in CI or Big edit.
+            - Skip production builds for small edits. If the change itself affects building or packaging,
+              run the smallest applicable build once. Do not retry the build, fetch missing infrastructure,
+              or create mocks or workarounds solely to get a build to run.
+            - Rerun a failing focused test only after changing code to address that failure. If a required
+              focused check is blocked by the environment, stop verification and report the blocker.
+            - Run `git diff --check` and include the focused checks you actually ran in the verdict summary.
 
             {TicketBlock(context.Ticket)}
 

@@ -31,7 +31,11 @@ public sealed class FastEditPromptTests
         prompt.Should().Contain("Revision: use green, not pink.")
             .And.Contain("attachments/brief.md")
             .And.Contain("attachments/01-reference.png")
-            .And.Contain("run the relevant build and tests")
+            .And.Contain("vitest run <relevant-test-files>")
+            .And.Contain("Do not run an unfiltered suite")
+            .And.Contain("Skip production builds for small edits")
+            .And.Contain("Do not retry the build")
+            .And.Contain("Rerun a failing focused test only after changing code")
             .And.Contain("Do not create a branch, commit, pull request, or deployment");
     }
 }
