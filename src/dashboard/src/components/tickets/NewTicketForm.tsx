@@ -24,6 +24,7 @@ import {
   uploadSpecDialogImage,
   uploadSpecDialogReferences,
 } from "@/lib/specDialogApi";
+import { ticketPath } from "@/lib/tickets/ticketAddress";
 
 type AttachmentState = "uploading" | "ready" | "failed";
 
@@ -100,7 +101,7 @@ export function NewTicketForm() {
         attachments.length > 0 ? dialogId : undefined,
       );
       if (result.runId) {
-        router.push(`/jobs/${encodeURIComponent(result.runId)}`);
+        router.push(ticketPath(result.project, result.ticketId));
         return;
       }
       setCreated(result);
@@ -118,7 +119,7 @@ export function NewTicketForm() {
     try {
       const result = await startDirectTicketRun(created.project, created.ticketId, created.executionMode);
       if (result.runId) {
-        router.push(`/jobs/${encodeURIComponent(result.runId)}`);
+        router.push(ticketPath(result.project, result.ticketId));
         return;
       }
       setCreated({ ...created, state: result.state, note: result.note });
