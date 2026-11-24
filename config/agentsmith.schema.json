@@ -801,6 +801,35 @@
             "jitter_percent": { "type": "integer" }
           }
         },
+        "review": {
+          "type": "object",
+          "description": "Human approval and optional static-site preview and publishing for this project.",
+          "additionalProperties": false,
+          "properties": {
+            "manual_approval": { "type": "boolean" },
+            "preview": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["repo"],
+              "properties": {
+                "repo": { "type": "string" },
+                "html_path": { "type": "string" },
+                "css_path": { "type": "string" }
+              }
+            },
+            "publish": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["repo"],
+              "properties": {
+                "repo": { "type": "string" },
+                "branch": { "type": "string" },
+                "source_directory": { "type": "string" },
+                "files": { "type": "array", "items": { "type": "string" } }
+              }
+            }
+          }
+        },
         "sandbox": {
           "type": "object",
           "description": "Per-project sandbox overrides (toolchain image, resources, timeouts, credentials).",

@@ -2,7 +2,6 @@ using AgentSmith.Contracts.Models.ConfigStudio;
 using AgentSmith.Contracts.Models.Configuration;
 
 namespace AgentSmith.Infrastructure.Core.Services.Configuration.Studio;
-
 /// <summary>
 /// 2026-09-13-5fa0: the raw-to-editable projection of one project, carved out of
 /// <see cref="ConfigCatalogMapper"/> — which sat exactly at its file-length baseline and

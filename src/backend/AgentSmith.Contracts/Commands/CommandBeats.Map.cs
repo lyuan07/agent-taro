@@ -70,6 +70,7 @@ public static partial class CommandBeats
             [CommandNames.AnalyzeCode] = RunBeat.Building,
             [CommandNames.AgenticExecute] = RunBeat.Building,
             [CommandNames.AgenticMaster] = RunBeat.Building,
+            [CommandNames.FastEditImplementation] = RunBeat.Building,
             [CommandNames.MasterOpenQuestions] = RunBeat.Building,
             [CommandNames.SkillRound] = RunBeat.Building,
             [CommandNames.FilterRound] = RunBeat.Building,

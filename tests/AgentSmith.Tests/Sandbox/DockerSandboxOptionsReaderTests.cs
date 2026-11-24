@@ -15,6 +15,7 @@ public sealed class DockerSandboxOptionsReaderTests
             ["DOCKER_HOST"] = "tcp://docker:2375",
             ["DOCKER_NETWORK"] = "agentsmith-sandbox",
             ["SANDBOX_PACKAGE_CACHE"] = "false",
+            ["SANDBOX_CODEX_AUTH_VOLUME"] = " codex-auth ",
         };
 
         var options = new DockerSandboxOptionsReader(name => env.GetValueOrDefault(name)).Read();
@@ -23,6 +24,7 @@ public sealed class DockerSandboxOptionsReaderTests
         options.DockerSocketUri.Should().Be("tcp://docker:2375");
         options.Network.Should().Be("agentsmith-sandbox");
         options.PackageCacheEnabled.Should().BeFalse();
+        options.CodexAuthVolume.Should().Be("codex-auth");
     }
 
     [Fact]
@@ -34,5 +36,19 @@ public sealed class DockerSandboxOptionsReaderTests
         options.DockerSocketUri.Should().Be(DockerSocketUriResolver.DefaultSocket);
         options.Network.Should().BeEmpty();
         options.PackageCacheEnabled.Should().BeTrue();
+        options.CodexAuthVolume.Should().BeNull();
+    }
+
+    [Fact]
+    public void DockerSandboxOptionsReader_CodexAuthBindSpecification_IsRejected()
+    {
+        var env = new Dictionary<string, string>
+        {
+            ["SANDBOX_CODEX_AUTH_VOLUME"] = "/host/auth:/container/auth",
+        };
+
+        var act = () => new DockerSandboxOptionsReader(name => env.GetValueOrDefault(name)).Read();
+
+        act.Should().Throw<InvalidOperationException>().WithMessage("*Docker named volume*");
     }
 }

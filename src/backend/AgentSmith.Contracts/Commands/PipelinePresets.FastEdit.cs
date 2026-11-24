@@ -4,8 +4,8 @@ public static partial class PipelinePresets
 {
     /// <summary>
     /// Agent Taro's low-ceremony implementation path. It keeps the normal isolated checkout,
-    /// project instructions, test-running coding master, result record and draft PR, but skips
-    /// repository-scoping analysis and the derive/review/revise specification sequence.
+    /// ticket evidence, result record and draft PR, but gives the implementation to one bounded
+    /// Codex job instead of entering the conversational coding-master choreography.
     /// </summary>
     public const string FastEditName = "fast-edit";
 
@@ -32,8 +32,7 @@ public static partial class PipelinePresets
         CommandNames.LoadDesignSystem,
         CommandNames.LoadContext,
         CommandNames.MaterializeReferenceSets,
-        CommandNames.AgenticMaster,
-        CommandNames.MasterOpenQuestions,
+        CommandNames.FastEditImplementation,
         CommandNames.WriteRunResult,
         CommandNames.CommitAndPR,
         CommandNames.PrCrossLink,

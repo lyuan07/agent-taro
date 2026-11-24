@@ -25,6 +25,7 @@ public static partial class CommandStepClasses
         [CommandNames.Approval] = Milestone,
         [CommandNames.AgenticExecute] = Milestone,
         [CommandNames.AgenticMaster] = Milestone,
+        [CommandNames.FastEditImplementation] = Milestone,
         [CommandNames.CommitSpecWork] = Milestone, // p0437
         [CommandNames.CheckSpecPremises] = Milestone, // 2026-09-17-0e79c: it can stop a spec
         [CommandNames.VerifySpec] = Milestone,

@@ -109,6 +109,11 @@ public static partial class CommandNames
     /// AgenticExecute stays alive for non-coding presets until those migrate.</summary>
     public const string AgenticMaster = "AgenticMasterCommand";
 
+    /// <summary>2026-11-24-b0a3: Fast edit's single bounded Codex process. The process
+    /// reads, edits and tests in the already-isolated checkout and emits the verification
+    /// contract consumed by the normal result and pull-request gates.</summary>
+    public const string FastEditImplementation = "FastEditImplementationCommand";
+
     /// <summary>p0315b: tier-1 spec-dialog grounding. Loads the CACHED ProjectMap
     /// (IProjectMapStore, latest entry per scoped repo, staleness accepted) into
     /// ContextKeys.RepoCodeMaps WITHOUT a sandbox — structural design questions are

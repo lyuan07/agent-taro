@@ -19,6 +19,19 @@ public sealed class DockerSandboxOptionsReader(Func<string, string?> environment
         // p0407: warm package caches are what every run wants; the switch exists for
         // the operator who wants a provably cold restore or is short on disk.
         PackageCacheEnabled = !bool.TryParse(environment("SANDBOX_PACKAGE_CACHE"), out var cache) || cache,
+        CodexAuthVolume = NamedVolume(environment("SANDBOX_CODEX_AUTH_VOLUME")),
         EgressProxy = SandboxEgressProxy.From(environment("SANDBOX_EGRESS_PROXY"))
     };
+
+    private static string? NullIfBlank(string? value) =>
+        string.IsNullOrWhiteSpace(value) ? null : value.Trim();
+
+    private static string? NamedVolume(string? value)
+    {
+        var name = NullIfBlank(value);
+        if (name is null) return null;
+        if (!char.IsLetterOrDigit(name[0]) || name.Any(c => !char.IsLetterOrDigit(c) && c is not '_' and not '.' and not '-'))
+            throw new InvalidOperationException("SANDBOX_CODEX_AUTH_VOLUME must be a Docker named volume, not a path or bind specification.");
+        return name;
+    }
 }

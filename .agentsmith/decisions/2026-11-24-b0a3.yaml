@@ -1,0 +1,16 @@
+# yaml-language-server: $schema=../decision.schema.json
+spec: 2026-11-24-b0a3
+
+decisions:
+  - category: Architecture
+    chose: "Fast edit launches one pinned Codex CLI process that reads, edits, tests and returns a structured verdict inside the selected sandbox checkout."
+    over: "The external worker bridge and mandatory planning, progress, open-question and verdict-repair model turns."
+    reason: "A bounded one-off implementation job owns the whole small edit while the deterministic pipeline retains checkout, verification records, result writing and PR creation."
+  - category: Boundary
+    chose: "Fast edit accepts exactly one repository and directs cross-repository tickets to Big edit."
+    over: "One Codex process per repository."
+    reason: "One process can reason about one coherent isolated workspace; spawning several jobs would violate the requested one-job contract and split a cross-repository change."
+  - category: Rollout
+    chose: "Ship Server and sandbox-agent carrier together behind human approval, canary a disposable draft PR, and keep merge and deployment manual."
+    over: "Automatic merge or deployment after a green Codex verdict."
+    reason: "The existing review branch, revision history, restore and manual approval lifecycle are the release safety boundary."

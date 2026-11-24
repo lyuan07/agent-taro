@@ -24,6 +24,10 @@ public sealed class DockerSandboxOptions
     /// </summary>
     public bool PackageCacheEnabled { get; set; } = true;
 
+    /// <summary>Optional Docker volume holding auth.json for Codex. Mounted read-only
+    /// outside the workspace; the Fast edit job copies only that file into its ephemeral home.</summary>
+    public string? CodexAuthVolume { get; set; }
+
     /// <summary>2026-10-25-c5a7g: the proxy sandbox traffic goes through (SANDBOX_EGRESS_PROXY), or null.</summary>
     public SandboxEgressProxy? EgressProxy { get; set; }
 }

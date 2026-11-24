@@ -32,6 +32,8 @@ public sealed class DockerHardening(DockerSandboxOptions options)
         var suffix = volumes.Home is null ? string.Empty : NoCopy;
         yield return $"{volumes.Work}:{workMount}{suffix}";
         if (volumes.Home is not null) yield return $"{volumes.Home}:{SandboxSecurityContext.Home}{NoCopy}";
+        if (!string.IsNullOrWhiteSpace(options.CodexAuthVolume))
+            yield return $"{options.CodexAuthVolume}:/run/agentsmith/codex-auth:ro";
     }
 
     public void HardenToolchain(HostConfig host, SandboxSecurityContext profile)

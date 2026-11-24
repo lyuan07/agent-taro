@@ -186,6 +186,9 @@ services:
       # so a restore reads from disk instead of the network. Set to false to force a
       # cold restore in every sandbox; `docker volume rm agentsmith-pkgcache-<eco>` clears one.
       - SANDBOX_PACKAGE_CACHE=${SANDBOX_PACKAGE_CACHE:-true}
+      # Fast edit only: a Docker volume containing an authenticated Codex home.
+      # Leave empty until the rollout is approved and the volume is provisioned.
+      - SANDBOX_CODEX_AUTH_VOLUME=${SANDBOX_CODEX_AUTH_VOLUME:-}
       # p0506: the webhook shared secrets — GITHUB_WEBHOOK_SECRET, GITLAB_WEBHOOK_TOKEN,
       # AZDO_WEBHOOK_SECRET and JIRA_WEBHOOK_SECRET — arrive through env_file (../.env,
       # see .env.example). Set one and an unsigned delivery for that platform is refused;

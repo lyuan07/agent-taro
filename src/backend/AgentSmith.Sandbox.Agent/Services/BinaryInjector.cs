@@ -46,6 +46,9 @@ internal sealed class BinaryInjector(
             new PayloadTreeCopier(logger).CopyIfPresent(
                 PayloadTreeCopier.CarrierPythonPath,
                 Path.Combine(directory, PayloadTreeCopier.PythonDirName));
+            new PayloadTreeCopier(logger).CopyIfPresent(
+                PayloadTreeCopier.CarrierCodexPath,
+                Path.Combine(directory, PayloadTreeCopier.CodexDirName));
         }
         logger.LogInformation("Inject complete");
         return 0;
