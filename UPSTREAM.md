@@ -1,6 +1,6 @@
 # Agent Taro upstream provenance
 
-Agent Taro is a private Leverage Lab product derived from Agent Smith under the MIT License.
+Agent Taro is a Leverage Lab prototype derived from Agent Smith under the MIT License.
 
 - **Upstream repository:** <https://github.com/holgerleichsenring/agent-smith>
 - **Starting release:** `v0.187.0`
@@ -13,4 +13,4 @@ The original copyright and MIT License remain in `LICENSE`. Agent Taro changes a
 
 Upstream changes do not enter Agent Taro automatically. Review and test security fixes or other useful changes before selectively merging or reimplementing them. Do not merge upstream releases wholesale into the production branch.
 
-The `upstream` Git remote is informational and supports deliberate comparison. The `origin` remote is the private Agent Taro repository.
+The `upstream` Git remote is informational and supports deliberate comparison. The `origin` remote is the Agent Taro repository.
