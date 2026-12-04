@@ -19,13 +19,13 @@ export function TicketList() {
   const shared = useTicketList();
   const bucket = filter === "all" ? null : filter;
   const page = useTicketBucketPage(bucket);
-  const list = shared.list ?? page.first;
+  const list = page.first;
   const refusal = shared.refusal ?? page.refusal;
 
   if (!list && refusal) return <RefusalSurface refusal={refusal} surface="the ticket list" />;
-  if (!list && shared.failed) return <div className="msub" data-testid="tickets-failed">The ticket list could not be read.</div>;
+  if (!list && (page.failed || shared.failed)) return <div className="msub" data-testid="tickets-failed">The ticket list could not be read.</div>;
   if (!list) return <Loading />;
-  if (totalTickets(list.counts) === 0) {
+  if (!bucket && totalTickets(list.counts) === 0) {
     return <NoProjectReach><div className="msub" data-testid="tickets-empty">No ticket has been worked yet. A ticket appears here with its first code run.</div></NoProjectReach>;
   }
   return (

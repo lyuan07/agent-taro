@@ -178,6 +178,30 @@ describe("TicketList", () => {
     expect(screen.queryByTestId("tickets-load-more")).toBeNull();
   });
 
+  it.each([true, false])("Working_UsesTheBucketResponseForRowsAndCounts (active: %s)", async (active) => {
+    const row = ticket({ status: "running" });
+    const done = ticket({ ticketId: "102", bucket: "done", status: "success" });
+    let resolveBucket!: (page: TicketListView) => void;
+    const response = new Promise<TicketListView>((resolve) => { resolveBucket = resolve; });
+    hoisted.fetch.mockImplementation((query: { bucket?: string }) =>
+      query.bucket ? response : Promise.resolve(list([done], { working: 1, running: 1, done: 1 }, done.newestRunId)));
+    renderTickets();
+
+    const rail = screen.getByTestId("rail");
+    await screen.findByTestId("ticket-row-shop-102");
+    fireEvent.click(within(rail).getByTestId("app-rail-item-Working"));
+    expect(screen.getByTestId("tickets-loading")).toBeInTheDocument();
+    expect(screen.queryByText("No attempt is running or queued.")).toBeNull();
+
+    const working = active ? 1 : 0;
+    resolveBucket(list(active ? [row] : [], { working, running: working, done: 1 }));
+    const section = await screen.findByTestId("ticket-section-working");
+    expect(within(section).getByTestId("ticket-section-working-count")).toHaveTextContent(String(working));
+    expect(within(rail).getByTestId("app-rail-count-Working")).toHaveTextContent(String(working));
+    if (active) expect(within(section).getByTestId("ticket-row-shop-101")).toBeInTheDocument();
+    else expect(section).toHaveTextContent("No attempt is running or queued.");
+  });
+
   it("ASectionWithMoreTicketsThanLoaded_EndsWithShowAll", async () => {
     serve(list([ticket()], { working: 3 }));
     renderTickets();

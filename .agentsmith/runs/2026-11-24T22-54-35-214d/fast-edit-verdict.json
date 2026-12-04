@@ -1,0 +1,25 @@
+{
+  "status": "failed",
+  "build_ran": true,
+  "build_passed": true,
+  "tests_ran": true,
+  "tests_passed": false,
+  "summary": "The Working view waits for its ticket rows and uses the same response to update the sidebar count. It shows 0 when no tickets are active. All 37 focused tests passed. The dashboard build passed with an offline font fixture because Google Fonts was unreachable. The full suite had 2,079 passes and six failures, all reproduced on the unchanged checkout. Changes are uncommitted.",
+  "failing_tests": [
+    "Typography_NoRawPixelTextSizesRemain",
+    "Dashboard_Source_CallsNoConfirmAlertOrPrompt",
+    "Entrypoint_NoVariablesSet_WritesADocumentWithEmptyValues",
+    "Entrypoint_VariablesSet_WritesThemVerbatim",
+    "Entrypoint_ValueCarriesAQuote_TheDocumentStaysReadable",
+    "Entrypoint_AfterWriting_ExecsTheServer"
+  ],
+  "baseline_failing_tests": [
+    "Typography_NoRawPixelTextSizesRemain",
+    "Dashboard_Source_CallsNoConfirmAlertOrPrompt",
+    "Entrypoint_NoVariablesSet_WritesADocumentWithEmptyValues",
+    "Entrypoint_VariablesSet_WritesThemVerbatim",
+    "Entrypoint_ValueCarriesAQuote_TheDocumentStaysReadable",
+    "Entrypoint_AfterWriting_ExecsTheServer"
+  ],
+  "ignored_instructions": []
+}

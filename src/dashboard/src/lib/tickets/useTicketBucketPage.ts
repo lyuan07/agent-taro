@@ -18,19 +18,23 @@ export interface TicketBucketPage {
   hasMore: boolean;
   loadingMore: boolean;
   refusal: ApiRefusal | null;
+  failed: boolean;
   loadMore: () => void;
 }
 
 export function useTicketBucketPage(bucket: TicketBucket | null): TicketBucketPage {
-  const { version, list: shared } = useTicketList();
-  const [own, setOwn] = useState<TicketListView | null>(null);
+  const { version, list: shared, applyWorkingCounts } = useTicketList();
+  const [own, setOwn] = useState<{ bucket: TicketBucket; page: TicketListView } | null>(null);
   const [older, setOlder] = useState<{ rows: TicketSummary[]; next: string | null } | null>(null);
   const [loadingMore, setLoadingMore] = useState(false);
+  const [failed, setFailed] = useState(false);
   const [refusal, setRefusal] = useState<ApiRefusal | null>(null);
 
   useEffect(() => {
     setOwn(null);
     setOlder(null);
+    setRefusal(null);
+    setFailed(false);
   }, [bucket]);
 
   useEffect(() => {
@@ -38,17 +42,24 @@ export function useTicketBucketPage(bucket: TicketBucket | null): TicketBucketPa
     const ctrl = new AbortController();
     fetchTickets({ bucket: SERVER_BUCKET[bucket] }, ctrl.signal)
       .then((page) => {
-        setOwn(page);
+        if (ctrl.signal.aborted) return;
+        setOwn({ bucket, page });
         setRefusal(null);
+        setFailed(false);
+        if (bucket === "working") applyWorkingCounts(version, page.counts);
       })
       .catch((thrown: unknown) => {
-        if (!ctrl.signal.aborted) setRefusal(refusalIn(thrown));
+        if (ctrl.signal.aborted) return;
+        const refusal = refusalIn(thrown);
+        setRefusal(refusal);
+        setFailed(refusal === null);
       });
     return () => ctrl.abort();
-  }, [bucket, version]);
+  }, [bucket, version, applyWorkingCounts]);
 
-  const first = bucket === null ? shared : own;
-  const next = older ? older.next : first?.nextCursor ?? null;
+  const first = bucket === null ? shared : own?.bucket === bucket ? own.page : null;
+  const firstCursor = first?.nextCursor ?? null;
+  const next = firstCursor === null ? null : older ? older.next : firstCursor;
   const loadMore = useCallback(() => {
     if (next === null || loadingMore) return;
     setLoadingMore(true);
@@ -58,8 +69,9 @@ export function useTicketBucketPage(bucket: TicketBucket | null): TicketBucketPa
       .finally(() => setLoadingMore(false));
   }, [bucket, next, loadingMore]);
 
-  const rows = useMemo(() => unique([...(first?.tickets ?? []), ...(older?.rows ?? [])]), [first, older]);
-  return { first, rows, hasMore: next !== null, loadingMore, refusal, loadMore };
+  const rows = useMemo(() => unique([...(first?.tickets ?? []), ...(firstCursor ? older?.rows ?? [] : [])]),
+    [first, firstCursor, older]);
+  return { first, rows, hasMore: next !== null, loadingMore, refusal, failed, loadMore };
 }
 
 function unique(rows: TicketSummary[]): TicketSummary[] {

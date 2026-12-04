@@ -9,7 +9,7 @@ import { isSilentReturnFrame } from "@/lib/auth/silentReturnFrame";
 import { refusalIn, type ApiRefusal } from "@/lib/apiResponse";
 import { fetchTickets } from "@/lib/ticketsApi";
 import { TICKETS_PATH } from "@/lib/TicketBucketFilter";
-import type { TicketListView } from "@/types/tickets";
+import type { TicketCounts, TicketListView } from "@/types/tickets";
 import { CoalescedRefetch } from "./CoalescedRefetch";
 
 // 2026-10-13-9a59p: the ONE read of the ticket list that the rail and the list share — the
@@ -30,9 +30,10 @@ export interface TicketListState {
   version: number;
   /** 2026-10-15-114fd: read again now — after a person's act on a row changed its bucket. */
   reread: () => void;
+  applyWorkingCounts: (version: number, counts: TicketCounts) => void;
 }
 
-const EMPTY: TicketListState = { list: null, refusal: null, failed: false, version: 0, reread: () => {} };
+const EMPTY: TicketListState = { list: null, refusal: null, failed: false, version: 0, reread: () => {}, applyWorkingCounts: () => {} };
 const Ctx = createContext<TicketListState>(EMPTY);
 
 export function TicketListProvider({ children, client }: { children: ReactNode; client?: JobsHubClient }) {
@@ -40,7 +41,7 @@ export function TicketListProvider({ children, client }: { children: ReactNode; 
   const configMode = pathname.startsWith("/config");
   const onTickets = pathname === TICKETS_PATH || pathname.startsWith(`${TICKETS_PATH}/`);
   const hub = useMemo(() => client ?? getJobsHubClient(HUB_URL), [client]);
-  const [state, setState] = useState<Omit<TicketListState, "reread">>(EMPTY);
+  const [state, setState] = useState<Omit<TicketListState, "reread" | "applyWorkingCounts">>(EMPTY);
   const onTicketsRef = useRef(onTickets);
   const refetchRef = useRef<CoalescedRefetch | null>(null);
   onTicketsRef.current = onTickets;
@@ -55,7 +56,7 @@ export function TicketListProvider({ children, client }: { children: ReactNode; 
       inFlight = ctrl;
       fetchTickets({}, ctrl.signal)
         .then((list) => {
-          if (!cancelled) setState((s) => ({ list, refusal: null, failed: false, version: s.version + 1 }));
+          if (!cancelled && !ctrl.signal.aborted) setState((s) => ({ list, refusal: null, failed: false, version: s.version + 1 }));
         })
         .catch((thrown: unknown) => {
           if (cancelled || ctrl.signal.aborted) return;
@@ -96,7 +97,16 @@ export function TicketListProvider({ children, client }: { children: ReactNode; 
   }, [onTickets]);
 
   const reread = useCallback(() => refetchRef.current?.within(0), []);
-  const value = useMemo(() => ({ ...state, reread }), [state, reread]);
+  const applyWorkingCounts = useCallback((version: number, counts: TicketCounts) => {
+    setState((current) => current.list && current.version === version
+      ? {
+          ...current,
+          list: { ...current.list, counts: { ...current.list.counts,
+            working: counts.working, running: counts.running, queued: counts.queued } },
+        }
+      : current);
+  }, []);
+  const value = useMemo(() => ({ ...state, reread, applyWorkingCounts }), [state, reread, applyWorkingCounts]);
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>;
 }
 
